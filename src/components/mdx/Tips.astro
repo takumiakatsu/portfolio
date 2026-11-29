@@ -1,0 +1,7 @@
+---
+interface Props { items: { title: string; text: string }[] }
+const { items } = Astro.props;
+---
+<div class="tips">
+  {items.map((t, i) => <div><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t.title}</h3><p>{t.text}</p></div>)}
+</div>

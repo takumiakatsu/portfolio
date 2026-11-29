@@ -1,0 +1,7 @@
+---
+interface Props { items: { value: string; unit: string; label: string }[] }
+const { items } = Astro.props;
+---
+<div class="numbers">
+  {items.map((i) => <div><b>{i.value}<small>{i.unit}</small></b><span>{i.label}</span></div>)}
+</div>

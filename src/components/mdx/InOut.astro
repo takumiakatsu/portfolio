@@ -1,0 +1,8 @@
+---
+/** 入力（slot="inputs" に Figure を並べる）→ 出力（既定の slot）。入力の間には + を描く。 */
+---
+<div class="flow">
+  <div class="flow-in"><slot name="inputs" /></div>
+  <p class="flow-arrow" aria-hidden="true">↓</p>
+  <div class="flow-out"><slot /></div>
+</div>

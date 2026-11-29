@@ -1,0 +1,9 @@
+---
+interface Props { before: string; after: string; beforeLabel?: string; afterLabel?: string }
+const { before, after, beforeLabel = '最初の案', afterLabel = '実現した案' } = Astro.props;
+---
+<div class="compare">
+  <div><small>{beforeLabel}</small>{before}</div>
+  <span class="arrow" aria-hidden="true">→</span>
+  <div class="after"><small>{afterLabel}</small>{after}</div>
+</div>
