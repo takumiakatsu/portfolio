@@ -1,0 +1,35 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { AXES, GROUPS } from './lib/works';
+import { workRuleIssues } from './lib/work-rules';
+
+const works = defineCollection({
+  loader: glob({
+    pattern: '*/index.mdx',
+    base: './src/content/works',
+    generateId: ({ entry }) => entry.split('/')[0],
+  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        no: z.string(),
+        title: z.string(),
+        group: z.enum(GROUPS),
+        year: z.number().int(),
+        type: z.string(),
+        collab: z.enum(['個人', '共同']),
+        myPart: z.string().optional(),
+        axis: z.array(z.enum(AXES)).min(1),
+        status: z.enum(['公開', '準備中']),
+        cover: image().optional(),
+        claim: z.string(),
+        tools: z.array(z.string()).optional(),
+        video: z.url().optional(),
+      })
+      .superRefine((d, ctx) => {
+        for (const message of workRuleIssues(d)) ctx.addIssue({ code: 'custom', message });
+      }),
+});
+
+export const collections = { works };
