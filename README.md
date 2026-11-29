@@ -1,43 +1,74 @@
-# Astro Starter Kit: Minimal
+# 赤津 拓実 — Webポートフォリオ
 
-```sh
-npm create astro@latest -- --template minimal
+Astro で作った静的サイト。GitHub Pages（`/portfolio/`）で公開する。設計は `docs/設計.md`、実装計画は `docs/実装計画.md`、最初の見た目の試作は `docs/spike/`。
+
+## 使い方
+
+```
+npm install
+npm run dev          # http://localhost:4321/portfolio/ で確認
+npm test             # 作品データの決まりと部品のテスト
+npm run test:dist    # ビルドして、できたページを検査（noindex・リンク切れ・準備中の扱い）
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`main` に push すると GitHub Actions がテストとビルドをして公開する。
 
-## 🚀 Project Structure
+## 作品を足す手順
 
-Inside of your Astro project, you'll see the following folders and files:
+1. `src/content/works/<フォルダ名>/` を作る。フォルダ名がそのまま URL（`/portfolio/works/<フォルダ名>/`）になる。
+   - 英小文字・数字・ハイフンだけ（例 `shinagawa`、`diploma`）。日本語や大文字にするとテストが落ちる。
+2. 写真を同じフォルダに入れる。表示用に縮めてから（長辺 2400px くらいまで）。元データは OneDrive に置いたまま。
+   - 顔、特に子どもの顔がはっきり写った写真は入れない（了承が取れるまで）。
+   - 公開前の資料（修士設計の途中など）は入れない。このリポジトリは公開されている。下書きは `drafts/`（git に入らない）か OneDrive に置く。
+3. `index.mdx` を書く。頭の項目：
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+   ```yaml
+   ---
+   no: D-01            # グループの頭文字 + 2桁。並び順はこれで決まる
+   title: 品川浦コモンズ
+   group: D            # A 核 / D 設計 / P 実践 / T 道具と研究 / E 初期
+   year: 2024
+   type: 建築設計製図Ⅴ
+   collab: 個人        # 個人 / 共同
+   myPart: ...         # 共同のときは必須（ないとビルドが止まる）
+   axis: [READ]        # READ / COMPUTE / MAKE、複数可
+   status: 公開        # 準備中 にすると、目次とカードに出てリンクもページもなし
+   cover: ./01.jpg     # 公開なら必須
+   coverAlt: 写真の説明（読み上げ用）
+   coverCaption: メイン写真のキャプション
+   claim: 主張の1文。
+   tools: [Rhino, Grasshopper]   # 任意
+   video: https://youtu.be/...   # 任意
+   ---
+   ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+4. 本文は素の Markdown でもよい。見せ方を変えたいときは部品を使う：
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+   ```mdx
+   import Block from '../../../components/mdx/Block.astro';
+   import Figure from '../../../components/mdx/Figure.astro';
+   import photo from './02.jpg';
 
-Any static assets, like images, can be placed in the `public/` directory.
+   <Block n={1} title="配置">
+     本文。
+     <Figure src={photo} alt="配置図" caption="配置図" fig={2} />
+   </Block>
+   ```
 
-## 🧞 Commands
+   | 部品 | 使いどころ |
+   | --- | --- |
+   | `Block n title` | 番号付きの節 |
+   | `Figure src alt caption fig` | キャプションと FIG. 番号付きの図 |
+   | `InOut` | 入力（`<Fragment slot="inputs">` に図を並べる）→ 出力 |
+   | `Numbers items` | 数字の帯（`{ value, unit, label }`） |
+   | `Compare before after` | 最初の案 → 実現した案 |
+   | `Tips items` | 工夫のカード（`{ title, text }`） |
+   | `Video url title` | YouTube の埋め込み（url がなければ何も出ない） |
 
-All commands are run from the root of the project, from a terminal:
+   使用例は `src/content/works/nando/` と `src/content/works/yatai/`。
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+5. `npm test && npm run test:dist` が通ったら commit して push。
 
-## 👀 Want to learn more?
+## 検索に載せるとき
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`src/site.ts` の `noindex` を `false` にする（設計書9章の確認事項が片づいてから）。
