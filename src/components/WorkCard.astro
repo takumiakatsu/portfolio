@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { hasPage, workPath, type WorkLike } from '../lib/works';
+interface Props { work: WorkLike; size: 'wide' | 'half' | 'small' }
+const { work, size } = Astro.props;
+const { data } = work;
+const open = hasPage(work);
+const Tag = open ? 'a' : 'div';
+---
+<Tag class:list={['card', size, { soon: !open }]} href={open ? workPath(work.id) : undefined}>
+  <div class="ph">
+    {data.cover && open
+      ? <Image src={data.cover} alt={data.coverAlt ?? data.title} widths={[640, 1200].filter((x) => x < data.cover!.width).concat(Math.min(1200, data.cover.width))} sizes="(max-width: 760px) 100vw, 600px" />
+      : <span>{data.no} {data.title} — 準備中</span>}
+  </div>
+  <div class="cap">
+    <span class="no">{data.no}</span><h3>{data.title}</h3><span class="year">{data.year}</span>
+    <p>{data.claim}</p>
+  </div>
+</Tag>

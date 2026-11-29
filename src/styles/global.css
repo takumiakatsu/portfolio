@@ -203,3 +203,8 @@ p { margin: 0; }
   .flow-in { grid-auto-flow: row; gap: 36px; }
   .flow-in > * + *::before { left: 50%; top: -30px; transform: translateX(-50%); }
 }
+
+/* D 以下の小さめのカード */
+.card.small { grid-column: span 4; }
+.card.small .cap h3 { font-size: 1.05rem; }
+@media (max-width: 760px) { .card.small { grid-column: span 12; } }

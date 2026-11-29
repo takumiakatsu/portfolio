@@ -1,4 +1,34 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import IndexTable from '../components/IndexTable.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { hasPage, sortWorks, type WorkLike } from '../lib/works';
+
+const works = sortWorks(await getCollection('works'));
+function cardSize(w: WorkLike) {
+  if (w.data.group !== 'A') return 'small';
+  return hasPage(w) ? 'half' : 'wide';
+}
 ---
-<Base><section class="statement" id="works"><h1>準備中</h1></section></Base>
+<Base>
+  <section class="statement">
+    <p class="eyebrow">ARCHITECTURE × COMPUTATIONAL DESIGN</p>
+    <h1>場所を読み、<br /><em>計算</em>で形にし、<br />自分の手でつくる。</h1>
+    <p class="lead">建築設計と、Grasshopper などを使った計算による設計を行き来しながら、場所と材料に合った形を探しています。</p>
+  </section>
+
+  <div class="axis">
+    <div><span class="n">01 — READ</span><h3>場所を読む</h3><p>失われたもの、残っているものから設計を始める。<br />→ 輪島朝市の再建</p></div>
+    <div><span class="n">02 — COMPUTE</span><h3>計算で形にする</h3><p>動線や高さを入力にして、形を生成する。<br />→ ナンドの連鎖</p></div>
+    <div><span class="n">03 — MAKE</span><h3>実際につくる</h3><p>材料の役割を分け、運べる重さで組み上げる。<br />→ 収納付き屋台</p></div>
+  </div>
+
+  <div class="section-head"><h2 id="works">目次</h2><span>DRAWING LIST — {works.length} WORKS</span></div>
+  <IndexTable works={works} />
+
+  <div class="section-head"><h2>作品</h2><span>SHEETS</span></div>
+  <div class="cards">
+    {works.filter((w) => w.data.group !== 'E').map((w) => <WorkCard work={w} size={cardSize(w)} />)}
+  </div>
+</Base>
