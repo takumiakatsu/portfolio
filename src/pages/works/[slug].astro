@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkMeta from '../../components/WorkMeta.astro';
+import Pager from '../../components/Pager.astro';
+import Figure from '../../components/mdx/Figure.astro';
+import { hasPage, pagerNeighbors } from '../../lib/works';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.filter(hasPage).map((work) => ({
+    params: { slug: work.id },
+    props: { work, ...pagerNeighbors(works, work.id) },
+  }));
+}
+
+const { work, prev, next } = Astro.props;
+const { data } = work;
+const { Content } = await render(work);
+---
+<Base title={data.title} description={data.claim}>
+  <section class="work-head">
+    <div>
+      <span class="no">{data.no} — {data.axis.join(' / ')}</span>
+      <h1>{data.title}</h1>
+      <p class="claim">{data.claim}</p>
+    </div>
+    <WorkMeta data={data} />
+  </section>
+
+  {data.cover && <Figure src={data.cover} alt={data.coverAlt ?? `${data.title}のメイン写真`} caption={data.coverCaption ?? data.title} fig={1} />}
+
+  <Content />
+
+  <Pager prev={prev} next={next} />
+</Base>

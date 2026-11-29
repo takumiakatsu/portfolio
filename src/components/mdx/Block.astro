@@ -1,0 +1,9 @@
+---
+/** 作品ページの節。左に番号と見出し、右に本文。 */
+interface Props { n: number; title: string }
+const { n, title } = Astro.props;
+---
+<section class="block">
+  <div class="label">{String(n).padStart(2, '0')}<b>{title}</b></div>
+  <div class="body"><slot /></div>
+</section>

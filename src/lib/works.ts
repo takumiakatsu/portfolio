@@ -14,6 +14,8 @@ export type WorkData = {
   axis: Axis[];
   status: '公開' | '準備中';
   cover?: ImageMetadata;
+  coverAlt?: string;
+  coverCaption?: string;
   claim: string;
   tools?: string[];
   video?: string;

@@ -1,0 +1,39 @@
+---
+no: A-02
+title: ナンドの連鎖
+group: A
+year: 2025
+type: 設計演習（長谷工）
+collab: 共同
+myPart: Grasshopper・模型図面・矩計図・3Dプリント
+axis: [COMPUTE]
+status: 公開
+cover: ./01-model.jpg
+coverAlt: リボン状の外壁が何層にも巻き付く白い模型と、段ボールの地形
+coverCaption: 模型
+claim: モノの棲家と人の居場所を等価に扱い、小さな空間を連ねる住まい。
+tools: [Rhino, Grasshopper]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import InOut from '../../../components/mdx/InOut.astro';
+import flow from './09-flow.jpg';
+import curve from './08-curve.jpg';
+import plan from './02-plan.jpg';
+import model from './05-model.jpg';
+
+<Block n={1} title="外壁の生成">
+  動線と高さから、リボン状の外壁を生成する。動線のパターンと、場所ごとの外壁の高さを Grasshopper の入力にした。
+
+  <InOut>
+    <Fragment slot="inputs">
+      <Figure src={flow} alt="動線のパターンの図" caption="入力 1：動線" fig={2} />
+      <Figure src={curve} alt="外壁の高さの曲線" caption="入力 2：高さ" fig={3} />
+    </Fragment>
+    <Figure src={plan} alt="リボン状の外壁で囲まれた住戸の平面図" caption="出力：平面" fig={4} />
+  </InOut>
+</Block>
+
+<Block n={2} title="模型">
+  <Figure src={model} alt="模型の内部" caption="模型" fig={5} />
+</Block>

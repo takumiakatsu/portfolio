@@ -1,0 +1,66 @@
+---
+no: A-03
+title: 収納付き屋台
+group: A
+year: 2026
+type: 制作（緑ヶ丘団地）
+collab: 共同
+myPart: 設計・制作
+axis: [MAKE]
+status: 公開
+cover: ./make0623.jpg
+coverAlt: 中庭に置かれた、アルミの骨組みと木の収納でできた屋台
+coverCaption: 完成した屋台（2026.06）
+claim: ふだんは集会場の収納。イベントの日は押して外へ運び、屋根を広げれば屋台になる。
+tools: [アルミフレーム（G-Fun）, 針葉樹構造用合板, OSB合板, パイン集成材]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import Compare from '../../../components/mdx/Compare.astro';
+import Tips from '../../../components/mdx/Tips.astro';
+import zu3 from './zu3.jpg';
+import zu14 from './zu14.jpg';
+import cookie from './cookie02.jpg';
+
+<Numbers items={[
+  { value: '103', unit: '本', label: 'FRAMES — 総延長 約53m' },
+  { value: '255', unit: '点', label: 'JOINTS & PARTS' },
+  { value: '2', unit: '人', label: 'で押して運べる' },
+  { value: '4', unit: 'か月', label: '製作期間（構想2週間・設計1か月）' },
+]} />
+
+<Block n={1} title="室内から屋外へ">
+  緑ヶ丘団地の集会場では、住民が集まるイベントが開かれている。ただ、活動は室内で完結し、団地の広場はあまり使われていなかった。集会場の活動をそのまま屋外へ広げられれば、通りがかった人も気軽に立ち寄れる。その媒介として、収納付きの屋台を構想した。
+
+  ふだんは集会場で、イベントの道具や備品をしまう収納家具として置いておく。イベントの日は中身を入れたまま押して運び、屋根を広げればそのまま屋台になる。
+</Block>
+
+<Block n={2} title="木材からアルミへ">
+  使うのは学生だけでなく、団地の住民の方々。大きな屋根をもったまま、誰でも無理なく運べて開け閉めできることを優先して、材料から見直した。
+
+  <Compare
+    before="2×4材や垂木で組む。大きな屋根を張り出すと全体が重くなり、運び出しや屋根の開閉が使う人の負担になる。"
+    after="骨組みをアルミフレーム（G-Fun）にし、面と仕上げを木にする。軽くて丈夫で、動く仕組みを組み込みやすい。団地を管理する公社に提案し、実現した。"
+  />
+
+  <Figure src={zu3} alt="フレームの種類ごとに色分けした屋台の骨組みの図" caption="フレームの使い分け（NT・NH・NL・SH）" fig={2} />
+</Block>
+
+<Block n={3} title="3つの工夫">
+  <Tips items={[
+    { title: '屋根をワンステップで開閉', text: '屋根のフレームを水平に引き出して広げ、しまうときはフレーム用キャッチで受けて固定する。閉じればコンパクトになり、集会場にしまえる。' },
+    { title: '側面の高さを変えられる', text: 'リニアクランパーで、側面のフレームを好きな高さで止められる。日よけや飾り付け、商品の見せ方に合わせて調整できる。' },
+    { title: '運べて、倒れにくい', text: 'アルミの骨組みで、大きな屋根でも二人で押して運べる。適度な重さがあるので屋外でも倒れにくい。大径タイヤで芝生や段差も越える。' },
+  ]} />
+
+  <Figure src={zu14} alt="屋台の断面図と断面詳細図" caption="断面図 A ／ 断面詳細図 A" fig={3} />
+</Block>
+
+<Block n={4} title="使われ方">
+  <p class="quote">使い方を説明するつもりだったけれど、店主さんは説明を待たずに、お店の準備を始めた。</p>
+
+  2026年10月、団地の広場で開いたイベントで、手作りの焼き菓子を売るお店として使われた。カウンターに商品を並べ、下の収納には在庫や備品を入れた。屋台のまわりに住民の方々が集まり、会話をしながら買い物を楽しむ様子が見られた。
+
+  <Figure src={cookie} alt="屋台のカウンターに並んだ焼き菓子" caption="カウンター（2026.10）" fig={4} />
+</Block>

@@ -1,0 +1,10 @@
+---
+import { withBase, workPath, type WorkLike } from '../lib/works';
+interface Props { prev?: WorkLike; next?: WorkLike }
+const { prev, next } = Astro.props;
+const toc = withBase('#works');
+---
+<nav class="pager">
+  {prev ? <a href={workPath(prev.id)}>← {prev.data.no} {prev.data.title}</a> : <a href={toc}>← 目次</a>}
+  {next ? <a href={workPath(next.id)}>{next.data.no} {next.data.title} →</a> : <a href={toc}>目次 →</a>}
+</nav>
