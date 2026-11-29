@@ -1,0 +1,12 @@
+---
+import { SITE } from '../site';
+import { withBase } from '../lib/works';
+---
+<header class="top">
+  <a class="brand" href={withBase('')}><b>{SITE.name}</b><span>{SITE.nameEn.toUpperCase()}</span></a>
+  <nav>
+    <a href={withBase('#works')}>WORKS</a>
+    <a href={withBase('about/')}>ABOUT</a>
+    <a href={withBase('about/#contact')}>CONTACT</a>
+  </nav>
+</header>
