@@ -1,0 +1,64 @@
+---
+no: D-01
+title: 品川浦コモンズ
+group: D
+year: 2024
+type: 建築設計製図Ⅴ（課題2）
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./render10.jpg
+coverAlt: 運河の水面に沿ってボートウォークが延び、マンションの足元に木の屋根が広がるパース
+coverCaption: 運河から見る
+claim: ボードウォークでつながる小さな居場所が、住民のコモンズになる。
+tools: [Rhino, AutoCAD, Lumion]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Compare from '../../../components/mdx/Compare.astro';
+import render6 from './render6.jpg';
+import render9 from './render9.jpg';
+import site from './site.jpg';
+import alley1 from './alley1.jpg';
+import alley3 from './alley3.jpg';
+import before from './before.jpg';
+import plan from './plan.jpg';
+import section from './section.jpg';
+import model from './model.jpg';
+
+<Block n={1} title="20年後の品川浦">
+  20年後の品川浦では、いま進んでいる再開発が機能し、観光客が増える一方で、住民のためのコモンスペースが失われていくのではないか。課題1で計画したフェリーターミナルとカフェは、都市に開かれてはいるものの、住民にとっては敷居が高い。
+
+  課題2では、フェリーターミナルからボートウォークでつながる敷地に、品川浦の住民が集うコモンスペースとして「建築β」を計画した。
+
+  <Figure src={render6} alt="運河沿いに並ぶマンションと、その足元をつなぐボートウォークのパース" caption="運河沿いのボートウォーク" fig={2} />
+</Block>
+
+<Block n={2} title="路地を読む">
+  品川浦には低層の建物が並び、路地が多い。路地を、周りの建物と道を共有するコモンスペースと捉え、建築βへの動線をつないだ。フェリーターミナルから延びるボートウォークを建築βに接続し、西の岸まで延ばすことで、路地のような新しい動線が生まれる。
+
+  <div class="pair">
+    <Figure src={alley1} alt="木造の家に挟まれた細い路地の写真" caption="品川浦の路地" fig={3} />
+    <Figure src={alley3} alt="路地とボートウォークを色分けして示した俯瞰の図" caption="俯瞰：路地とボートウォーク" fig={4} />
+  </div>
+
+  <Figure src={site} alt="フェリーターミナルから運河沿いに延びるボートウォークと敷地の配置図" caption="配置図" fig={5} />
+</Block>
+
+<Block n={3} title="4棟の足元を広げる">
+  <Compare
+    beforeLabel="いま"
+    afterLabel="建築β"
+    before="中高層のマンション3棟とオフィスビル1棟が、運河沿いに並んでいる。"
+    after="4棟の足元（1〜3階）に屋根を増築し、室内を改築して、内と外の空間を広げる。シェアキッチン・シェアリビング・シェアオフィスと、テラスを設ける。"
+  />
+
+  <Figure src={before} alt="増築前の4棟の建物の写真と模型" caption="増築前の4棟" fig={6} />
+  <Figure src={plan} alt="4棟の足元を曲線の屋根でつないだ平面図" caption="平面図" fig={7} />
+  <Figure src={section} alt="マンション3棟とオフィスビルの足元に共用の部屋を色分けした断面図" caption="断面図 A-A’" fig={8} />
+</Block>
+
+<Block n={4} title="模型と内観">
+  <Figure src={model} alt="曲線の屋根が4棟の足元をつなぐ白い模型" caption="模型" fig={9} />
+  <Figure src={render9} alt="木の屋根の下に柱が並ぶテラスのパース" caption="屋根の下のテラス" fig={10} />
+</Block>

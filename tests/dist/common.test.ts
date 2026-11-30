@@ -36,3 +36,7 @@ test('About に名前・所属・連絡先の欄', () => {
   expect(doc.text).toContain('東京工芸大学大学院 建築学専攻');
   expect(doc.querySelector('#contact')).not.toBeNull();
 });
+
+test('学籍番号がどのページにも出ない', () => {
+  for (const f of pages) expect(loadPage(f).text, f).not.toMatch(/2115002/);
+});

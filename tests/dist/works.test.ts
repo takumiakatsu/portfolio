@@ -44,3 +44,15 @@ test('屋台：期間の表記と、資料にない言い方をしない', () =>
   expect(t).toContain('ほかに構想2週間・設計1か月');
   expect(t).not.toContain('越える');
 });
+
+test('品川浦：個人作品として載り、担当欄は出ない', () => {
+  const doc = loadPage('works/shinagawa/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('品川浦コモンズ');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('D-01');
+  expect(doc.querySelector('td.mine')).toBeNull();
+});
+
+test('屋台の次は品川浦', () => {
+  const links = loadPage('works/yatai/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/shinagawa/');
+});
