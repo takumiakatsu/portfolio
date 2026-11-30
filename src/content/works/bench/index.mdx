@@ -1,0 +1,58 @@
+---
+no: P-06
+title: ころりんぐりん
+group: P
+year: 2025
+type: 未来チャレンジコンペ・保育園の園庭のベンチ
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./cover.jpg
+coverAlt: 保育園の園庭で、球を削った形の2つのベンチに子どもたちが座ったり寄りかかったりしているパース
+coverCaption: 園庭のベンチ
+claim: 球をぐりんと削って、子どもが吸い寄せられる穴をつくる。寝転ぶ、木のそばに座る、おしゃべりに夢中になる。そんな感覚のためのベンチ。
+tools: [Rhino, Lumion, Photoshop, Illustrator]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import diagram from './diagram.jpg';
+import site from './site.jpg';
+import tree from './tree.jpg';
+import elevation from './elevation.jpg';
+import section from './section.jpg';
+import sketch from './sketch.jpg';
+
+<Numbers items={[
+  { value: '2', unit: 'つ', label: '大きさのちがうベンチ' },
+  { value: '630 / 890', unit: 'mm', label: '高さ' },
+  { value: '2.5', unit: 'm', label: '提案範囲（三角形の2辺）' },
+]} />
+
+<Block n={1} title="4つの感覚">
+  大地にゴロンと転がり、大空をぼーっと眺める感覚。わさわさとした木のそばにそっと座り、静かな時間が流れていく感覚。お友達と夢中になっておしゃべりをして、あっという間に時間が飛んでいく感覚。そして、ぐりんと削られた穴に吸い寄せられていく感覚。
+
+  <Figure src={diagram} alt="白い球に2本の曲線を当て、その曲面で球を削って座る穴をつくる3段階のダイヤグラム" caption="球を削って座る穴をつくる" fig={2} />
+</Block>
+
+<Block n={2} title="園庭の隅に置く">
+  提案範囲は、保育園の園庭の隅にある、2辺が 2.5m の三角形。となりにはハナミズキが立ち、送り迎えや菜園へ向かう園児の動線が通る。
+
+  <div class="pair">
+    <Figure src={site} alt="隣地との境界とハナミズキのあいだに、黄色い三角形の提案範囲と園児の動線を描いた敷地図" caption="提案範囲（コンペの敷地図面）" fig={3} />
+    <Figure src={tree} alt="木の下の、球を削った2つのベンチに子どもが座り、手前に別の子どもが立つパース" caption="木のそばに座る" fig={4} />
+  </div>
+</Block>
+
+<Block n={3} title="2つの球">
+  高さ 630mm と 890mm の、大きさのちがう2つの球。大きい球は横から、小さい球は上から削っている。
+
+  <Figure src={elevation} alt="横縞の入った大小2つの球形のベンチを横から見た立面図" caption="立面図" fig={5} />
+  <Figure src={section} alt="大小2つの球を切った断面図。削った穴の形と、高さ630mmと890mmの寸法が入っている" caption="断面図" fig={6} />
+</Block>
+
+<Block n={4} title="三角形の中のスケッチ">
+  提案範囲の三角形を並べて描き、その中に曲線の形をいくつも描いて試した。
+
+  <Figure src={sketch} alt="スケッチブックに並んだ三角形の枠の中に、S字や波の形を鉛筆で描き比べたスケッチ" caption="スケッチ" fig={7} />
+</Block>
