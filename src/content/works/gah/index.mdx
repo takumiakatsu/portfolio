@@ -1,0 +1,33 @@
+---
+no: P-03
+title: 鳴沢村の山荘
+group: P
+year: 2024
+type: 田村研究室・GAギャラリーの住宅展（GA HOUSES）に向けた模型
+collab: 共同
+myPart: 屋根の展開図・模型製作
+axis: [MAKE]
+status: 公開
+cover: ./model3d.jpg
+coverAlt: 多角形の寄棟屋根をもつ山荘と、そこから延びる曲線のブリッジを描いた3Dモデル
+coverCaption: 山荘の3Dモデル
+claim: 多角形の寄棟屋根を展開図に開き、模型として組み立てる。
+tools: [Rhino]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import unfold from './unfold.jpg';
+import unfold50 from './unfold50.jpg';
+
+<Block n={1} title="施主のいる山荘を模型にする">
+  山梨県鳴沢村に計画された、施主のいる山荘のプロジェクト。GAギャラリーの住宅展（GA HOUSES）に向けて、研究室で模型をつくった。山荘は、多角形の平面に寄棟の屋根をかけ、曲線のブリッジで周りとつながる。
+</Block>
+
+<Block n={2} title="屋根を展開図に開く">
+  多角形の平面にかかる寄棟の屋根は、面ごとに形も傾きも違う。Rhinoのモデルから屋根の面を一枚ずつ平らに開いて展開図にし、模型の部材として切り出して組み立てた。
+
+  <div class="pair">
+    <Figure src={unfold} alt="寄棟屋根の4つの面と妻側の三角形を平らに開いた線画の展開図" caption="屋根の展開図" fig={2} />
+    <Figure src={unfold50} alt="切り欠きのある屋根の面と三角形の面を、一続きに開いた線画の展開図" caption="模型用の屋根展開図" fig={3} />
+  </div>
+</Block>

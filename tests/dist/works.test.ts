@@ -138,3 +138,13 @@ test('SDR：P-02 の共同作品で、担当を書き、ディスプレイウォ
   const links = loadPage('works/displaywall/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/sdr/');
 });
+
+test('鳴沢村の山荘：P-03 の共同作品で、担当を書き、SDレビューの模型の次に来る', () => {
+  const doc = loadPage('works/gah/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('鳴沢村の山荘');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('P-03');
+  expect(doc.querySelector('td.mine')?.text).toContain('屋根の展開図');
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/sdr/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/gah/');
+});
