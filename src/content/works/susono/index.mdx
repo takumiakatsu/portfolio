@@ -1,0 +1,58 @@
+---
+no: P-04
+title: 裾野の山荘
+group: P
+year: 2025
+type: 田村研究室・山荘の計画
+collab: 共同
+myPart: スタディ・模型補助・岩スキャン
+axis: [READ, MAKE]
+status: 公開
+cover: ./sitemodel.jpg
+coverAlt: 敷地模型の上に、白い3Dプリントの岩が道に沿って並び、その奥に切妻屋根の山荘の模型が建つ写真
+coverCaption: 3Dプリントの岩を並べた敷地模型
+claim: 敷地の岩をスキャンして3Dプリントし、地形と岩の並びの中で山荘を考える。
+tools: [Rhino, 3Dスキャン, 3Dプリント]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import site1 from './site1.jpg';
+import site2 from './site2.jpg';
+import rocks from './rocks.jpg';
+import volume from './volume.jpg';
+import engawa2 from './engawa2.jpg';
+import section from './section.jpg';
+import study1 from './study1.jpg';
+
+<Numbers items={[
+  { value: '81', unit: '個', label: '番号を振って位置を記録した岩' },
+]} />
+
+<Block n={1} title="林の中の敷地">
+  敷地は、林の中を通る道に沿った斜面。2025年6月に敷地を訪れ、道沿いに並ぶ岩と地形を記録した。
+
+  <div class="pair">
+    <Figure src={site1} alt="木々に囲まれた舗装路と、道沿いの石積みと草地の写真" caption="敷地の前の道" fig={2} />
+    <Figure src={site2} alt="道沿いの斜面に茂る低木と、その上に広がる林の写真" caption="道沿いの斜面" fig={3} />
+  </div>
+</Block>
+
+<Block n={2} title="岩をスキャンして模型に置く">
+  道沿いの岩をスキャンし、3Dプリントで模型用の岩をつくった。岩に1から81まで番号を振って地形図に位置を落とし、敷地模型の上に並べた。
+
+  <Figure src={rocks} alt="等高線の地形図の上に、1から81までの番号を付けた岩の位置を示した図" caption="岩の位置。番号ごとに地形図に落とした" fig={4} />
+</Block>
+
+<Block n={3} title="スタディ">
+  2層の山荘と、地形に沿って長く延びる縁側の案を、Rhinoのモデルと模型で検討した。
+
+  <div class="pair">
+    <Figure src={volume} alt="切妻屋根と片流れの屋根を組み合わせた、2層の山荘の3Dモデル" caption="2層の山荘の案" fig={5} />
+    <Figure src={engawa2} alt="等高線の地形の上で、2層の棟から長い屋根と柱の列が延びる3Dモデル" caption="地形に沿って延びる縁側の案" fig={6} />
+  </div>
+  <div class="pair">
+    <Figure src={section} alt="切妻屋根の2層の棟を切断し、床の段差と階段を見せた断面モデル" caption="断面のスタディ" fig={7} />
+    <Figure src={study1} alt="白いスチレンボードでつくった、切妻屋根の山荘のスタディ模型を上から見た写真" caption="スタディ模型" fig={8} />
+  </div>
+</Block>

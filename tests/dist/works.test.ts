@@ -148,3 +148,13 @@ test('鳴沢村の山荘：P-03 の共同作品で、担当を書き、SDレビ�
   const links = loadPage('works/sdr/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/gah/');
 });
+
+test('裾野の山荘：P-04 の共同作品で、担当を書き、鳴沢村の山荘の次に来る', () => {
+  const doc = loadPage('works/susono/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('裾野の山荘');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('P-04');
+  expect(doc.querySelector('td.mine')?.text).toContain('岩スキャン');
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/gah/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/susono/');
+});
