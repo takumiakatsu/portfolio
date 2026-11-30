@@ -202,3 +202,14 @@ test('研究室の棚：P-07 の個人作品で、寸法を出し、ころりん
   const links = loadPage('works/bench/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/lab-shelf/');
 });
+
+test('シェルの研究：T-01 の個人作品で、試行数を出し、研究室の棚の次に来る', () => {
+  const doc = loadPage('works/shell/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('形と構造を、同時に解く');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('T-01');
+  expect(doc.querySelector('td.mine')).toBeNull();
+  expect(doc.querySelector('.numbers')?.text).toContain('1000');
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/lab-shelf/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/shell/');
+});

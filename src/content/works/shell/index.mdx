@@ -1,0 +1,66 @@
+---
+no: T-01
+title: 形と構造を、同時に解く
+group: T
+year: 2026
+type: 研究・Kangaroo2 × Karamba3D × Tunny による形状スタディ（途中経過）
+collab: 個人
+axis: [COMPUTE]
+status: 公開
+cover: ./shells.png
+coverAlt: 色分けされたたくさんのシェルの形が、格子状に並ぶ Rhino の画面
+coverCaption: 最適化の途中で生まれたシェルの群
+claim: 最適化は、答えを出す道具ではなく、形と力の関係を読むための道具。シェルと門形フレームで、重さと変形を同時に小さくする形を探した。
+tools: [Grasshopper, Kangaroo2, Karamba3D, Tunny, Python]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import workflow from './workflow.png';
+import model from './model.png';
+import paretoShell from './pareto-shell.png';
+import shellVariables from './shell-variables.png';
+import paretoFrame from './pareto-frame.png';
+import frameAbc from './frame-abc.png';
+
+<Numbers items={[
+  { value: '1000', unit: '回', label: 'シェルの試行' },
+  { value: '98', unit: '個', label: 'シェルのパレート解' },
+  { value: '750', unit: '通り', label: '門形フレームの試行' },
+]} />
+
+<Block n={1} title="問いと方法">
+  意匠を決めてから構造を確かめる、という順番では、形と力の関係を設計の材料にできない。そこで、形状生成（Kangaroo2）、構造解析（Karamba3D）、最適化（Tunny）を一つの流れにつなぎ、形と構造を同時に探す。
+
+  目的は二つ。重さを小さくすることと、変形（最大変位）を小さくすること。この二つは両立しないため、多目的最適化（NSGA-II）で「これ以上どちらも良くできない解」の集まり、パレートフロントを求める。
+
+  <Figure src={workflow} alt="形状生成、構造解析、最適化の3つのまとまりを色分けしてつないだ Grasshopper のキャンバス" caption="形状生成 → 構造解析 → 最適化を、くり返しでつなぐ" fig={2} />
+  <Figure src={model} alt="4つの脚で立つシェルを、解析結果で色分けしたモデル" caption="シェルの解析モデル" fig={3} />
+</Block>
+
+<Block n={2} title="シェル：1000回試して、わかったこと">
+  固定点の間隔（X・Y）と厚みを変数に、1000の形を計算した。パレート解は98個。A（軽さ優先）から C（剛さ優先）へ移ると、重さは約4.8倍、変位は約1/25になる。
+
+  <Figure src={paretoShell} alt="重さを横軸、最大変位を縦軸にとり、1000回の試行を灰色の点、98個のパレート解を橙の線で示し、A・B・Cの3点に印をつけたグラフ" caption="シェルのパレートフロント" fig={4} />
+
+  ところが、パレート解の変数を調べると、固定点の間隔はほぼすべて下限の500に集まっていた。最適化が実際に動かしていたのは厚みだけで、A・B・Cは形が同じで、厚みが違うだけだった。
+
+  「何を変数にするか」で、探せる形の範囲が決まってしまう。形を探したいなら、厚みは固定し、形を決める変数だけで解く必要がある。
+
+  <Figure src={shellVariables} alt="固定点の間隔X、間隔Y、厚みの3つの変数について、全試行とパレート解の分布を比べたヒストグラム。XとYのパレート解は下限の500に集まっている" caption="パレート解の変数の分布" fig={5} />
+</Block>
+
+<Block n={3} title="門形フレーム：断面で効率を探す">
+  スパン、高さ、H形鋼の断面寸法（H・B・フランジ厚・ウェブ厚）の6つを変数に、750通りを計算した。パレート解は64個。
+
+  B は、A の約1.6倍の重さで、変位を半分以下（0.39 → 0.17mm）にしている。それより先は、重さを2倍にしても変位はほとんど減らない（C：0.12mm）。パレートフロントの「膝」にあたる B が、材料に対して最も効率の良い解になっている。
+
+  <div class="pair">
+    <Figure src={paretoFrame} alt="重さを横軸、最大変位を縦軸にとり、750通りの試行と64個のパレート解を示し、A・B・Cに印をつけたグラフ" caption="門形フレームのパレートフロント" fig={6} />
+    <Figure src={frameAbc} alt="A軽さ優先、Bバランス、C剛さ優先の3つの門形フレームと、それぞれのH形鋼の断面を同じ縮尺で並べた図" caption="A・B・C の門形と断面（門形の部材の太さは誇張）" fig={7} />
+  </div>
+</Block>
+
+<Block n={4} title="次へ">
+  次は、修士設計（輪島朝市）の軸組に展開する。スパンは設計条件として固定し、断面は規格品から選ぶ。住宅サイズの部材を組み直して大空間をつくるとき、どこを補えば効率よく剛くなるかを、この方法で探る。
+</Block>
