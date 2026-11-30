@@ -1,0 +1,46 @@
+import { expect, test } from 'vitest';
+import { allHtmlFiles, loadPage, pageExists } from './helpers';
+
+test('公開作品のページがあり、準備中はない', () => {
+  expect(pageExists('works/nando/')).toBe(true);
+  expect(pageExists('works/yatai/')).toBe(true);
+  expect(pageExists('works/wajima/')).toBe(false);
+});
+
+test('ナンド：見出しと担当', () => {
+  const doc = loadPage('works/nando/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('ナンドの連鎖');
+  expect(doc.querySelector('td.mine')?.text.trim()).toBe('Grasshopper・模型図面・矩計図・3Dプリント');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('A-02');
+});
+
+test('ナンドの前後リンクは屋台へ', () => {
+  const links = loadPage('works/nando/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/yatai/');
+});
+
+test('準備中の作品へのリンクはどこにもない', () => {
+  for (const f of allHtmlFiles()) {
+    const hrefs = loadPage(f).querySelectorAll('a[href]').map((a) => a.getAttribute('href') ?? '');
+    expect(hrefs.some((h) => h.includes('works/wajima')), f).toBe(false);
+  }
+});
+
+test('屋台：数字の帯と3つの工夫、製作費は出さない', () => {
+  const doc = loadPage('works/yatai/');
+  expect(doc.querySelector('.numbers')).not.toBeNull();
+  expect(doc.querySelectorAll('.tips > div').length).toBe(3);
+  expect(doc.querySelector('td.mine')?.text.trim()).toBe('設計・制作');
+  expect(doc.text).not.toMatch(/d{1,3}(,d{3})+円/);
+});
+
+test('作品ページの画像はすべて alt を持つ', () => {
+  for (const p of ['works/nando/', 'works/yatai/'])
+    for (const img of loadPage(p).querySelectorAll('img')) expect(img.getAttribute('alt')?.trim(), p).toBeTruthy();
+});
+
+test('屋台：期間の表記と、資料にない言い方をしない', () => {
+  const t = loadPage('works/yatai/').text;
+  expect(t).toContain('ほかに構想2週間・設計1か月');
+  expect(t).not.toContain('越える');
+});

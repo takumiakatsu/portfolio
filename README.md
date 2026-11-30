@@ -1,6 +1,8 @@
 # 赤津 拓実 — Webポートフォリオ
 
-Astro で作った静的サイト。GitHub Pages（`/portfolio/`）で公開する。設計は `docs/設計.md`、実装計画は `docs/実装計画.md`、最初の見た目の試作は `docs/spike/`。
+Astro で作った静的サイト。GitHub Pages（`/portfolio/`）で公開する。設計書・実装計画・最初の試作は、公開しない資料なのでこのリポジトリの外（OneDrive）に置いている。
+
+このリポジトリは公開される。顔が写った写真、公開前の資料、個人的なメモは入れない（`tests/unit/public-repo.test.ts` が履歴まで確かめる）。リポジトリ名を `portfolio` 以外にするときは、`astro.config.mjs` の `base` も同じ名前にする。
 
 ## 使い方
 
