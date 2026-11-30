@@ -117,3 +117,14 @@ test('谷中の集合住宅：D-07 の個人作品で、建築概要の数字を
   const links = loadPage('works/housing/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/yanaka/');
 });
+
+test('ディスプレイウォール：P-01 の共同作品で、担当を書き、谷中の集合住宅の次に来る', () => {
+  const doc = loadPage('works/displaywall/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('ディスプレイウォール');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('P-01');
+  expect(doc.querySelector('td.mine')?.text).toContain('設計・施工管理');
+  expect(doc.querySelector('.numbers')?.text).toContain('225');
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/yanaka/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/displaywall/');
+});

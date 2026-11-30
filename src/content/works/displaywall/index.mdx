@@ -1,0 +1,54 @@
+---
+no: P-01
+title: ディスプレイウォール
+group: P
+year: 2025
+type: ミドラボ（田村研究室）・団地集会所の棚
+collab: 共同
+myPart: 設計・施工管理
+axis: [MAKE]
+status: 公開
+cover: ./wall.jpg
+coverAlt: 集会所の壁に沿って、木の縦材と横材、単管パイプを組み合わせた棚が並ぶ写真
+coverCaption: 完成したディスプレイウォール
+claim: モノを並べる棚が、団地の集会所に人を集める。
+tools: [3Dプリント]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import shelf from './shelf.jpg';
+import plan from './plan.jpg';
+import section from './section.jpg';
+import spacer from './spacer.jpg';
+import spacers from './spacers.jpg';
+import pipe from './pipe.jpg';
+
+<Numbers items={[
+  { value: '225', unit: 'mm', label: '柱と柱のあいだの隙間' },
+  { value: '500〜2,000', unit: 'mm', label: '組み合わせる部材の長さ' },
+  { value: '5', unit: 'つ', label: '機能（本棚・小物置き・ハンギングバー・カーテンレール・ベンチ）' },
+]} />
+
+<Block n={1} title="壁に沿って棚をつくる">
+  厚木市緑ヶ丘団地の集会所の改修にあわせて、水回りと集会室を仕切る壁に沿って棚をつくった。2×4材・垂木・単管パイプ・アルミパイプを組み合わせ、本棚、小物置き、ハンギングバー、カーテンレール、ベンチの機能をもたせている。完成後、棚は出窓と連続しながら集会所の中心として使われている。
+
+  <Figure src={shelf} alt="壁沿いに続く木の棚を端から見通した写真。白衣が掛かり、赤い座面のベンチが付いている" caption="壁沿いに続く棚。段ごとに材の種類と使い方を変える" fig={2} />
+</Block>
+
+<Block n={2} title="幅225mmの隙間に部材を組み合わせる">
+  柱は既存の開口部に合わせたため、スパンは一定でない。幅225mmの隙間に、長さ500〜2,000mmほどの部材を組み合わせてつくる。段ごと・スパンごとに、何を置くかと、どの材を渡すかを決めた。
+
+  <Figure src={plan} alt="柱の位置z1〜z14と1〜5段目ごとに、2×4材・垂木材・単管パイプの配置と、本・食器・ベンチなどの用途を示した棚の平面図" caption="段ごとの棚平面図。緑が2×4材、黄が垂木材、青が単管パイプ" fig={3} />
+  <Figure src={section} alt="柱のあいだ225mmの隙間に、各段の部材とハンギングバー・カーテンレール・水槽を納めた断面詳細図" caption="断面詳細図" fig={4} />
+</Block>
+
+<Block n={3} title="地域の人と学生でつくる">
+  施工は地域の人と学生のワークショップで行った（2025年6月28日）。部材にはあらかじめビス穴をあけておき、当日は位置を確かめながら留めた。
+
+  <div class="pair">
+    <Figure src={spacer} alt="木の部材のあいだに挟まれた、黄色い3Dプリントのスペーサー" caption="部材の間隔を決める3Dプリントのスペーサー。施工の手間を減らし、装飾として棚を彩る" fig={5} />
+    <Figure src={spacers} alt="箱に入った、色とりどりの3Dプリントのスペーサー" caption="3Dプリントのスペーサー" fig={6} />
+  </div>
+  <Figure src={pipe} alt="木の横材の下に、クランプで留めた2本の単管パイプ" caption="単管パイプは現場で位置を決め、クランプで留めた" fig={7} />
+</Block>
