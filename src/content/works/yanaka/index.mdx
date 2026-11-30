@@ -1,0 +1,72 @@
+---
+no: D-07
+title: 参道につどう
+group: D
+year: 2023
+type: 建築設計製図Ⅳ（第一課題）・谷中のまちとつながる集合住宅
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./sando.jpg
+coverAlt: ガラス張りの住棟にはさまれた、石畳の参道を人が歩くパース
+coverCaption: 参道
+claim: 隣の神社へ参道を通し、分棟の住棟のあいだに路地をつくる。参道に向かい合うコモンスペースで、住民とまちがつどう集合住宅。
+tools: [Rhino, AutoCAD, Lumion]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import site from './site.jpg';
+import aerial from './aerial.jpg';
+import aerial2 from './aerial2.jpg';
+import plan1 from './plan1.jpg';
+import alley from './alley.jpg';
+import glass from './glass.jpg';
+import unit from './unit.jpg';
+import perspectives from './perspectives.jpg';
+import sections from './sections.jpg';
+import models from './models.jpg';
+
+<Numbers items={[
+  { value: '3176', unit: '㎡', label: '延床面積' },
+  { value: '818', unit: '㎡', label: '建築面積' },
+  { value: '6', unit: '階', label: '鉄筋コンクリート造、一部鉄骨造' },
+]} />
+
+<Block n={1} title="神社へ参道を通す">
+  課題は、東京都台東区谷中に50戸の集合住宅を計画し、まちとつながるオープンスペースを提案するもの。
+
+  計画地に隣接する小さな敷地には、周辺の建物に囲われた神社がある。谷中には「神社や寺院が周辺環境に開かれている」という界隈性があるが、この神社にはそれが感じられなかった。そこで、周囲に開くために参道を通し、人々を受け入れることで、その土地に新陳代謝をうながす。定期的に神社を交えて祭りなどの行事を企画し、住民どうしのコミュニティをつくることもできる。
+
+  <Figure src={site} alt="木造の住宅が密集する谷中のまちの中に、分棟の住棟と参道を配置した配置図" caption="配置図（S=1:500）" fig={2} />
+</Block>
+
+<Block n={2} title="分棟と路地">
+  分棟の建物にすることで、どの住棟もコモンスペースに隣り合い、周囲に開いたゾーニングができる。複数の路地をつくることで、さまざまな方向からアクセスできる。
+
+  <div class="pair">
+    <Figure src={aerial} alt="密集した街区の中に、段状に重なる分棟の住棟が並ぶ俯瞰パース" caption="俯瞰" fig={3} />
+    <Figure src={aerial2} alt="並木の奥に、ガラスの階段室と白い住棟が組み合わさる俯瞰パース" caption="並木側から" fig={4} />
+  </div>
+  <Figure src={plan1} alt="三角形の敷地に分棟の住棟を配置し、そのあいだを参道と路地が通る1階平面図" caption="配置図兼1階平面図（S=1:200）" fig={5} />
+</Block>
+
+<Block n={3} title="参道に向かい合うコモンスペース">
+  各棟のコモンスペースは参道に沿って向かい合い、オープンスペース（共有空間）が広がって、一体感のある空間が生まれる。コモンスペースには共有リビングを設け、住棟を越えて行き来したり、外の人を招き入れたりもできる。
+
+  住戸へは、オープンスペース（参道）、コモンスペース（共有リビング）、住戸の順に入る。家を出入りするときに住民どうしで話したり、一緒にくつろいだりできる、開放感のある空間になっている。
+
+  <div class="pair">
+    <Figure src={alley} alt="ガラス張りのコモンスペースと外階段にはさまれた路地のパース" caption="路地" fig={6} />
+    <Figure src={glass} alt="ガラス張りのコモンスペースが面する、参道沿いの広場のパース" caption="参道沿いのコモンスペース" fig={7} />
+  </div>
+</Block>
+
+<Block n={4} title="住戸と断面">
+  <div class="pair">
+    <Figure src={unit} alt="リビング・ダイニングの前に、斜めに広がるテラスをもつ住戸の平面図と断面図" caption="1戸平面図・断面図（S=1:50）" fig={8} />
+    <Figure src={perspectives} alt="テラスが張り出す住戸の外観パースと、大きな窓から緑が見える内観パース" caption="住戸の外観・内観" fig={9} />
+  </div>
+  <Figure src={sections} alt="段状にセットバックする住棟の立面図2面と、パン屋・コモンスペース・住戸が重なる断面図2面" caption="立面図・断面図（S=1:200）" fig={10} />
+  <Figure src={models} alt="青いスタイロフォームのボリューム模型と、白い模型で路地や住棟のあいだを撮った写真" caption="模型" fig={11} />
+</Block>
