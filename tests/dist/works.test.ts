@@ -213,3 +213,14 @@ test('シェルの研究：T-01 の個人作品で、試行数を出し、研究
   const links = loadPage('works/lab-shelf/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/shell/');
 });
+
+test('自作ツール：T-02 の個人作品で、3つのツールを載せ、シェルの研究の次に来る', () => {
+  const doc = loadPage('works/tools/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('形をつくる道具を、自分でつくる');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('T-02');
+  expect(doc.querySelector('td.mine')).toBeNull();
+  expect(doc.querySelector('.numbers')?.text).toContain('761');
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/shell/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/tools/');
+});

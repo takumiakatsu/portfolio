@@ -1,0 +1,44 @@
+---
+no: T-02
+title: 形をつくる道具を、自分でつくる
+group: T
+year: 2026
+type: 道具・Grasshopper と Dynamo の小さなツール
+collab: 個人
+axis: [COMPUTE]
+status: 公開
+cover: ./kawara.png
+coverAlt: 黒い J 形の瓦が寄棟の屋根面にすき間なく並び、棟に冠瓦がのった Rhino のモデル
+coverCaption: 能登瓦を並べた寄棟屋根
+claim: 曲線に沿う波、能登瓦の屋根、Revit の壁の一覧。設計の途中で手作業になるところを、小さなツールにして繰り返し使えるようにする。
+tools: [Python, Grasshopper, Rhino, Dynamo, Revit]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import sincrv from './sincrv.png';
+import dynamo from './dynamo.png';
+
+<Numbers items={[
+  { value: '761', unit: '枚', label: '並べた能登瓦（棟の部材20個は別）' },
+  { value: '5.5', unit: '秒', label: '能登瓦の屋根をつくる時間' },
+  { value: '1121', unit: '枚', label: 'Dynamo で一覧にした壁' },
+]} />
+
+<Block n={1} title="曲線に沿う波">
+  どんな曲線にも沿わせて正弦波をつくる、Grasshopper の Python コンポーネント。基準の曲線に、分割数・波の数・振幅・位相・波を立てる面の向きを入れると、波の曲線とそれが通る点を返す。曲線を長さで等分し、進む向きの右側へ振幅の分だけずらして点を打つ。閉じた曲線は始点に戻して閉じる。
+
+  <Figure src={sincrv} alt="平行な直線に沿う6本の波、ゆるい自由曲線に沿う波、円に沿って花のように波打つ線" caption="直線・自由曲線・円に当てた波" fig={2} />
+</Block>
+
+<Block n={2} title="能登瓦の屋根">
+  能登瓦（黒釉の J 形桟瓦）の断面をライブラリにし、のし瓦・冠瓦と一緒に屋根面へ並べる Python スクリプト。Rhino の MCP を使って、Grasshopper の Python3 コンポーネント（入力11・出力3、日本語のラベル）として組み込んだ。
+
+  切妻と寄棟の屋根で確かめ、瓦761枚と棟の部材20個を5.5秒でつくった。できた形はすべて閉じたソリッドになっている。
+</Block>
+
+<Block n={3} title="Revit の壁を一覧にする">
+  Revit のモデルから壁をすべて取り出し、「長さ」と「面積」を読んで見出しをつけ、CSV に書き出す Dynamo のグラフ。8つのノードでできている。
+
+  <Figure src={dynamo} alt="カテゴリの選択、要素の取得、パラメータの読み取り、見出しの追加、CSV への書き出しのノードを線でつないだ Dynamo のグラフ" caption="Dynamo のグラフ" fig={3} />
+</Block>
