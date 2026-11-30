@@ -1,5 +1,5 @@
 ---
-import { hasPage, workPath, type WorkLike } from '../lib/works';
+import { indexHref, type WorkLike } from '../lib/works';
 interface Props { works: WorkLike[] }
 const { works } = Astro.props;
 ---
@@ -7,12 +7,12 @@ const { works } = Astro.props;
   <thead><tr><th>NO.</th><th>作品</th><th class="hide-sm">区分</th><th>年</th><th class="hide-sm">状態</th></tr></thead>
   <tbody>
     {works.map((w) => {
-      const open = hasPage(w);
+      const href = indexHref(w);
       return (
-        <tr class={open ? 'link' : 'soon'}>
+        <tr class={href ? 'link' : 'soon'}>
           <td class="no">{w.data.no}</td>
           <td class="title">
-            {open ? <a href={workPath(w.id)}>{w.data.title}</a> : w.data.title}<br />
+            {href ? <a href={href}>{w.data.title}</a> : w.data.title}<br />
             <span class="tag">{w.data.type}</span><span class="tag">{w.data.collab}</span>
           </td>
           <td class="hide-sm">{w.data.axis.map((a) => <span class="tag on">{a}</span>)}</td>

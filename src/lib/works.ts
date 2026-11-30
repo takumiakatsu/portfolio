@@ -57,6 +57,18 @@ export function workPath(id: string, base?: string): string {
   return withBase(`works/${id}/`, base);
 }
 
+/** 初期の作品（E）は、一覧ページの中のその作品の位置へ。 */
+export function earlyPath(id: string, base?: string): string {
+  return withBase(`early/#${id}`, base);
+}
+
+/** 目次のリンク先：作品ページ、公開済みの初期の作品は一覧ページ、どちらでもなければなし。 */
+export function indexHref(w: WorkLike, base?: string): string | undefined {
+  if (hasPage(w)) return workPath(w.id, base);
+  if (w.data.status === '公開' && w.data.group === 'E') return earlyPath(w.id, base);
+  return undefined;
+}
+
 export function isValidSlug(s: string): boolean {
   return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 }

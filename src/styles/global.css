@@ -208,3 +208,9 @@ p { margin: 0; }
 .card.small { grid-column: span 4; }
 .card.small .cap h3 { font-size: 1.05rem; }
 @media (max-width: 760px) { .card.small { grid-column: span 12; } }
+
+/* 初期の作品 */
+.more { margin: -64px 0 96px; text-align: right; font-family: var(--f-mono); font-size: 0.85rem; }
+.more a { color: var(--accent); }
+.cards.early .card { scroll-margin-top: 24px; }
+.cards.early .card:target { outline: 2px solid var(--accent); outline-offset: 4px; }

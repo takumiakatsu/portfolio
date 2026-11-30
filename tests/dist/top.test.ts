@@ -13,7 +13,8 @@ test('一本の線と3つの軸', () => {
 
 test('目次：no 順、準備中はリンクなし', () => {
   const rows = doc.querySelectorAll('table.index tbody tr');
-  expect(rows.map((r) => r.querySelector('td.no')!.text.trim())).toEqual(['A-01', 'A-02', 'A-03', 'D-01', 'D-02', 'D-03', 'D-04', 'D-05', 'D-06', 'D-07', 'P-01', 'P-02', 'P-03', 'P-04', 'P-05']);
+  expect(rows.map((r) => r.querySelector('td.no')!.text.trim())).toEqual(['A-01', 'A-02', 'A-03', 'D-01', 'D-02', 'D-03', 'D-04', 'D-05', 'D-06', 'D-07', 'P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'E-01', 'E-02', 'E-03', 'E-04', 'E-05']);
+  expect(rows.at(-1)!.querySelector('a')?.getAttribute('href')).toBe('/portfolio/early/#yochien');
   expect(rows[0].classList.contains('soon')).toBe(true);
   expect(rows[0].querySelector('a')).toBeNull();
   expect(rows[0].text).toContain('準備中');
@@ -33,4 +34,16 @@ test('カード：準備中は wide の div、公開 A は half のリンク', (
   }
 });
 
-test('作品数の表示', () => expect(doc.querySelector('#works')!.parentNode.text).toContain('DRAWING LIST — 15 WORKS'));
+test('作品数の表示', () => expect(doc.querySelector('#works')!.parentNode.text).toContain('DRAWING LIST — 20 WORKS'));
+
+test('初期の作品：トップから一覧ページへ', () =>
+  expect(doc.querySelector('p.more a')?.getAttribute('href')).toBe('/portfolio/early/'));
+
+test('初期の作品の一覧：5作品を no 順に並べ、目次のリンク先 id をもつ', () => {
+  const early = loadPage('early/');
+  expect(early.querySelector('h1')?.text.trim()).toBe('初期の作品');
+  const cards = early.querySelectorAll('.cards.early > .card');
+  expect(cards.map((c) => c.getAttribute('id'))).toEqual(['pavilion', 'light', 'kasanaru', 'nobiru', 'yochien']);
+  expect(cards.map((c) => c.querySelector('.no')!.text)).toEqual(['E-01', 'E-02', 'E-03', 'E-04', 'E-05']);
+  for (const img of early.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+});

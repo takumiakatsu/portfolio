@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { sortWorks } from '../lib/works';
+
+const works = sortWorks(await getCollection('works', (w) => w.data.group === 'E' && w.data.status === '公開'));
+---
+<Base title="初期の作品">
+  <section class="statement">
+    <p class="eyebrow">EARLY WORKS — 2021–2022</p>
+    <h1>初期の作品</h1>
+    <p class="lead">学部1〜2年の設計課題です。</p>
+  </section>
+
+  <div class="section-head"><h2>作品</h2><span>{works.length} WORKS</span></div>
+  <div class="cards early">
+    {works.map((w) => (
+      <div class="card small" id={w.id}>
+        <div class="ph">
+          <Image src={w.data.cover!} alt={w.data.coverAlt ?? w.data.title} widths={[640, 1200].filter((x) => x < w.data.cover!.width).concat(Math.min(1200, w.data.cover!.width))} sizes="(max-width: 760px) 100vw, 400px" />
+        </div>
+        <div class="cap">
+          <span class="no">{w.data.no}</span><h3>{w.data.title}</h3><span class="year">{w.data.year}</span>
+          <p><span class="tag">{w.data.type}</span></p>
+          <p>{w.data.claim}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</Base>
