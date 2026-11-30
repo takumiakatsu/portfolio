@@ -31,7 +31,7 @@ test('屋台：数字の帯と3つの工夫、製作費は出さない', () => {
   expect(doc.querySelector('.numbers')).not.toBeNull();
   expect(doc.querySelectorAll('.tips > div').length).toBe(3);
   expect(doc.querySelector('td.mine')?.text.trim()).toBe('設計・制作');
-  expect(doc.text).not.toMatch(/d{1,3}(,d{3})+円/);
+  expect(doc.text).not.toMatch(/\d{1,3}(,\d{3})+円/); // 製作費は設計書9章で未決なので出さない
 });
 
 test('作品ページの画像はすべて alt を持つ', () => {
