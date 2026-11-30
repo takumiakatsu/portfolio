@@ -1,0 +1,58 @@
+---
+no: P-05
+title: スキップフロア
+group: P
+year: 2024
+type: 田村研究室・企業の新オフィス棟の計画
+collab: 共同
+myPart: 3Dモデリング・パース・模型製作・図面とボード
+axis: [READ, MAKE]
+status: 公開
+cover: ./model.jpg
+coverAlt: 外壁を外して各階の床と大階段が見える、白い4階建てオフィスの模型を斜めから見た写真
+coverCaption: 模型
+claim: フロアを3層と4層に分け、その高低差で上下の階が垣間見えるオフィス。
+tools: [Rhino, Lumion, AutoCAD, Illustrator]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import shape from './shape.jpg';
+import section from './section.jpg';
+import stairDiagram from './stair-diagram.jpg';
+import stair from './stair.jpg';
+import plan2 from './plan2.jpg';
+import modelSection from './model-section.jpg';
+import exterior from './exterior.jpg';
+
+<Numbers items={[
+  { value: '606.7', unit: '㎡', label: '延床面積' },
+  { value: '218.8', unit: '㎡', label: 'オフィス面積' },
+  { value: '3 / 4', unit: '層', label: 'メインフロアとサブフロア' },
+]} />
+
+<Block n={1} title="3層と4層のスキップフロア">
+  道路斜線から導いた形の隅を三角形に切り落とし、四角形のフロアを「メインエリア」、残りを「サブエリア」「吹き抜け」「機械室」とした。メインエリアは3層、サブエリアは4層に分かれ、段差で隔てられて、東の道路側へフロアが段々になっている。
+
+  メインフロアとサブフロアの高低差によって、上下の階を垣間見る・見られる関係が生まれ、見通しの良いオフィス空間になる。
+
+  <Figure src={shape} alt="台形の敷地形状から隅を落としてメインフロアを整え、3層のメインフロアと4層のサブフロアの高低差を示したダイアグラム" caption="形状の決め方と、メインフロア・サブフロアの関係" fig={2} />
+  <Figure src={section} alt="3層のオフィスと4層の倉庫・社長室・会議室・ピロティが階段をはさんで並ぶ断面図" caption="C-C'断面図（S=1:100）" fig={3} />
+</Block>
+
+<Block n={2} title="大階段">
+  吹き抜けには、2階から3階にかけて大きな半螺旋階段を設けた。中心ほど傾斜が急なこの階段は、中心付近を棚のように使い、傾斜が緩いところは座って作業できるほどの広さがある。
+
+  <div class="pair">
+    <Figure src={stairDiagram} alt="半螺旋階段の2階部分と3階部分を線で描き、移動する・物を置く・座るという使い方を書き込んだ図" caption="大階段の使い方" fig={4} />
+    <Figure src={stair} alt="木の天井の下、大階段に人が腰かけて前方のスクリーンを見ている内観パース" caption="大階段からスクリーンを見る" fig={5} />
+  </div>
+</Block>
+
+<Block n={3} title="平面と模型">
+  本社の休憩室と新しい棟の休憩室は、視線でつながる。
+
+  <Figure src={plan2} alt="台形の平面に、会議室・執務室・大階段・下駄箱エリアを配置し、視点の番号を書き込んだ2階平面図" caption="2階平面図" fig={6} />
+  <Figure src={modelSection} alt="外壁を外した白い模型を正面から見た写真。斜めに上る大階段と段違いの床が見える" caption="模型の断面" fig={7} />
+  <Figure src={exterior} alt="ガラス張りの外壁と、外階段のある4階建てオフィスの外観パース" caption="外観" fig={8} />
+</Block>
