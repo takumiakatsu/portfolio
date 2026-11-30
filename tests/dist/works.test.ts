@@ -65,3 +65,13 @@ test('図書館：D-03 の個人作品で、品川浦の次に来る', () => {
   const links = loadPage('works/shinagawa/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/library/');
 });
+
+test('コミュニティセンター：D-04 の個人作品で、図書館の次に来る', () => {
+  const doc = loadPage('works/community/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('積層農園');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('D-04');
+  expect(doc.querySelector('td.mine')).toBeNull();
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/library/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/community/');
+});

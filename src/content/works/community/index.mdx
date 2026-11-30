@@ -1,0 +1,48 @@
+---
+no: D-04
+title: 積層農園
+group: D
+year: 2023
+type: 建築設計製図Ⅲ（第二課題）・コミュニティセンター
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./render6.jpg
+coverAlt: 植栽と畑をのせた屋上が段状に重なるコミュニティセンターを、上から見たパース
+coverCaption: 全景
+claim: 屋上の畑で採れた野菜を、クッキングスタジオと農園カフェで分け合うコミュニティセンター。
+tools: [Rhino, AutoCAD, Lumion]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import render53 from './render53.jpg';
+import diagram from './diagram.jpg';
+import render28 from './render28.jpg';
+import render23 from './render23.jpg';
+import render24 from './render24.jpg';
+import render20 from './render20.jpg';
+
+<Block n={1} title="緑地と農地を整理する">
+  計画地は農園が豊かに栄え、まわりには栗林や竹林などの緑があふれている。ただ、その木々は殺風景に思えるほど圧迫感のある生え方をしていた。そこで、緑地と農地の配置を整理することから考えた。
+
+  <Figure src={render53} alt="三角形の敷地に細長い建物と緑地が並び、まわりを住宅が囲む配置のパース" caption="敷地と周辺" fig={2} />
+</Block>
+
+<Block n={2} title="こどもが親しめる場所">
+  「いかにコミュニティは可能か」を考えたとき、こどもが親しめる場所をつくることが大切だと思った。そこで敷地全体を、緑地を活かしたランドスケープとして設計した。もとからあった栗林はレベルを下げ、視界をさえぎらず、人が入り込みやすい配置にした。
+
+  こどもの動線と大人の動線を分け、そのあいだに大人がこどもを見守る場所を設けた。
+
+  <Figure src={diagram} alt="敷地の中を、大人の動線がまっすぐ、こどもの動線が曲がりながら公園へ抜ける様子を示した図" caption="大人の動線とこどもの動線" fig={3} />
+  <div class="pair">
+    <Figure src={render28} alt="段状に下がる広場の横に、木々が並ぶ緑地があるパース" caption="段状の広場と緑地" fig={4} />
+    <Figure src={render23} alt="段状の地形と緑地の先に、屋上に植栽をのせた建物が続くパース" caption="地形と建物" fig={5} />
+  </div>
+</Block>
+
+<Block n={3} title="屋上農園">
+  建物の中では、体験を共有することも大切だと考えた。屋上に農園を設け、同じ畑で採れた野菜をクッキングスタジオや農園カフェの料理に使う。人と人とのつながりが生まれる配置にした。
+
+  <Figure src={render24} alt="屋上に低い縁で囲まれた畑が並ぶパース" caption="屋上の畑" fig={6} />
+  <Figure src={render20} alt="屋上に植栽をのせ、段状に重なる建物の外観パース" caption="外観" fig={7} />
+</Block>
