@@ -1,0 +1,55 @@
+---
+no: D-05
+title: 眺望
+group: D
+year: 2023
+type: 建築設計製図Ⅲ（第一課題）・オフィスビル
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./exterior.jpg
+coverAlt: ガラスと鉄骨の外壁が折れ曲がりながら立ち上がるオフィスビルの外観パース
+coverCaption: 外観
+claim: 北の空の広がりを、オフィスの中から眺める。眺望を軸に組み立てたオフィスビル。
+tools: [Rhino, AutoCAD, Lumion]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import elevation from './elevation.jpg';
+import atrium from './atrium.jpg';
+import section from './section.jpg';
+import plan1 from './plan1.jpg';
+import offices from './offices.jpg';
+import interior from './interior.jpg';
+import plan4 from './plan4.jpg';
+import iso from './iso.jpg';
+
+<Block n={1} title="北の空">
+  計画地を訪れたとき、北の空が広々と感じられた。そこで、建物の中からの眺望が大切だと考えた。
+
+  <Figure src={elevation} alt="周りのビルにはさまれて建つ、ガラス張りのオフィスビルの立面図" caption="立面図" fig={2} />
+</Block>
+
+<Block n={2} title="3層吹抜けのアトリウム">
+  エントランスホールは、カフェ、シェアオフィス、ギャラリーを一望できる3層吹抜けの空間にした。スカイライトの光を落とすための鉄骨の軸組みで支えたアトリウムを設けている。アトリウムはオフィス部分をゆるやかに仕切り、歩道を歩く人が気軽に立ち寄れる、圧迫感のない開放的な空間になる。
+
+  <Figure src={atrium} alt="斜めの鉄骨が組まれた吹抜けに、階段状の床と階段が重なるアトリウムのパース" caption="アトリウム" fig={3} />
+  <Figure src={section} alt="下の階にカフェ・エントランスホール・ギャラリー・シェアオフィス、上の階にワークプレイスを色分けした断面パース" caption="断面パース A-A'（S=1:100）" fig={4} />
+  <Figure src={plan1} alt="多角形の敷地に、斜めに振った吹抜けと階段を置いた1階平面図" caption="1階平面図" fig={5} />
+</Block>
+
+<Block n={3} title="互い違いの吹抜け">
+  オフィスの中では、仕事の生産性を上げるため、眺望の良い場所にコミュニケーションスペースと開放感のある2層吹抜けを互い違いに設けた。東側のオフィスは床を半階分上げ、上下の階の距離感をやわらげている。西側のオフィスとは外部空間をはさんで、互いに垣間見る関係が生まれる。
+
+  <Figure src={offices} alt="東側オフィスと西側オフィスが外部空間をはさんで半階ずれ、視線が行き交う様子を示した図" caption="オフィスの構成" fig={6} />
+  <div class="pair">
+    <Figure src={interior} alt="床に開いた吹抜けと、その下で打ち合わせをする人を描いたオフィス内観のパース" caption="コミュニケーションスペース" fig={7} />
+    <Figure src={plan4} alt="執務机が並ぶオフィスの横に、鉄骨の吹抜けと会議室がある4階平面図" caption="4階平面図" fig={8} />
+  </div>
+</Block>
+
+<Block n={4} title="素材で仕切る">
+  RC造の耐震壁、スラブと階段と家具、ガラスとサッシとS造。テクスチャの違いや外部空間でゆるやかに空間を仕切り、建物全体に一体感が生まれるオフィスビルを設計した。
+
+  <Figure src={iso} alt="RC造の骨組み、床と階段、ガラスと鉄骨の外皮を分解して示したアイソメトリック図" caption="アイソメトリック図" fig={9} />
+</Block>

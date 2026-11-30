@@ -75,3 +75,13 @@ test('コミュニティセンター：D-04 の個人作品で、図書館の次
   const links = loadPage('works/library/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/community/');
 });
+
+test('オフィスビル：D-05 の個人作品で、コミュニティセンターの次に来る', () => {
+  const doc = loadPage('works/office/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('眺望');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('D-05');
+  expect(doc.querySelector('td.mine')).toBeNull();
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/community/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/office/');
+});
