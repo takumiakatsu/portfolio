@@ -1,0 +1,54 @@
+---
+no: D-06
+title: 表と裏
+group: D
+year: 2022
+type: 建築設計製図Ⅰ（課題2）・つながる集合住宅
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./model.jpg
+coverAlt: ずれながら重なる住戸とベランダ、中央の階段を見せた白い模型
+coverCaption: 模型
+claim: 神田川沿いに雁行して並ぶ集合住宅にならい、ずらしたベランダで上下の階と隣の住民がつながる集合住宅。
+tools: [手描き図面, 模型]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import river from './river.jpg';
+import study from './study.jpg';
+import model2 from './model2.jpg';
+import model3 from './model3.jpg';
+import plan1 from './plan1.jpg';
+import plan3 from './plan3.jpg';
+import section from './section.jpg';
+import inside from './inside.jpg';
+import axon from './axon.jpg';
+
+<Block n={1} title="神田川沿いの雁行">
+  敷地周辺の神田川沿いには、アパートやマンションなどの集合住宅が南向きに雁行して並んでいる。その配置にならって、建物のボリュームをスタディした。
+
+  <Figure src={river} alt="両側を護岸に挟まれた神田川と、川沿いに建つ集合住宅の写真" caption="敷地周辺の神田川" fig={2} />
+  <Figure src={study} alt="箱を雁行させてボリュームをつくる3段階のスケッチと、住戸とパブリックスペースの配置を示した手描きの図" caption="ボリュームのスタディ" fig={3} />
+</Block>
+
+<Block n={2} title="つながりのデザイン">
+  住戸は、ベランダの雁行した配置を使い、上下の階の人どうしの会話や、隣の住民と視線を交わせる場を設けた。アトリエは、創作する人の仕事場の様子を外の人が眺められるよう、全面ガラス張りの窓にした。
+
+  <div class="pair">
+    <Figure src={model2} alt="ずれて重なるベランダと外階段を斜めから見た白い模型" caption="雁行するベランダ" fig={4} />
+    <Figure src={model3} alt="角から見た、跳ね出したベランダが重なる白い模型" caption="角から見る" fig={5} />
+  </div>
+</Block>
+
+<Block n={3} title="通り抜けと集いの場">
+  1階の敷地の中央には公共のトイレを設け、外の人も通り抜けられる通路を開けた。3階の中央には天井の高い開放的なパブリックスペースを設け、住民の集いの場とした。
+
+  <Figure src={plan1} alt="2つの住棟のあいだに、通り抜けの通路と公共のトイレを置いた手描きの1階平面図" caption="1階平面図（S=1:50）" fig={6} />
+  <Figure src={plan3} alt="2つの住棟のあいだに、テーブルを置いたパブリックスペースがある手描きの3階平面図" caption="3階平面図（S=1:50）" fig={7} />
+  <div class="pair">
+    <Figure src={section} alt="外階段で上の階のベランダへのぼっていく様子を描いた手描きの断面図" caption="断面図" fig={8} />
+    <Figure src={inside} alt="天井の高い白い空間に、人の模型が立つ模型の内部写真" caption="模型の内部" fig={9} />
+  </div>
+  <Figure src={axon} alt="雁行して重なる住戸とベランダ、中央の階段を描いた手描きのアクソメ図" caption="アクソメ図" fig={10} />
+</Block>

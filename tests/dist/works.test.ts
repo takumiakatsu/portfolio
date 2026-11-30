@@ -96,3 +96,13 @@ test('卒業設計：D-02 の個人作品で、品川浦と図書館のあいだ
   expect(links).toContain('/portfolio/works/shinagawa/');
   expect(links).toContain('/portfolio/works/library/');
 });
+
+test('集合住宅：D-06 の個人作品で、オフィスビルの次に来る', () => {
+  const doc = loadPage('works/housing/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('表と裏');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('D-06');
+  expect(doc.querySelector('td.mine')).toBeNull();
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/office/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/housing/');
+});
