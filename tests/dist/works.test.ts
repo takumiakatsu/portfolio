@@ -128,3 +128,13 @@ test('ディスプレイウォール：P-01 の共同作品で、担当を書き
   const links = loadPage('works/yanaka/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/displaywall/');
 });
+
+test('SDR：P-02 の共同作品で、担当を書き、ディスプレイウォールの次に来る', () => {
+  const doc = loadPage('works/sdr/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('SDレビュー2024の模型');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('P-02');
+  expect(doc.querySelector('td.mine')?.text).toContain('展開図');
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/displaywall/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/sdr/');
+});

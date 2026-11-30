@@ -1,0 +1,51 @@
+---
+no: P-02
+title: SDレビュー2024の模型
+group: P
+year: 2024
+type: 田村研究室・SDレビュー2024に向けた模型
+collab: 共同
+myPart: 3Dモデリング・模型図面・展開図・パース
+axis: [MAKE]
+status: 公開
+cover: ./facade.jpg
+coverAlt: 切妻の屋根がいくつも連なり、ガラスの屋根と屋上の階段をもつ白い建築模型
+coverCaption: 模型の外観
+claim: 3Dモデルから展開図を起こし、4階建てのオフィスを白い模型に立ち上げる。
+tools: [Rhino]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import glass from './glass.jpg';
+import long from './long.jpg';
+import model3d from './model3d.jpg';
+import perspective from './perspective.jpg';
+import unfold from './unfold.jpg';
+import stair from './stair.jpg';
+import shelf from './shelf.jpg';
+
+<Block n={1} title="模型で設計を示す">
+  SDレビューは、実現を前提に設計中・施工中の建築を、ドローイングと模型で示す展覧会。研究室で設計していたオフィスビルを、SDレビュー2024に向けて模型にした。切妻の屋根が連なる外観に、ガラスの屋根と屋上へ上がる階段を組み合わせている。
+
+  <div class="pair">
+    <Figure src={glass} alt="ガラスの屋根と大きな窓がある側から見た白い建築模型" caption="ガラスの屋根がかかる面" fig={2} />
+    <Figure src={long} alt="外壁を外し、各階の床とデスクが見える長手方向の模型" caption="各階の床が見える長手方向" fig={3} />
+  </div>
+</Block>
+
+<Block n={2} title="3Dモデルから展開図へ">
+  Rhinoで建物をモデリングし、そこから外壁、各階の内壁、階段や手すり、コアなどを部品ごとの展開図に起こして模型をつくった。階段まわりはパースで確かめた。
+
+  <div class="pair">
+    <Figure src={model3d} alt="Rhinoで作成した、切妻の屋根が連なる建物の3Dモデル" caption="Rhinoの3Dモデル" fig={4} />
+    <Figure src={perspective} alt="吹抜けの階段と手すりを線で描いたパース" caption="階段まわりのパース" fig={5} />
+  </div>
+  <Figure src={unfold} alt="屋上階の手すりと階段、4階屋外の手すり、エレベーターのコア、柱を部品ごとに並べた展開図" caption="模型用の展開図（手すり・階段・コア）" fig={6} />
+</Block>
+
+<Block n={3} title="内部">
+  <div class="pair">
+    <Figure src={stair} alt="デスクが並ぶオフィスの奥に、ピンクの大階段と棚が見える模型の内観" caption="デスクの奥に大階段" fig={7} />
+    <Figure src={shelf} alt="格子状の棚と、その中を上るピンクの階段を写した模型の内観" caption="格子の棚と階段" fig={8} />
+  </div>
+</Block>
