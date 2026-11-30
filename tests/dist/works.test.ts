@@ -191,3 +191,14 @@ test('ころりんぐりん：P-06 の個人作品で、寸法を出し、スキ
   const links = loadPage('works/office-bt/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/bench/');
 });
+
+test('研究室の棚：P-07 の個人作品で、寸法を出し、ころりんぐりんの次に来る', () => {
+  const doc = loadPage('works/lab-shelf/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('研究室の棚');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('P-07');
+  expect(doc.querySelector('td.mine')).toBeNull();
+  expect(doc.querySelector('.numbers')?.text).toContain('600');
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/bench/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/lab-shelf/');
+});
