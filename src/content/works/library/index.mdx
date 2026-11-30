@@ -1,0 +1,61 @@
+---
+no: D-03
+title: Step up library
+group: D
+year: 2023
+type: 建築設計製図Ⅳ（第二課題）・図書館
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./exterior.jpg
+coverAlt: ガラスの外壁をもつボリュームが段状に重なる図書館の外観パース
+coverCaption: 外観
+claim: 駅の地下道から入り、段違いの4つのフロアをスロープでつなぐ図書館。
+tools: [Rhino, AutoCAD, Lumion]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import plaza from './plaza.jpg';
+import section from './section.jpg';
+import plan from './plan.jpg';
+import floors from './floors.jpg';
+import slope from './slope.jpg';
+import stair from './stair.jpg';
+import models from './models.jpg';
+import furniture from './furniture.jpg';
+import shelves from './shelves.jpg';
+
+<Block n={1} title="駅とつながる図書館">
+  課題の敷地は、本厚木駅前の「厚木市シティプラザ」の跡地。中央図書館が入る建物だが、駅前の地下道やバスセンターとは十分につながっていなかった。ここに、交通ネットワークと接続した次の世代の図書館を計画する。
+
+  <Figure src={plaza} alt="階段状の広場と、その上に張り出す建物のパース" caption="外部の広場" fig={2} />
+</Block>
+
+<Block n={2} title="地下道から始める">
+  駅とつながる図書館を考えたとき、地下道からの接続が重要だと考え、地下の計画から始めた。地下道に接する部分には、東京工芸大学の連携施設として、カラボギャラリーの過去のアーカイブや新作を展示する。地下道から誰でも立ち寄りやすい入口になる。
+
+  視聴覚ホールはギャラリーの隣に置き、展示作品のレクチャーホールとしても使えるようにした。地下道からは外部空間やレストランにもつながるので、図書館を使わない人も立ち寄れる。
+
+  <Figure src={section} alt="地下のギャラリーから上に向かって、段違いの開架スペースが積み重なる断面図" caption="断面図（桃：ギャラリー、緑：開架スペース、青：レストラン）" fig={3} />
+  <Figure src={plan} alt="三角形の敷地に柱と書架が並ぶ平面図" caption="平面図" fig={4} />
+</Block>
+
+<Block n={3} title="段違いの4つのフロア">
+  図書館の部分は、段違いにした4つの棟のフロアをスロープでつなぎ、斜めに抜ける空間をつくった。それぞれの棟が閉じず、建物全体の一体感を感じられる。
+
+  事務室と会議室は上の階に置き、書庫からはエレベーターで移動図書館の車庫につながる。このエレベーターはレストランの厨房への搬入にも使える。
+
+  <Figure src={floors} alt="外壁を外して、段違いに重なる各階の床を見せたパース" caption="段違いのフロア" fig={5} />
+  <div class="pair">
+    <Figure src={slope} alt="書架の横をのぼる木の階段とスロープのパース" caption="フロアをつなぐ段差" fig={6} />
+    <Figure src={stair} alt="本棚に囲まれた階段のパース" caption="本棚と階段" fig={7} />
+  </div>
+  <Figure src={models} alt="各階の床が見える白い模型と、周りの建物を青で表したボリューム模型" caption="模型" fig={8} />
+</Block>
+
+<Block n={4} title="本棚">
+  座って本を読む、移動する、机に本を置いて読む、机で勉強する。さまざまな行為をうながす本棚を、1/10 の図面で提案した。
+
+  <Figure src={furniture} alt="大小の四角い棚を組み合わせ、座る場所や机になるくぼみをつくった本棚の立面図" caption="本棚（S=1:10）" fig={9} />
+  <Figure src={shelves} alt="壁一面の本棚に囲まれた開架スペースのパース" caption="開架スペース" fig={10} />
+</Block>

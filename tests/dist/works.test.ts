@@ -56,3 +56,12 @@ test('屋台の次は品川浦', () => {
   const links = loadPage('works/yatai/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/shinagawa/');
 });
+
+test('図書館：D-03 の個人作品で、品川浦の次に来る', () => {
+  const doc = loadPage('works/library/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('Step up library');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('D-03');
+  expect(doc.querySelector('td.mine')).toBeNull();
+  const links = loadPage('works/shinagawa/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/library/');
+});

@@ -13,7 +13,7 @@ test('一本の線と3つの軸', () => {
 
 test('目次：no 順、準備中はリンクなし', () => {
   const rows = doc.querySelectorAll('table.index tbody tr');
-  expect(rows.map((r) => r.querySelector('td.no')!.text.trim())).toEqual(['A-01', 'A-02', 'A-03', 'D-01']);
+  expect(rows.map((r) => r.querySelector('td.no')!.text.trim())).toEqual(['A-01', 'A-02', 'A-03', 'D-01', 'D-03']);
   expect(rows[0].classList.contains('soon')).toBe(true);
   expect(rows[0].querySelector('a')).toBeNull();
   expect(rows[0].text).toContain('準備中');
@@ -22,7 +22,7 @@ test('目次：no 順、準備中はリンクなし', () => {
 
 test('カード：準備中は wide の div、公開 A は half のリンク', () => {
   const cards = doc.querySelectorAll('.cards > .card');
-  expect(cards).toHaveLength(4);
+  expect(cards).toHaveLength(5);
   expect(cards[0].tagName).toBe('DIV');
   expect(cards[0].classList.contains('wide') && cards[0].classList.contains('soon')).toBe(true);
   expect(cards[3].tagName).toBe('A');
@@ -33,4 +33,4 @@ test('カード：準備中は wide の div、公開 A は half のリンク', (
   }
 });
 
-test('作品数の表示', () => expect(doc.querySelector('#works')!.parentNode.text).toContain('DRAWING LIST — 4 WORKS'));
+test('作品数の表示', () => expect(doc.querySelector('#works')!.parentNode.text).toContain('DRAWING LIST — 5 WORKS'));
