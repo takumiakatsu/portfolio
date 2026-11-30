@@ -13,7 +13,7 @@ test('一本の線と3つの軸', () => {
 
 test('目次：no 順、準備中はリンクなし', () => {
   const rows = doc.querySelectorAll('table.index tbody tr');
-  expect(rows.map((r) => r.querySelector('td.no')!.text.trim())).toEqual(['A-01', 'A-02', 'A-03', 'D-01', 'D-02', 'D-03', 'D-04', 'D-05', 'D-06', 'D-07', 'P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'E-01', 'E-02', 'E-03', 'E-04', 'E-05']);
+  expect(rows.map((r) => r.querySelector('td.no')!.text.trim())).toEqual(['A-01', 'A-02', 'A-03', 'D-01', 'D-02', 'D-03', 'D-04', 'D-05', 'D-06', 'D-07', 'D-08', 'P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'E-01', 'E-02', 'E-03', 'E-04', 'E-05']);
   expect(rows.at(-1)!.querySelector('a')?.getAttribute('href')).toBe('/portfolio/early/#yochien');
   expect(rows[0].classList.contains('soon')).toBe(true);
   expect(rows[0].querySelector('a')).toBeNull();
@@ -23,7 +23,7 @@ test('目次：no 順、準備中はリンクなし', () => {
 
 test('カード：準備中は wide の div、公開 A は half のリンク', () => {
   const cards = doc.querySelectorAll('.cards > .card');
-  expect(cards).toHaveLength(15);
+  expect(cards).toHaveLength(16);
   expect(cards[0].tagName).toBe('DIV');
   expect(cards[0].classList.contains('wide') && cards[0].classList.contains('soon')).toBe(true);
   expect(cards[3].tagName).toBe('A');
@@ -34,7 +34,7 @@ test('カード：準備中は wide の div、公開 A は half のリンク', (
   }
 });
 
-test('作品数の表示', () => expect(doc.querySelector('#works')!.parentNode.text).toContain('DRAWING LIST — 20 WORKS'));
+test('作品数の表示', () => expect(doc.querySelector('#works')!.parentNode.text).toContain('DRAWING LIST — 21 WORKS'));
 
 test('初期の作品：トップから一覧ページへ', () =>
   expect(doc.querySelector('p.more a')?.getAttribute('href')).toBe('/portfolio/early/'));

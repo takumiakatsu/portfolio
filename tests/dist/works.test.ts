@@ -118,14 +118,14 @@ test('谷中の集合住宅：D-07 の個人作品で、建築概要の数字を
   expect(links).toContain('/portfolio/works/yanaka/');
 });
 
-test('ディスプレイウォール：P-01 の共同作品で、担当を書き、谷中の集合住宅の次に来る', () => {
+test('ディスプレイウォール：P-01 の共同作品で、担当を書き、軒下の家の次に来る', () => {
   const doc = loadPage('works/displaywall/');
   expect(doc.querySelector('h1')?.text.trim()).toBe('ディスプレイウォール');
   expect(doc.querySelector('.work-head .no')?.text).toContain('P-01');
   expect(doc.querySelector('td.mine')?.text).toContain('設計・施工管理');
   expect(doc.querySelector('.numbers')?.text).toContain('225');
   for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
-  const links = loadPage('works/yanaka/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  const links = loadPage('works/nokishita/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/displaywall/');
 });
 
@@ -168,4 +168,15 @@ test('オフィス BT：P-05 の共同作品で、担当と建築概要を出し
   for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
   const links = loadPage('works/susono/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links).toContain('/portfolio/works/office-bt/');
+});
+
+test('軒下の家：D-08 の個人作品で、建築概要を出し、参道につどうの次に来る', () => {
+  const doc = loadPage('works/nokishita/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('軒下の家');
+  expect(doc.querySelector('.work-head .no')?.text).toContain('D-08');
+  expect(doc.querySelector('td.mine')).toBeNull();
+  expect(doc.querySelector('.numbers')?.text).toContain('138');
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  const links = loadPage('works/yanaka/').querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
+  expect(links).toContain('/portfolio/works/nokishita/');
 });

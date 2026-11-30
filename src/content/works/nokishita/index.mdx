@@ -1,0 +1,77 @@
+---
+no: D-08
+title: 軒下の家
+group: D
+year: 2025
+type: 建築設計計画特論Ⅳ・住宅
+collab: 個人
+axis: [READ, MAKE]
+status: 公開
+cover: ./cover.jpg
+coverAlt: 柱と梁が連なる木の室内から、大きな開口ごしに庭と丘を見るパース
+coverCaption: 軒下から庭を見る
+claim: 裏庭からリビング、軒下の縁側、そして庭へ。深い庇の下で、内と外のあいだの「間」が少しずつ移り変わる住まい。
+tools: [Rhino, Lumion, AutoCAD, Illustrator, 3Dプリント]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import engawa from './engawa.jpg';
+import corridor from './corridor.jpg';
+import plans from './plans.jpg';
+import section from './section.jpg';
+import volume from './volume.jpg';
+import print from './print.jpg';
+import model from './model.jpg';
+import roof from './roof.jpg';
+import modelIn from './model-in.jpg';
+import modelThrough from './model-through.jpg';
+
+<Numbers items={[
+  { value: '350', unit: '㎡', label: '敷地面積' },
+  { value: '103', unit: '㎡', label: '建築面積' },
+  { value: '138', unit: '㎡', label: '延床面積' },
+]} />
+
+<Block n={1} title="「間」でつなぐ">
+  裏庭からリビング、軒下の縁側、そして庭へ。空間は「間（ま）」のグラデーションでゆるやかにつながり、深い庇がつくる陰影と柱のリズムが、日々の暮らしのリズムを整える。
+
+  はっきりした境界をつくらず、季節や時間に合わせて居場所がにじみ合う。家族は風や光の移ろいに合わせて、自由に居場所を選ぶ。縁側は客間にも屋外のリビングにもなり、表の庭に面した庇の下の半屋外の空間は、近所の人とのゆるやかな交わりを生む。
+
+  <div class="pair">
+    <Figure src={corridor} alt="木の床と柱が奥へ続き、左側の大きなガラス戸から庭が見える通りのパース" caption="ガラス戸に沿った通り" fig={2} />
+    <Figure src={engawa} alt="扇形に広がる垂木の下、窓辺のベンチと格子のある室内のパース" caption="垂木が広がる室内" fig={3} />
+  </div>
+</Block>
+
+<Block n={2} title="平面と断面">
+  柱は 2275・3071・4779mm の間隔で、左右対称に並ぶ。1階と2階に屋根を重ね、1階の深い軒が建物のまわりを囲む。
+
+  <div class="pair">
+    <Figure src={plans} alt="左右対称の柱のグリッドに、1階のリビング・ダイニング・キッチンと2階の3室を描いた平面図" caption="1階・2階平面図" fig={4} />
+    <Figure src={section} alt="1階の深い軒と2階の屋根が重なり、軒下に縁側がある断面図" caption="断面図" fig={5} />
+  </div>
+</Block>
+
+<Block n={3} title="ボリュームを並べる">
+  敷地図の上に、発泡スチロールのブロックを並べて、建物の大きさと配置を考えた。
+
+  <Figure src={volume} alt="敷地の寸法を書いた図面の上に、青い発泡スチロールのブロックを組み合わせて置いたスタディ" caption="ボリュームのスタディ" fig={6} />
+</Block>
+
+<Block n={4} title="3Dプリントの構造模型">
+  柱と梁の骨組みを、3Dプリンターで構造模型として出力した。
+
+  <Figure src={print} alt="白い樹脂で3Dプリントした骨組みの模型と、屋根と壁のある外観の模型を並べた写真" caption="骨組みの模型（左）と外観の模型（右）" fig={7} />
+</Block>
+
+<Block n={5} title="1/20 の木の模型">
+  実際の部材の断面と長さを1/20に直した部材表と、垂木の長さの表をつくり、木材を切って組み上げた。四隅では、垂木が扇形に広がる。
+
+  <Figure src={model} alt="木の柱と梁と扇形の垂木で組んだ1/20の住宅模型を正面から見た写真" caption="1/20 模型" fig={8} />
+  <Figure src={roof} alt="四隅から扇形に垂木が広がる1/20模型を真上から見た写真" caption="上から見た垂木" fig={9} />
+  <div class="pair">
+    <Figure src={modelIn} alt="模型の軒下から、柱とガラス戸が奥まで続く通りを見た写真" caption="軒下の通り" fig={10} />
+    <Figure src={modelThrough} alt="格子の建具のあいだから、室内を通して反対側の庭まで見通す模型写真" caption="室内の見通し" fig={11} />
+  </div>
+</Block>
