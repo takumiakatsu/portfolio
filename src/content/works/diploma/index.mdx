@@ -1,0 +1,71 @@
+---
+no: D-02
+title: メイド・イン・アイカワ
+group: D
+year: 2025
+type: 卒業設計・半原水源地跡地の再生
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./pool.jpg
+coverAlt: 水辺に、有機的な形の木造の屋根が低く架かるパース
+coverCaption: 水辺の屋根
+claim: 放置された水源地の跡地と、となりのベトナム寺院。土木の構築物を建築に変え、異文化が共存する場所にする。
+tools: [Rhino, Lumion, 3Dプリント]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import axon from './axon.jpg';
+import units from './units.jpg';
+import plan from './plan.jpg';
+import base from './base.jpg';
+import dome from './dome.jpg';
+import aerial from './aerial.jpg';
+import retreat from './retreat.jpg';
+import temple from './temple.jpg';
+import river from './river.jpg';
+import stone from './stone.jpg';
+
+<Block n={1} title="半原水源地跡地">
+  神奈川県愛甲郡愛川町に放置されている「半原水源地跡地」は、1921年に整備された軍用水道の起点施設で、かつては横須賀軍港に工業用水を送っていた産業遺構である。
+
+  外国人が県内最多に達する愛川町で、この施設と隣接するベトナム寺院の文化的な価値に着目した。土木の構築物を建築へ改築し、異文化の共存と産業遺構の再生を、「環境ユニット」の相互作用による「環境クラスター」として形づくる。
+
+  <Figure src={axon} alt="中津川沿いの水源地跡地に、エントランス・道の駅・寺子屋・リトリートを配置した全体のアクソメ図" caption="全体のアクソメ" fig={2} />
+</Block>
+
+<Block n={2} title="3つの環境ユニット">
+  プログラムは3つの環境ユニットからなる。
+
+  1. 道の駅：国道のバイパスによる交通の休憩所
+  2. 寺子屋（ベトナム寺の行事Ⅰ）：日本語教育の施設
+  3. リトリート（ベトナム寺の行事Ⅱ）：休養の施設
+
+  3つが互いに感染し合い、環境クラスターが生まれる。道の駅と寺子屋からは、外国人と日本人が交流する場。寺子屋とリトリートからは、宗教行事の「学」的な日常と「俗」的な非日常。道の駅とリトリートからは、閉じた水源地跡地から開いた自然への誘導。
+
+  <Figure src={units} alt="閉じた環境ユニットが重なり合い、互いに干渉し合うクラスターになるまでを4段階で示した図" caption="環境ユニットから環境クラスターへ" fig={3} />
+</Block>
+
+<Block n={3} title="プールに架ける木の屋根">
+  水源地の巨大なプールに有機的な木造の屋根を架け、道の駅などの地域のコミュニティをつくる。擁壁は一部を積極的に切り開き、キッチンカーが乗り入れるフードコートや、木造の屋根架構の台座として使う。
+
+  架構のデザインは、彼らの故郷の雰囲気を少しでも感じられるよう、竹造の屋根のリサーチをもとに木造で模倣した。
+
+  <Figure src={plan} alt="プールの中に、曲がりくねった道の駅とフードコート、スケート場、多目的広場、寺子屋を配置した平面図と断面図" caption="道の駅・寺子屋 平面図、道の駅 断面図（S=1:1000）" fig={4} />
+  <div class="pair">
+    <Figure src={base} alt="石積みの円形の段の上に、円盤状の屋根が浮かぶパース" caption="台座と屋根" fig={5} />
+    <Figure src={dome} alt="放射状に木の部材が並ぶドームの下に、机と椅子が並ぶ内観パース" caption="屋根の内側" fig={6} />
+  </div>
+</Block>
+
+<Block n={4} title="川辺のリトリート">
+  川まで伸びる屋根が、「川辺のリトリート」の空間をつくりだす。
+
+  <Figure src={aerial} alt="ベトナム寺院の前から、水路を越えて川辺まで伸びる屋根を上から見たパース" caption="川まで伸びる屋根" fig={7} />
+  <Figure src={retreat} alt="参道の交差点から、円形の多目的室・キッチン・トイレが連なるリトリートの平面図と断面図" caption="リトリート 平面図・断面図（S=1:800）" fig={8} />
+  <div class="pair">
+    <Figure src={temple} alt="川辺の円形のテラスから、山を背にしたベトナム寺院を望むパース" caption="川辺から寺院を望む" fig={9} />
+    <Figure src={river} alt="アーチ状に開いた屋根の下から、川と寺院を見るパース" caption="屋根の下から" fig={10} />
+  </div>
+  <Figure src={stone} alt="木の屋根の下を、石積みの曲面の壁が仕切る室内のパース" caption="石の壁と木の屋根" fig={11} />
+</Block>
