@@ -13,7 +13,7 @@ const { works } = Astro.props;
         <tr class={href ? 'link' : 'soon'} data-axes={w.data.axis.join(' ')}>
           <td class="no">{w.data.no}</td>
           <td class="title">
-            {w.data.icon && <Image class="icon" src={w.data.icon} width={56} height={56} alt="" aria-hidden="true" />}
+            {w.data.icon && <Image class="icon" src={w.data.icon} width={56} height={56} alt="" aria-hidden="true" loading="eager" />}
             {href ? <a href={href}>{w.data.title}</a> : w.data.title}<br />
             <span class="tag">{w.data.type}</span><span class="tag">{w.data.collab}</span>{w.data.axis.map((a) => <span class="tag on show-sm">{a}</span>)}
           </td>
