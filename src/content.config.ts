@@ -22,6 +22,10 @@ const works = defineCollection({
         myPart: z.string().optional(),
         axis: z.array(z.enum(AXES)).min(1),
         status: z.enum(['公開', '準備中']),
+        /** true にすると、サイトのどこにも出さない（ファイルは残す）。 */
+        hidden: z.boolean().optional(),
+        /** true にすると、トップのカードの並びの最後へ送る（目次は番号順のまま）。 */
+        bottom: z.boolean().optional(),
         cover: image().optional(),
         icon: image().optional(),
         coverAlt: z.string().optional(),

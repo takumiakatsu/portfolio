@@ -11,3 +11,32 @@ cover: ./cover.jpg
 coverAlt: 三角形の塔から3方向に低い棟がのびる、バルサ材の模型
 claim: 時間とともに変わる光の向きと強さを、方角ごとに読む。強い光が入る南は開口部を小さく、弱い光が入る北は大きくして、光と闇の差をつくった。
 ---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import parts from './parts.jpg';
+import inside from './inside.jpg';
+import wall from './wall.jpg';
+import wall2 from './wall2.jpg';
+import terrain from './terrain.jpg';
+
+
+<Block n={1} title="光を読む">
+  時間とともに変わる光の向きと強さを、方角ごとに読む。強い光が入る南は開口部を小さく、弱い光が入る北は大きくして、光と闇の差をつくった。
+</Block>
+
+<Block n={2} title="模型">
+  バルサ材の模型で、壁の開口と、室内に回る光を確かめた。
+
+  <Figure src={wall2} alt="三角形の塔から3方向に低い棟がのびる、バルサ材の模型を斜め上から見た写真" caption="模型：三角形の塔と3つの棟" fig={2} />
+  <div class="pair">
+    <Figure src={wall} alt="小さな窓のあいた、バルサ材の壁が続く模型を横から見た写真" caption="壁の開口" fig={3} />
+    <Figure src={inside} alt="壁の内側が、光を受けてうっすらと橙色に見えるバルサ材の模型" caption="壁の内側" fig={4} />
+  </div>
+</Block>
+
+<Block n={3} title="つくる">
+  <div class="pair">
+    <Figure src={parts} alt="緑のカッティングマットの上に、バルサ材から切り出した部材と、三角形の枠が並ぶ写真" caption="部材の切り出し" fig={5} />
+    <Figure src={terrain} alt="等高線を重ねた白い地形の模型の上に、敷地の形を線で描いた写真" caption="敷地の地形の模型" fig={6} />
+  </div>
+</Block>

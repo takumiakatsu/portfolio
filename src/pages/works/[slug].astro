@@ -4,10 +4,10 @@ import Base from '../../layouts/Base.astro';
 import WorkMeta from '../../components/WorkMeta.astro';
 import Pager from '../../components/Pager.astro';
 import Figure from '../../components/mdx/Figure.astro';
-import { hasPage, pagerNeighbors } from '../../lib/works';
+import { hasPage, listed, pagerNeighbors } from '../../lib/works';
 
 export async function getStaticPaths() {
-  const works = await getCollection('works');
+  const works = (await getCollection('works')).filter(listed);
   return works.filter(hasPage).map((work) => ({
     params: { slug: work.id },
     props: { work, ...pagerNeighbors(works, work.id) },
@@ -19,9 +19,9 @@ const { data } = work;
 const { Content } = await render(work);
 ---
 <Base title={data.title} description={data.claim}>
-  <section class="work-head">
+  <section class="work-head" data-no={data.no}>
     <div>
-      <span class="no">{data.no} — {data.axis.join(' / ')}</span>
+      <span class="eyebrow">{data.axis.join(' / ')}</span>
       <h1>{data.title}</h1>
       <p class="claim">{data.claim}</p>
     </div>

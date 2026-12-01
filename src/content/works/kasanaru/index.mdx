@@ -11,3 +11,32 @@ cover: ./cover.jpg
 coverAlt: 角材の骨組みでつくった、屋根の形がちがう5つの箱がつながる模型
 claim: 床の高さを少しずつ変えた部屋が重なる住宅。ふつうは「移動する」だけの廊下に、「くつろぐ」「読書する」「絵を描く」といった動詞を重ねた。
 ---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import sitePlan from './site-plan.jpg';
+import siteLayers from './site-layers.jpg';
+import volumes from './volumes.jpg';
+import frameInside from './frame-inside.jpg';
+import frameSide from './frame-side.jpg';
+
+
+<Block n={1} title="動詞を重ねる">
+  床の高さを少しずつ変えた部屋が重なる住宅。ふつうは「移動する」だけの廊下に、「くつろぐ」「読書する」「絵を描く」といった動詞を重ねた。
+</Block>
+
+<Block n={2} title="敷地と配置の検討">
+  敷地の地形を、等高線の層に起こして、その上で箱の置き方を検討した。
+
+  <div class="pair">
+    <Figure src={sitePlan} alt="敷地の形と道を黒い線で描いた、白い台紙の配置の検討" caption="配置の検討" fig={2} />
+    <Figure src={siteLayers} alt="薄い白い板を重ねて、斜面をつくった敷地の模型" caption="敷地の地形の模型" fig={3} />
+  </div>
+  <Figure src={volumes} alt="敷地の模型の上に、屋根の形がちがう白い箱をいくつも置いて、配置を検討している写真" caption="箱を置いて検討する" fig={4} />
+</Block>
+
+<Block n={3} title="骨組みの模型">
+  <div class="pair">
+    <Figure src={frameInside} alt="敷地の台紙の上に置いた、仕切りのある白い箱の模型を、上から見た写真" caption="箱の内側の仕切り" fig={5} />
+    <Figure src={frameSide} alt="角材の骨組みでつくった、屋根の形がちがう箱がつながる模型を、横から見た写真" caption="骨組みの模型" fig={6} />
+  </div>
+</Block>

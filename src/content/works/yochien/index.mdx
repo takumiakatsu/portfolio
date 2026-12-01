@@ -11,3 +11,22 @@ cover: ./cover.jpg
 coverAlt: ゆるやかに波打つ床を細い柱が支える、白い模型を横から見た写真
 claim: ゆるやかに波打つ床を、細い柱で支えた幼稚園の案。
 ---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import modelTop from './model-top.jpg';
+import sitePlan from './site-plan.jpg';
+import plaza from './plaza.jpg';
+
+
+<Block n={1} title="波打つ床">
+  ゆるやかに波打つ床を、細い柱で支えた幼稚園の案。
+
+  <Figure src={modelTop} alt="波打つ床の輪郭をもつ、ドーナツ形の模型を斜め上から見た写真" caption="模型" fig={2} />
+</Block>
+
+<Block n={2} title="敷地のまわり">
+  <div class="pair">
+    <Figure src={plaza} alt="木々に囲まれた、広い舗装の広場の写真" caption="敷地まわりの写真" fig={3} />
+    <Figure src={sitePlan} alt="敷地まわりの建物を、線と色の印で描きこんだ、手描きの配置図" caption="配置の検討" fig={4} />
+  </div>
+</Block>

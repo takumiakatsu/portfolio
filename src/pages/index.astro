@@ -3,99 +3,79 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import IndexTable from '../components/IndexTable.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { AXES, hasPage, sortWorks, withBase, type WorkLike } from '../lib/works';
+import { SITE } from '../site';
+import { AXES, listed, sortWorks, type WorkLike } from '../lib/works';
 
-const works = sortWorks(await getCollection('works'));
-function cardSize(w: WorkLike) {
-  if (w.data.group !== 'A') return 'small';
-  return hasPage(w) ? 'half' : 'wide';
-}
+const works = sortWorks((await getCollection('works')).filter(listed));
+// カードは、bottom の作品を最後へ送る（それぞれの中は番号順）。初期の作品（E）も同じ並びで見せる
+const cards = [...works.filter((w) => !w.data.bottom), ...works.filter((w) => w.data.bottom)];
+// どのカードも同じ大きさ（3列）
+const cardSize = (_w: WorkLike) => 'small' as const;
 ---
 <Base>
-  <section class="statement">
-    <p class="eyebrow">ARCHITECTURE × COMPUTATIONAL DESIGN</p>
-    <h1>場所を読み、<br /><em>計算</em>で形にし、<br />自分の手でつくる。</h1>
-    <p class="lead">建築設計と、Grasshopper などを使った計算による設計を行き来しながら、場所と材料に合った形を探しています。</p>
-  </section>
+  <h1 class="sr-only">{SITE.name} — Works</h1>
 
-  <div class="axis">
-    <div><span class="n">01 — READ</span><h3>場所を読む</h3><p>失われたもの、残っているものから設計を始める。<br />→ 輪島朝市の再建</p></div>
-    <div><span class="n">02 — COMPUTE</span><h3>計算で形にする</h3><p>動線や高さを入力にして、形を生成する。<br />→ ナンドの連鎖</p></div>
-    <div><span class="n">03 — MAKE</span><h3>実際につくる</h3><p>材料の役割を分け、運べる重さで組み上げる。<br />→ 収納付き屋台</p></div>
-  </div>
-
-  <div class="controls" role="group" aria-label="表示と絞り込み">
+  <div class="controls" role="group" aria-label="絞り込みと目次">
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <div class="seg" data-seg="view">
-      <button type="button" data-view="index" aria-pressed="true">INDEX</button>
-      <button type="button" data-view="sheets" aria-pressed="false">SHEETS</button>
-    </div>
     <div class="seg" data-seg="axis">
       <button type="button" data-axis="ALL" aria-pressed="true">ALL<sup class="n"></sup></button>
       {AXES.map((a) => <button type="button" data-axis={a} aria-pressed="false">{a}<sup class="n"></sup></button>)}
     </div>
-    <p class="count" aria-live="polite"><span id="count">{works.length}</span> WORKS</p>
+    <div class="seg"><button type="button" class="toc-open" aria-haspopup="dialog" aria-controls="toc">目次</button></div>
+    <p class="count" aria-live="polite"><span id="count">{cards.length}</span> WORKS</p>
   </div>
 
-  <div class="view" id="view-index">
-    <div class="section-head"><h2 id="works">目次</h2><span>DRAWING LIST — {works.length} WORKS</span></div>
-    <IndexTable works={works} />
-  </div>
-
-  <div class="view" id="view-sheets">
-    <div class="section-head"><h2>作品</h2><span>SHEETS</span></div>
+  <div class="view" id="works">
     <div class="cards">
-      {works.filter((w) => w.data.group !== 'E').map((w) => <WorkCard work={w} size={cardSize(w)} />)}
+      {cards.map((w) => <WorkCard work={w} size={cardSize(w)} />)}
     </div>
-    <p class="more"><a href={withBase('early/')}>初期の作品（学部1〜2年の課題）→</a></p>
   </div>
+
+  <dialog id="toc" aria-label="目次" data-axes-scope>
+    <div class="toc-head"><h2>目次</h2><span>DRAWING LIST — {works.length} WORKS</span><button type="button" class="toc-close">CLOSE</button></div>
+    <IndexTable works={works} />
+  </dialog>
+  <noscript><style>#toc {{ display: block; position: static; margin: 0 auto 64px; }}</style></noscript>
 </Base>
 
 <script>
-  const views = { index: document.getElementById('view-index')!, sheets: document.getElementById('view-sheets')! };
   const count = document.getElementById('count')!;
   const AXIS_HASH = /^#axis=(READ|COMPUTE|MAKE)$/;
   let axis = 'ALL';
   const has = (el: HTMLElement, a: string) => a === 'ALL' || el.dataset.axes!.split(' ').includes(a);
-  const current = () => (views.index.hidden ? views.sheets : views.index);
-  function press(group: string, key: string, attr: string) {
-    document.querySelectorAll<HTMLButtonElement>(`[data-seg="${group}"] button`).forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset[attr] === key)));
+  const rows = () => [...document.querySelectorAll<HTMLElement>('.cards [data-axes]')];
+  function press(key: string) {
+    document.querySelectorAll<HTMLButtonElement>('[data-seg="axis"] button').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.axis === key)));
   }
-  /** 各ボタンの横に、いま見ているビューでその軸にあたる作品の数を出す。 */
+  /** 各ボタンの横に、その軸にあたる作品の数を出す。 */
   function updateCounts() {
-    const items = [...current().querySelectorAll<HTMLElement>('[data-axes]')];
+    const items = rows();
     document.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach((b) => {
       b.querySelector('.n')!.textContent = String(items.filter((el) => has(el, b.dataset.axis!)).length);
     });
     count.textContent = String(items.filter((el) => !el.hidden).length);
   }
-  function apply() {
-    document.querySelectorAll<HTMLElement>('[data-axes]').forEach((el) => { el.hidden = !has(el, axis); });
-    updateCounts();
-  }
   function setAxis(a: string) {
     axis = a;
-    press('axis', a, 'axis');
-    apply();
+    press(a);
+    // 目次の行もカードも、同じ軸で絞る
+    document.querySelectorAll<HTMLElement>('[data-axes]').forEach((el) => { el.hidden = !has(el, axis); });
+    updateCounts();
     // 絞り込みの状態をアドレスに残す（共有・戻るで復元できる）
     history.replaceState(null, '', a === 'ALL' ? location.pathname + location.search : `#axis=${a}`);
   }
-  function setView(v: 'index' | 'sheets') {
-    views.index.hidden = v !== 'index';
-    views.sheets.hidden = v !== 'sheets';
-    press('view', v, 'view');
-    updateCounts();
-  }
-  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) =>
-    b.addEventListener('click', () => setView(b.dataset.view as 'index' | 'sheets')));
   document.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach((b) =>
     b.addEventListener('click', () => setAxis(b.dataset.axis!)));
-
-  // 初期の作品の #id は SHEETS を、#axis=… は絞り込みを開いた状態から始める
-  const hash = location.hash;
-  const target = hash && !AXIS_HASH.test(hash) ? document.getElementById(hash.slice(1)) : null;
-  setView(target?.closest('#view-sheets') ? 'sheets' : 'index');
-  const m = AXIS_HASH.exec(hash);
+  // 目次は、小さなボタンで開く
+  const toc = document.getElementById('toc') as HTMLDialogElement;
+  document.querySelector('.toc-open')!.addEventListener('click', () => toc.showModal());
+  document.querySelector('.toc-close')!.addEventListener('click', () => toc.close());
+  toc.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t === toc || t.closest('a')) toc.close(); // 外側（背景）か、作品へのリンクで閉じる
+  });
+  updateCounts();
+  const m = AXIS_HASH.exec(location.hash);
   if (m) setAxis(m[1]);
 </script>

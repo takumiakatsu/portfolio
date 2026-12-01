@@ -5,6 +5,6 @@ const { prev, next } = Astro.props;
 const toc = withBase('#works');
 ---
 <nav class="pager">
-  {prev ? <a href={workPath(prev.id)}>← {prev.data.no} {prev.data.title}</a> : <a href={toc}>← 目次</a>}
-  {next ? <a href={workPath(next.id)}>{next.data.no} {next.data.title} →</a> : <a href={toc}>目次 →</a>}
+  {prev ? <a href={workPath(prev.id)}>← {prev.data.title}</a> : <a href={toc}>← 一覧</a>}
+  {next ? <a href={workPath(next.id)}>{next.data.title} →</a> : <a href={toc}>一覧 →</a>}
 </nav>

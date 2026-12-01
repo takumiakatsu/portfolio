@@ -13,6 +13,8 @@ export type WorkData = {
   myPart?: string;
   axis: Axis[];
   status: '公開' | '準備中';
+  hidden?: boolean;
+  bottom?: boolean;
   cover?: ImageMetadata;
   /** 作品を表す小さな線画アイコン（任意）。一覧の作品名の横に出す。 */
   icon?: ImageMetadata;
@@ -39,9 +41,14 @@ export function sortWorks<T extends WorkLike>(works: T[]): T[] {
   );
 }
 
-/** 作品ページを作るか：公開済みで、初期の作品（E）でないもの。 */
+/** サイトに出す作品か（hidden: true は、どこにも出さない）。 */
+export function listed(w: WorkLike): boolean {
+  return !w.data.hidden;
+}
+
+/** 作品ページを作るか：サイトに出す公開済みの作品すべて（初期の作品も含む）。 */
 export function hasPage(w: WorkLike): boolean {
-  return w.data.status === '公開' && w.data.group !== 'E';
+  return listed(w) && w.data.status === '公開';
 }
 
 /** ページを持つ作品だけを並べたときの前後。 */
@@ -60,16 +67,9 @@ export function workPath(id: string, base?: string): string {
   return withBase(`works/${id}/`, base);
 }
 
-/** 初期の作品（E）は、一覧ページの中のその作品の位置へ。 */
-export function earlyPath(id: string, base?: string): string {
-  return withBase(`early/#${id}`, base);
-}
-
-/** 目次のリンク先：作品ページ、公開済みの初期の作品は一覧ページ、どちらでもなければなし。 */
+/** 目次のリンク先：作品ページ。ページがなければなし。 */
 export function indexHref(w: WorkLike, base?: string): string | undefined {
-  if (hasPage(w)) return workPath(w.id, base);
-  if (w.data.status === '公開' && w.data.group === 'E') return earlyPath(w.id, base);
-  return undefined;
+  return hasPage(w) ? workPath(w.id, base) : undefined;
 }
 
 export function isValidSlug(s: string): boolean {

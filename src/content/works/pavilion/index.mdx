@@ -7,7 +7,47 @@ type: 建築設計製図基礎・彫刻のパビリオン
 collab: 個人
 axis: [READ]
 status: 公開
-cover: ./cover.jpg
-coverAlt: 黒い彫刻を中心に、虹色のグラデーションの床と4分の1の円の屋根が広がる模型を上から見た写真
+cover: ./ring.jpg
+coverAlt: 虹色の円環の屋根の下に黒い彫刻が立ち、床の虹色が鏡の壁に映る模型の写真
+coverCaption: 模型：屋根と床が、鏡に映ってつながる
+coverPosition: "56% 50%"
 claim: イサム・ノグチの彫刻《Energy Void》を置くパビリオン。外壁をマジックミラーにし、4分の1の円の屋根と床の虹色のグラデーションが、鏡に映って1周のリングになる。
 ---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import study from './study.jpg';
+import sculpture from './sculpture.jpg';
+import gradient from './gradient.jpg';
+import top from './top.jpg';
+import interior from './interior.jpg';
+import overhead from './cover.jpg';
+import closeup from './closeup.jpg';
+
+
+<Block n={1} title="彫刻の形を確かめる">
+  イサム・ノグチの彫刻《Energy Void》を置くパビリオン。まず、彫刻の形を模型で確かめた。
+
+  <div class="pair">
+    <Figure src={study} alt="青い素材でつくった、穴のあいた彫刻の形の検討模型の一部" caption="彫刻の形の検討" fig={2} />
+    <Figure src={sculpture} alt="黒く塗った、角の丸い穴のあいた彫刻の模型が、台の上に立つ写真" caption="彫刻の模型" fig={3} />
+  </div>
+</Block>
+
+<Block n={2} title="床のグラデーション">
+  床には、虹色のグラデーションを敷く。方眼紙の上で色を塗り分けて、並びを検討した。
+
+  <div class="pair">
+    <Figure src={gradient} alt="方眼紙のマスを、赤から青まで虹色に塗り分けた、扇形のグラデーションの検討" caption="グラデーションの検討" fig={4} />
+    <Figure src={top} alt="扇形の虹色のグラデーションの床と、ガラスの壁をもつ模型を、斜め上から見た写真" caption="模型：床のグラデーション" fig={5} />
+  </div>
+</Block>
+
+<Block n={3} title="鏡に映って、リングになる">
+  外壁をマジックミラーにする。4分の1の円の屋根と、床のグラデーションが、鏡に映って、1周のリングになる。
+
+  <Figure src={overhead} alt="黒い彫刻を中心に、虹色のグラデーションの床と4分の1の円の屋根が広がる模型を上から見た写真" caption="模型：真上から" fig={6} />
+  <div class="pair">
+    <Figure src={interior} alt="鏡の壁が両側に続く細長い模型の内側を、奥へ向かって見た写真" caption="模型の内側" fig={7} />
+    <Figure src={closeup} alt="黒い彫刻を手前に、鏡に映る虹色の床を背景に写した模型の写真" caption="彫刻と鏡" fig={8} />
+  </div>
+</Block>

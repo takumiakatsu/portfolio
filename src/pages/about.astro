@@ -5,7 +5,7 @@ import { SITE } from '../site';
 <Base title="About">
   <section class="work-head">
     <div>
-      <span class="no">ABOUT</span>
+      <span class="eyebrow">ABOUT</span>
       <h1>{SITE.name}</h1>
       <p class="claim">場所を読み、計算で形にし、自分の手でつくる。</p>
     </div>
@@ -18,12 +18,24 @@ import { SITE } from '../site';
   <section class="block">
     <div class="label">01<b>プロフィール</b></div>
     <div class="body">
+      <p class="eyebrow">ARCHITECTURE × COMPUTATIONAL DESIGN</p>
       <p>建築設計と、Grasshopper などを使った計算による設計を行き来しながら、場所と材料に合った形を探しています。</p>
     </div>
   </section>
 
   <section class="block">
-    <div class="label">02<b>経歴</b></div>
+    <div class="label">02<b>3つの軸</b></div>
+    <div class="body">
+      <div class="axis">
+        <div><span class="n">01 — READ</span><h3>場所を読む</h3><p>失われたもの、残っているものから設計を始める。<br />→ 輪島朝市の再建</p></div>
+        <div><span class="n">02 — COMPUTE</span><h3>計算で形にする</h3><p>動線や高さを入力にして、形を生成する。<br />→ ナンドの連鎖</p></div>
+        <div><span class="n">03 — MAKE</span><h3>実際につくる</h3><p>材料の役割を分け、運べる重さで組み上げる。<br />→ 収納付き屋台</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">03<b>経歴</b></div>
     <div class="body">
       <table class="meta">
         <tr><th>—</th><td>{SITE.affiliation} 在籍</td></tr>
@@ -32,7 +44,7 @@ import { SITE } from '../site';
   </section>
 
   <section class="block">
-    <div class="label">03<b>スキル</b></div>
+    <div class="label">04<b>スキル</b></div>
     <div class="body">
       <table class="meta">
         <tr><th>DESIGN</th><td>Rhino / Grasshopper / Dynamo</td></tr>
@@ -42,7 +54,7 @@ import { SITE } from '../site';
   </section>
 
   <section class="block" id="contact">
-    <div class="label">04<b>連絡先</b></div>
+    <div class="label">05<b>連絡先</b></div>
     <div class="body"><p>{SITE.contact}</p></div>
   </section>
 </Base>
