@@ -52,7 +52,6 @@ function cardSize(w: WorkLike) {
 </Base>
 
 <script>
-  const root = document.documentElement;
   const views = { index: document.getElementById('view-index')!, sheets: document.getElementById('view-sheets')! };
   const count = document.getElementById('count')!;
   let axis = 'ALL';
@@ -62,18 +61,21 @@ function cardSize(w: WorkLike) {
   }
   function apply() {
     const items = document.querySelectorAll<HTMLElement>('[data-axes]');
-    let shown = 0;
     items.forEach((el) => {
-      const ok = axis === 'ALL' || el.dataset.axes!.split(' ').includes(axis);
-      el.hidden = !ok;
-      if (ok && el.closest('#view-index')) shown++;
+      el.hidden = !(axis === 'ALL' || el.dataset.axes!.split(' ').includes(axis));
     });
-    count.textContent = String(shown);
+    updateCount();
+  }
+  /** 表示中のビューで見えている作品の数。 */
+  function updateCount() {
+    const view = views.index.hidden ? views.sheets : views.index;
+    count.textContent = String(view.querySelectorAll('[data-axes]:not([hidden])').length);
   }
   function setView(v: 'index' | 'sheets') {
     views.index.hidden = v !== 'index';
     views.sheets.hidden = v !== 'sheets';
     press('view', v, 'view');
+    updateCount();
   }
   document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) =>
     b.addEventListener('click', () => setView(b.dataset.view as 'index' | 'sheets')));

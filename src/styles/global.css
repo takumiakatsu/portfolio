@@ -231,3 +231,10 @@ p { margin: 0; }
   .controls .count { margin-left: 0; }
 }
 .card .ph img { object-position: 50% 50%; }
+
+/* 狭い画面：番号を折り返さず、長い区分タグは折り返して表を画面に収める */
+@media (max-width: 760px) {
+  .index th, .index td { padding: 10px 8px; }
+  .index td.no { white-space: nowrap; width: auto; }
+  .index .tag { white-space: normal; }
+}
