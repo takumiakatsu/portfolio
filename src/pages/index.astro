@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import IndexTable from '../components/IndexTable.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { hasPage, sortWorks, withBase, type WorkLike } from '../lib/works';
+import { AXES, hasPage, sortWorks, withBase, type WorkLike } from '../lib/works';
 
 const works = sortWorks(await getCollection('works'));
 function cardSize(w: WorkLike) {
@@ -24,12 +24,61 @@ function cardSize(w: WorkLike) {
     <div><span class="n">03 — MAKE</span><h3>実際につくる</h3><p>材料の役割を分け、運べる重さで組み上げる。<br />→ 収納付き屋台</p></div>
   </div>
 
-  <div class="section-head"><h2 id="works">目次</h2><span>DRAWING LIST — {works.length} WORKS</span></div>
-  <IndexTable works={works} />
-
-  <div class="section-head"><h2>作品</h2><span>SHEETS</span></div>
-  <div class="cards">
-    {works.filter((w) => w.data.group !== 'E').map((w) => <WorkCard work={w} size={cardSize(w)} />)}
+  <div class="controls" role="group" aria-label="表示と絞り込み">
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <div class="seg" data-seg="view">
+      <button type="button" data-view="index" aria-pressed="true">INDEX</button>
+      <button type="button" data-view="sheets" aria-pressed="false">SHEETS</button>
+    </div>
+    <div class="seg" data-seg="axis">
+      <button type="button" data-axis="ALL" aria-pressed="true">ALL</button>
+      {AXES.map((a) => <button type="button" data-axis={a} aria-pressed="false">{a}</button>)}
+    </div>
+    <p class="count" aria-live="polite"><span id="count">{works.length}</span> WORKS</p>
   </div>
-  <p class="more"><a href={withBase('early/')}>初期の作品（学部1〜2年の課題）→</a></p>
+
+  <div class="view" id="view-index">
+    <div class="section-head"><h2 id="works">目次</h2><span>DRAWING LIST — {works.length} WORKS</span></div>
+    <IndexTable works={works} />
+  </div>
+
+  <div class="view" id="view-sheets">
+    <div class="section-head"><h2>作品</h2><span>SHEETS</span></div>
+    <div class="cards">
+      {works.filter((w) => w.data.group !== 'E').map((w) => <WorkCard work={w} size={cardSize(w)} />)}
+    </div>
+    <p class="more"><a href={withBase('early/')}>初期の作品（学部1〜2年の課題）→</a></p>
+  </div>
 </Base>
+
+<script>
+  const root = document.documentElement;
+  const views = { index: document.getElementById('view-index')!, sheets: document.getElementById('view-sheets')! };
+  const count = document.getElementById('count')!;
+  let axis = 'ALL';
+  function press(group: string, key: string, attr: string) {
+    document.querySelectorAll<HTMLButtonElement>(`[data-seg="${group}"] button`).forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset[attr] === key)));
+  }
+  function apply() {
+    const items = document.querySelectorAll<HTMLElement>('[data-axes]');
+    let shown = 0;
+    items.forEach((el) => {
+      const ok = axis === 'ALL' || el.dataset.axes!.split(' ').includes(axis);
+      el.hidden = !ok;
+      if (ok && el.closest('#view-index')) shown++;
+    });
+    count.textContent = String(shown);
+  }
+  function setView(v: 'index' | 'sheets') {
+    views.index.hidden = v !== 'index';
+    views.sheets.hidden = v !== 'sheets';
+    press('view', v, 'view');
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) =>
+    b.addEventListener('click', () => setView(b.dataset.view as 'index' | 'sheets')));
+  document.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach((b) =>
+    b.addEventListener('click', () => { axis = b.dataset.axis!; press('axis', axis, 'axis'); apply(); }));
+  // 目次への直リンク（#works）や初期の作品の #id は INDEX / SHEETS を開いてから
+  setView(location.hash && document.querySelector(location.hash)?.closest('#view-sheets') ? 'sheets' : 'index');
+</script>

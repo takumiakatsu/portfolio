@@ -9,11 +9,11 @@ const { works } = Astro.props;
     {works.map((w) => {
       const href = indexHref(w);
       return (
-        <tr class={href ? 'link' : 'soon'}>
+        <tr class={href ? 'link' : 'soon'} data-axes={w.data.axis.join(' ')}>
           <td class="no">{w.data.no}</td>
           <td class="title">
             {href ? <a href={href}>{w.data.title}</a> : w.data.title}<br />
-            <span class="tag">{w.data.type}</span><span class="tag">{w.data.collab}</span>
+            <span class="tag">{w.data.type}</span><span class="tag">{w.data.collab}</span>{w.data.axis.map((a) => <span class="tag on show-sm">{a}</span>)}
           </td>
           <td class="hide-sm">{w.data.axis.map((a) => <span class="tag on">{a}</span>)}</td>
           <td class="year">{w.data.year}</td>

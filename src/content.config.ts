@@ -25,6 +25,7 @@ const works = defineCollection({
         cover: image().optional(),
         coverAlt: z.string().optional(),
         coverCaption: z.string().optional(),
+        coverPosition: z.string().regex(/^\d{1,3}% \d{1,3}%$/).optional(),
         claim: z.string(),
         tools: z.array(z.string()).optional(),
         video: z.url().optional(),

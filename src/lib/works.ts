@@ -16,6 +16,7 @@ export type WorkData = {
   cover?: ImageMetadata;
   coverAlt?: string;
   coverCaption?: string;
+  coverPosition?: string;
   claim: string;
   tools?: string[];
   video?: string;
