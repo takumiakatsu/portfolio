@@ -31,8 +31,8 @@ function cardSize(w: WorkLike) {
       <button type="button" data-view="sheets" aria-pressed="false">SHEETS</button>
     </div>
     <div class="seg" data-seg="axis">
-      <button type="button" data-axis="ALL" aria-pressed="true">ALL</button>
-      {AXES.map((a) => <button type="button" data-axis={a} aria-pressed="false">{a}</button>)}
+      <button type="button" data-axis="ALL" aria-pressed="true">ALL<sup class="n"></sup></button>
+      {AXES.map((a) => <button type="button" data-axis={a} aria-pressed="false">{a}<sup class="n"></sup></button>)}
     </div>
     <p class="count" aria-live="polite"><span id="count">{works.length}</span> WORKS</p>
   </div>
@@ -54,33 +54,48 @@ function cardSize(w: WorkLike) {
 <script>
   const views = { index: document.getElementById('view-index')!, sheets: document.getElementById('view-sheets')! };
   const count = document.getElementById('count')!;
+  const AXIS_HASH = /^#axis=(READ|COMPUTE|MAKE)$/;
   let axis = 'ALL';
+  const has = (el: HTMLElement, a: string) => a === 'ALL' || el.dataset.axes!.split(' ').includes(a);
+  const current = () => (views.index.hidden ? views.sheets : views.index);
   function press(group: string, key: string, attr: string) {
     document.querySelectorAll<HTMLButtonElement>(`[data-seg="${group}"] button`).forEach((b) =>
       b.setAttribute('aria-pressed', String(b.dataset[attr] === key)));
   }
-  function apply() {
-    const items = document.querySelectorAll<HTMLElement>('[data-axes]');
-    items.forEach((el) => {
-      el.hidden = !(axis === 'ALL' || el.dataset.axes!.split(' ').includes(axis));
+  /** 各ボタンの横に、いま見ているビューでその軸にあたる作品の数を出す。 */
+  function updateCounts() {
+    const items = [...current().querySelectorAll<HTMLElement>('[data-axes]')];
+    document.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach((b) => {
+      b.querySelector('.n')!.textContent = String(items.filter((el) => has(el, b.dataset.axis!)).length);
     });
-    updateCount();
+    count.textContent = String(items.filter((el) => !el.hidden).length);
   }
-  /** 表示中のビューで見えている作品の数。 */
-  function updateCount() {
-    const view = views.index.hidden ? views.sheets : views.index;
-    count.textContent = String(view.querySelectorAll('[data-axes]:not([hidden])').length);
+  function apply() {
+    document.querySelectorAll<HTMLElement>('[data-axes]').forEach((el) => { el.hidden = !has(el, axis); });
+    updateCounts();
+  }
+  function setAxis(a: string) {
+    axis = a;
+    press('axis', a, 'axis');
+    apply();
+    // 絞り込みの状態をアドレスに残す（共有・戻るで復元できる）
+    history.replaceState(null, '', a === 'ALL' ? location.pathname + location.search : `#axis=${a}`);
   }
   function setView(v: 'index' | 'sheets') {
     views.index.hidden = v !== 'index';
     views.sheets.hidden = v !== 'sheets';
     press('view', v, 'view');
-    updateCount();
+    updateCounts();
   }
   document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) =>
     b.addEventListener('click', () => setView(b.dataset.view as 'index' | 'sheets')));
   document.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach((b) =>
-    b.addEventListener('click', () => { axis = b.dataset.axis!; press('axis', axis, 'axis'); apply(); }));
-  // 目次への直リンク（#works）や初期の作品の #id は INDEX / SHEETS を開いてから
-  setView(location.hash && document.querySelector(location.hash)?.closest('#view-sheets') ? 'sheets' : 'index');
+    b.addEventListener('click', () => setAxis(b.dataset.axis!)));
+
+  // 初期の作品の #id は SHEETS を、#axis=… は絞り込みを開いた状態から始める
+  const hash = location.hash;
+  const target = hash && !AXIS_HASH.test(hash) ? document.getElementById(hash.slice(1)) : null;
+  setView(target?.closest('#view-sheets') ? 'sheets' : 'index');
+  const m = AXIS_HASH.exec(hash);
+  if (m) setAxis(m[1]);
 </script>
