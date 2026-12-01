@@ -14,6 +14,8 @@ export type WorkData = {
   axis: Axis[];
   status: '公開' | '準備中';
   cover?: ImageMetadata;
+  /** 作品を表す小さな線画アイコン（任意）。一覧の作品名の横に出す。 */
+  icon?: ImageMetadata;
   coverAlt?: string;
   coverCaption?: string;
   coverPosition?: string;

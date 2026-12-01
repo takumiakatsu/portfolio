@@ -14,7 +14,7 @@ const Tag = open ? 'a' : 'div';
       : <span>{data.no} {data.title} — 準備中</span>}
   </div>
   <div class="cap">
-    <span class="no">{data.no}</span><h3>{data.title}</h3><span class="year">{data.year}</span>
+    <span class="no">{data.no}</span><h3>{data.icon && <Image class="icon" src={data.icon} width={64} height={64} alt="" aria-hidden="true" />}{data.title}</h3><span class="year">{data.year}</span>
     <p>{data.claim}</p>
   </div>
 </Tag>

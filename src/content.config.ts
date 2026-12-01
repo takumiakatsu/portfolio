@@ -23,6 +23,7 @@ const works = defineCollection({
         axis: z.array(z.enum(AXES)).min(1),
         status: z.enum(['公開', '準備中']),
         cover: image().optional(),
+        icon: image().optional(),
         coverAlt: z.string().optional(),
         coverCaption: z.string().optional(),
         coverPosition: z.string().regex(/^\d{1,3}% \d{1,3}%$/).optional(),

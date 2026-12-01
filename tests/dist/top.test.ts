@@ -45,5 +45,5 @@ test('初期の作品の一覧：5作品を no 順に並べ、目次のリンク
   const cards = early.querySelectorAll('.cards.early > .card');
   expect(cards.map((c) => c.getAttribute('id'))).toEqual(['pavilion', 'light', 'kasanaru', 'nobiru', 'yochien']);
   expect(cards.map((c) => c.querySelector('.no')!.text)).toEqual(['E-01', 'E-02', 'E-03', 'E-04', 'E-05']);
-  for (const img of early.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
+  for (const img of early.querySelectorAll('img:not(.icon)')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
 });

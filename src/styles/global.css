@@ -241,3 +241,7 @@ p { margin: 0; }
   .index td.no { white-space: nowrap; width: auto; }
   .index .tag { white-space: normal; }
 }
+
+/* 作品アイコン（線画）。アイコンがない作品には何も出ない */
+img.icon { display: inline-block; width: 28px; height: 28px; margin: 0 10px 0 0; vertical-align: middle; flex: none; }
+.card .cap h3 img.icon { width: 32px; height: 32px; margin-top: -4px; }
