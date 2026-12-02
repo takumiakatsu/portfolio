@@ -215,25 +215,30 @@ img.icon { display: inline-block; width: 28px; height: 28px; margin: 0 10px 0 0;
   .flow-in > * + *::before { left: 50%; top: -30px; transform: translateX(-50%); }
 }
 
-/* ホバーできる画面：写真だけを並べ、重ねると白い斜めの板が左右から閉じて、作品名が現れる */
+/* カードは写真だけを並べる。重ねる（スマホは1回タップ）と、白い斜めの板が左右から閉じて、作品名が現れる。
+   リンクとして開くのは、PC ではそのままクリック、スマホでは2回目のタップ。 */
+.card .info { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 1rem; opacity: 0; visibility: hidden; transition: 0.3s cubic-bezier(0, 0, 0.25, 1); pointer-events: none; }
+.card .info h3 { font-size: 1.4rem; color: #444; }
+.card.small .info h3 { font-size: 1.25rem; }
+.card .info .year { color: #444; opacity: 1; }
+/* 板は斜めに切ってあるので、真ん中で重ね、端は枠の外まで伸ばして、閉じ切るようにする。
+   重なった所が濃くならないよう、透け具合は板ではなく .cover 全体にかける */
+.card .cover { opacity: 0.66; }
+.card .cover::before, .card .cover::after { content: ""; position: absolute; top: 50%; width: 74%; height: 106%; background: #fff; filter: blur(1px); transition: 0.6s cubic-bezier(0, 0, 0.25, 1); }
+.card .cover::before { left: 0; transform: translate(-115%, -50%) skew(-15deg); }
+.card .cover::after { right: 0; transform: translate(115%, -50%) skew(15deg); }
+.card.is-active .cover::before, a.card:focus-visible .cover::before { transform: translate(-16%, -50%) skew(-15deg); }
+.card.is-active .cover::after, a.card:focus-visible .cover::after { transform: translate(16%, -50%) skew(15deg); }
+.card.is-active .info, a.card:focus-visible .info { opacity: 1; visibility: visible; transition: 0.35s cubic-bezier(0, 0, 0.25, 1) 0.4s; }
+.card.is-active .ph img { transform: none; }
 @media (hover: hover) {
-  .card .info { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 1rem; opacity: 0; visibility: hidden; transition: 0.3s cubic-bezier(0, 0, 0.25, 1); pointer-events: none; }
-  .card .info h3 { font-size: 1.4rem; color: #444; }
-  .card.small .info h3 { font-size: 1.25rem; }
-  .card .info .year { color: #444; opacity: 1; }
-  /* 板は斜めに切ってあるので、真ん中で重ね、端は枠の外まで伸ばして、閉じ切るようにする。
-     重なった所が濃くならないよう、透け具合は板ではなく .cover 全体にかける */
-  .card .cover { opacity: 0.66; }
-  .card .cover::before, .card .cover::after { content: ""; position: absolute; top: 50%; width: 74%; height: 106%; background: #fff; filter: blur(1px); transition: 0.6s cubic-bezier(0, 0, 0.25, 1); }
-  .card .cover::before { left: 0; transform: translate(-115%, -50%) skew(-15deg); }
-  .card .cover::after { right: 0; transform: translate(115%, -50%) skew(15deg); }
-  .card:not(.soon):hover .cover::before, a.card:focus-visible .cover::before { transform: translate(-16%, -50%) skew(-15deg); }
-  .card:not(.soon):hover .cover::after, a.card:focus-visible .cover::after { transform: translate(16%, -50%) skew(15deg); }
-  .card:not(.soon):hover .info, a.card:focus-visible .info { opacity: 1; visibility: visible; transition: 0.35s cubic-bezier(0, 0, 0.25, 1) 0.4s; }
+  .card:not(.soon):hover .cover::before { transform: translate(-16%, -50%) skew(-15deg); }
+  .card:not(.soon):hover .cover::after { transform: translate(16%, -50%) skew(15deg); }
+  .card:not(.soon):hover .info { opacity: 1; visibility: visible; transition: 0.35s cubic-bezier(0, 0, 0.25, 1) 0.4s; }
   .card:not(.soon):hover .ph img { transform: none; }
-  /* 準備中のカードは、名前を最初から見せる */
-  .card.soon .info { display: none; }
 }
+/* 準備中のカードは、名前を最初から見せる */
+.card.soon .info { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .card .cover::before, .card .cover::after, .card .info { transition: none !important; }
 }

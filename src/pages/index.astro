@@ -75,6 +75,17 @@ const cardSize = (_w: WorkLike) => 'small' as const;
     const t = e.target as HTMLElement;
     if (t === toc || t.closest('a')) toc.close(); // 外側（背景）か、作品へのリンクで閉じる
   });
+  // スマホ（ホバーできない画面）：1回目のタップで白くして作品名を出し、2回目のタップで開く
+  const touch = matchMedia('(hover: none)');
+  const clearActive = () => document.querySelectorAll('.card.is-active').forEach((c) => c.classList.remove('is-active'));
+  document.querySelectorAll<HTMLAnchorElement>('a.card').forEach((card) =>
+    card.addEventListener('click', (e) => {
+      if (!touch.matches || card.classList.contains('is-active')) return;
+      e.preventDefault();
+      clearActive();
+      card.classList.add('is-active');
+    }));
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.card')) clearActive(); });
   updateCounts();
   const m = AXIS_HASH.exec(location.hash);
   if (m) setAxis(m[1]);
