@@ -16,8 +16,8 @@ test('トップは作品だけ：説明文と3つの軸は ABOUT へ', () => {
 
 test('目次（ダイアログ）：no 順、準備中はリンクなし', () => {
   const rows = doc.querySelectorAll('table.index tbody tr');
-  expect(rows.map((r) => r.getAttribute('data-no'))).toEqual(['A-01', 'A-02', 'A-03', 'D-01', 'D-02', 'D-03', 'D-04', 'D-05', 'D-06', 'D-07', 'D-08', 'P-01', 'P-02', 'P-05', 'P-06', 'P-07', 'E-01', 'E-02', 'E-03', 'E-04', 'E-05']);
-  expect(rows.at(-1)!.querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/yochien/');
+  expect(rows.map((r) => r.getAttribute('data-no'))).toEqual(['A-01', 'A-02', 'A-03', 'D-01', 'D-02', 'D-03', 'D-04', 'D-05', 'D-06', 'D-07', 'D-08', 'P-01', 'P-02', 'P-05', 'P-06', 'P-07', 'P-08', 'P-09', 'T-03', 'E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06']);
+  expect(rows.at(-1)!.querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/dr-cover/');
   expect(rows[0].classList.contains('soon')).toBe(true);
   expect(rows[0].querySelector('a')).toBeNull();
   expect(rows[0].text).toContain('準備中');
@@ -26,7 +26,7 @@ test('目次（ダイアログ）：no 順、準備中はリンクなし', () =>
 
 test('カード：すべて同じ大きさ（small）。準備中は div、公開はリンク', () => {
   const cards = doc.querySelectorAll('.cards > .card');
-  expect(cards).toHaveLength(21);
+  expect(cards).toHaveLength(25);
   for (const c of cards) expect(c.classList.contains('small')).toBe(true);
   expect(cards[0].tagName).toBe('DIV');
   expect(cards[0].classList.contains('soon')).toBe(true);
@@ -43,15 +43,15 @@ test('bottom の作品（屋台・ディスプレイウォール・研究室の�
   expect(rows.indexOf('A-03')).toBe(2);
 });
 
-test('目次ボタンと、21作品の目次', () => {
+test('目次ボタンと、25作品の目次', () => {
   expect(doc.querySelector('button.toc-open')?.text.trim()).toBe('目次');
-  expect(doc.querySelector('dialog#toc')!.text).toContain('DRAWING LIST — 21 WORKS');
+  expect(doc.querySelector('dialog#toc')!.text).toContain('DRAWING LIST — 25 WORKS');
 });
 
 test('初期の作品：トップのカードに並び、それぞれ作品ページへ', () => {
   const early = doc.querySelectorAll('.cards > .card').filter((c) => c.getAttribute('data-no')!.startsWith('E-'));
-  expect(early.map((c) => c.getAttribute('id'))).toEqual(['pavilion', 'light', 'kasanaru', 'nobiru', 'yochien']);
-  expect(early.map((c) => c.getAttribute('data-no'))).toEqual(['E-01', 'E-02', 'E-03', 'E-04', 'E-05']);
+  expect(early.map((c) => c.getAttribute('id'))).toEqual(['pavilion', 'light', 'kasanaru', 'nobiru', 'yochien', 'dr-cover']);
+  expect(early.map((c) => c.getAttribute('data-no'))).toEqual(['E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06']);
   for (const c of early) {
     expect(c.tagName).toBe('A');
     expect(c.getAttribute('href')).toBe(`/portfolio/works/${c.getAttribute('id')}/`);

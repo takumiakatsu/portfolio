@@ -1,0 +1,43 @@
+---
+no: P-09
+title: AA Visiting School Japan
+group: P
+year: 2026
+type: ワークショップ・ヴァナキュラー・クラフトからデジタル・ファブリケーションへ
+collab: 共同
+myPart: 参加者として、Rhino と Grasshopper でのモデリングと、KUKA ロボットでの加工に取り組んだ
+axis: [COMPUTE, MAKE]
+status: 公開
+cover: ./pavilion.jpg
+coverAlt: 回収した木材を組んだ脚の上に、黒い屋根がのる小さなパビリオン。奥に山と田んぼが広がる
+coverCaption: 能登で組み上げたパビリオン
+claim: 被災地から回収した木材を、一本ずつ測って、Rhino と Grasshopper で仕口をつくり、ロボットで加工して、能登で組み上げる。12日間のワークショップ。
+tools: [Rhino, Grasshopper, KUKA]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import logs from './logs.jpg';
+import robot from './robot.jpg';
+import map from './map.jpg';
+import joint from './joint.jpg';
+import clamps from './clamps.jpg';
+
+<Block n={1} title="回収した木材を洗う">
+  2026年7月27日から8月7日。神奈川（VUILD のワークショップ）と能登半島で行われた、AA Visiting School Japan に参加した。主催は VUILD、AA Hooke Park、Office Ten Architecture。素材は、のと復耕ラボが、倒壊した建物から集めて保管してきた木材。まず洗って、仕口の形を確かめる。
+
+  <Figure src={logs} alt="アスファルトの上に並べた古い梁を、高圧洗浄機で洗っている後ろ姿" caption="回収した梁を洗う" fig={2} />
+</Block>
+
+<Block n={2} title="デジタルに置きかえて、加工する">
+  木材は一本ずつ形が違う。Rhino と Grasshopper で、それぞれの木材に合わせた仕口をつくり、KUKA のロボットで加工した。
+
+  <Figure src={robot} alt="合板のブースの中で、オレンジ色の KUKA のロボットアームが、手前の梁に工具を当てている" caption="KUKA で木材を加工する" fig={3} />
+  <Figure src={map} alt="三角形の屋根面を、B1 から B10 の番号つきの部材に分けた図面。部材の位置が緑の線で示されている" caption="屋根面の部材割り" fig={4} />
+</Block>
+
+<Block n={3} title="能登で組む">
+  最後は能登へ移り、回収した木材を使って、小さなパビリオンを組み上げた。
+
+  <Figure src={joint} alt="柱の根元に、角の穴と差し込んだ小さな木片が見える、回収材の仕口の接写" caption="柱の仕口" fig={5} />
+  <Figure src={clamps} alt="金網の棚の上に置かれた、赤い持ち手のクランプと、3D プリントの小さな部材" caption="現場の道具" fig={6} />
+</Block>

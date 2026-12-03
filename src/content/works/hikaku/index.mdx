@@ -1,0 +1,39 @@
+---
+no: T-03
+title: 比較
+group: T
+year: 2025
+type: 研究室プロジェクト・建築図面の比較
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./palmanova.jpg
+coverAlt: 星形の城壁に囲まれた要塞都市パルマノーヴァの都市計画図
+coverCaption: パルマノーヴァの都市計画
+claim: ローマの広場、星形の要塞都市、パリのドーム、ベルリンの美術館。時代も大きさも違う建築の図面を並べて、形の組み立て方を見比べる。
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import campidoglio from './campidoglio.jpg';
+import invalides from './invalides.jpg';
+import altes from './altes.jpg';
+import pont from './pont.jpg';
+
+<Block n={1} title="広場と都市">
+  都市の中心に何を置き、どこから人を迎えるか。カンピドーリオ広場は、楕円の広場を囲んで、向きの違う建物を寄せている。パルマノーヴァは、中心の六角形から星形の城壁まで、同じ形が外へ広がる。
+
+  <Figure src={campidoglio} alt="楕円の広場を中心に、向きの異なる建物が取り囲む、カンピドーリオ広場の平面図" caption="カンピドーリオ広場（ローマ）" fig={2} />
+</Block>
+
+<Block n={2} title="断面で見る">
+  アンヴァリッドの断面では、二重のドームの内側と外側の形が、別々に決められているのがわかる。ポン・デュ・ガールは、水道橋の高さと長さを、細長い断面で見る。
+
+  <Figure src={invalides} alt="二重のドームをもつアンヴァリッドの断面図。壁と柱は黒く塗りつぶされている" caption="アンヴァリッド（パリ）断面" fig={3} />
+  <Figure src={pont} alt="谷をまたぐ3層のアーチの水道橋、ポン・デュ・ガールの断面図" caption="ポン・デュ・ガール" fig={4} />
+</Block>
+
+<Block n={3} title="中庭と廊下の平面">
+  アルテス・ムゼウムは、円形のホールを中心に、四角い中庭が左右にそろう。同じ「美術館」でも、アムステルダムの国立美術館は、廊下で中庭が分けられている。平面を並べると、廊下と中庭のつくり方の違いが見える。
+
+  <Figure src={altes} alt="円形のホールを中心に、左右に中庭が並ぶアルテス・ムゼウムの2層の平面図と断面図" caption="アルテス・ムゼウム" fig={5} />
+</Block>

@@ -1,0 +1,23 @@
+---
+no: P-08
+title: Fake Fala
+group: P
+year: 2024
+type: 研究室プロジェクト・表現ゼミ
+collab: 個人
+axis: [MAKE]
+status: 公開
+cover: ./collage.jpg
+coverAlt: 曲線の屋根の建物と、金色の草の中庭を、切り貼りしたような質感で仕上げたコラージュ
+coverCaption: やしまーる：コラージュで仕上げた版
+claim: 3D のパースに、写真と紙の質感を貼り込み、切り貼りの絵のように仕上げる。建築の絵の描き方を、真似て学ぶ練習。
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import base from './base.jpg';
+
+<Block n={1} title="素のパースに質感を重ねる">
+  もとにしたのは、3D で組んだ「やしまーる」のパース。そこに、草や空、床の質感を貼り重ねて、写真と絵の間のような見た目にした。
+
+  <Figure src={base} alt="曲線の屋根の建物と、黄緑色の芝の中庭を描いた、質感を貼る前のパース" caption="貼る前のパース" fig={2} />
+</Block>

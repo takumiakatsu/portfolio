@@ -195,9 +195,10 @@ test('初期の作品（E-01〜E-05）：作品ページがあり、写真には
   }
 });
 
-test('初期の作品の前後リンクがつながり、最後の E-05 の次は一覧', () => {
+test('初期の作品の前後リンクがつながり、最後の E-06 の次は一覧', () => {
   const links = (slug: string) => loadPage(`works/${slug}/`).querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   expect(links('pavilion')).toContain('/portfolio/works/light/');
   expect(links('light')).toContain('/portfolio/works/kasanaru/');
-  expect(links('yochien')).toContain('/portfolio/#works');
+  expect(links('yochien')).toContain('/portfolio/works/dr-cover/');
+  expect(links('dr-cover')).toContain('/portfolio/#works');
 });
