@@ -25,7 +25,7 @@ const works = defineCollection({
         /** true にすると、サイトのどこにも出さない（ファイルは残す）。 */
         hidden: z.boolean().optional(),
         /** true にすると、トップのカードの並びの最後へ送る（目次は番号順のまま）。 */
-        bottom: z.boolean().optional(),
+        order: z.number().int().optional(),
         cover: image().optional(),
         icon: image().optional(),
         coverAlt: z.string().optional(),
