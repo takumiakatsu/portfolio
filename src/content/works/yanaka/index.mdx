@@ -23,10 +23,25 @@ import aerial2 from './aerial2.jpg';
 import plan1 from './plan1.jpg';
 import alley from './alley.jpg';
 import glass from './glass.jpg';
-import unit from './unit.jpg';
-import perspectives from './perspectives.jpg';
-import sections from './sections.jpg';
-import models from './models.jpg';
+import unitPlan from './unit-plan.jpg';
+import unitSection from './unit-section.jpg';
+import elev1 from './elev-1.jpg';
+import elev2 from './elev-2.jpg';
+import sectA from './sect-a.jpg';
+import sectB from './sect-b.jpg';
+import perspExterior from './persp-exterior.jpg';
+import perspInterior from './persp-interior.jpg';
+import './quad.css';
+import diagram1 from './diagram-1.jpg';
+import diagram2 from './diagram-2.jpg';
+import diagram3 from './diagram-3.jpg';
+import diagram4 from './diagram-4.jpg';
+import model1 from './model-1.jpg';
+import model2 from './model-2.jpg';
+import model3 from './model-3.jpg';
+import model4 from './model-4.jpg';
+import model5 from './model-5.jpg';
+import model6 from './model-6.jpg';
 
 <Numbers items={[
   { value: '3176', unit: '㎡', label: '延床面積' },
@@ -45,10 +60,8 @@ import models from './models.jpg';
 <Block n={2} title="分棟と路地">
   分棟の建物にすることで、どの住棟もコモンスペースに隣り合い、周囲に開いたゾーニングができる。複数の路地をつくることで、さまざまな方向からアクセスできる。
 
-  <div class="pair">
-    <Figure src={aerial} alt="密集した街区の中に、段状に重なる分棟の住棟が並ぶ俯瞰パース" caption="俯瞰" fig={3} />
-    <Figure src={aerial2} alt="並木の奥に、ガラスの階段室と白い住棟が組み合わさる俯瞰パース" caption="並木側から" fig={4} />
-  </div>
+  <Figure src={aerial} alt="密集した街区の中に、段状に重なる分棟の住棟が並ぶ俯瞰パース" caption="俯瞰" fig={3} />
+  <Figure src={aerial2} alt="並木の奥に、ガラスの階段室と白い住棟が組み合わさる俯瞰パース" caption="並木側から" fig={4} />
   <Figure src={plan1} alt="三角形の敷地に分棟の住棟を配置し、そのあいだを参道と路地が通る1階平面図" caption="配置図兼1階平面図（S=1:200）" fig={5} />
 </Block>
 
@@ -57,17 +70,35 @@ import models from './models.jpg';
 
   住戸へは、オープンスペース（参道）、コモンスペース（共有リビング）、住戸の順に入る。家を出入りするときに住民どうしで話したり、一緒にくつろいだりできる、開放感のある空間になっている。
 
-  <div class="pair">
-    <Figure src={alley} alt="ガラス張りのコモンスペースと外階段にはさまれた路地のパース" caption="路地" fig={6} />
-    <Figure src={glass} alt="ガラス張りのコモンスペースが面する、参道沿いの広場のパース" caption="参道沿いのコモンスペース" fig={7} />
+  <div class="quad">
+    <Figure src={diagram1} alt="敷地の北の神社へ、参道を黄色の帯で通した計画の図" caption="参道を通す" note="隣の神社は、まわりの建物に囲まれている。参道を通して周囲に開き、人を迎え入れて、この土地に新しい動きを促す。" fig={6} />
+    <Figure src={diagram2} alt="分棟にした住棟の、参道側に黄色のコモンスペースを置いた図" caption="分棟にする" note="建物を分けると、どの住棟もコモンスペースに隣り合う。路地が複数できて、さまざまな方向から入れる。" fig={7} />
+    <Figure src={diagram3} alt="段状の住棟の断面で、アクセスとコモンスペースが向かい合う図" caption="住戸へのアクセス" note="参道からコモンスペースを通って、住戸へ入る。出入りのときに、住民どうしで話したり、くつろいだりできる。" fig={8} />
+    <Figure src={diagram4} alt="各棟のコモンスペースが、参道に沿って一体に広がる図" caption="コモンスペースの広がり" note="各棟のコモンスペースが参道に向かい合い、共有の空間が広がって、一体感が生まれる。" fig={9} />
   </div>
 </Block>
 
 <Block n={4} title="住戸と断面">
-  <div class="pair">
-    <Figure src={unit} alt="リビング・ダイニングの前に、斜めに広がるテラスをもつ住戸の平面図と断面図" caption="1戸平面図・断面図（S=1:50）" fig={8} />
-    <Figure src={perspectives} alt="テラスが張り出す住戸の外観パースと、大きな窓から緑が見える内観パース" caption="住戸の外観・内観" fig={9} />
-  </div>
-  <Figure src={sections} alt="段状にセットバックする住棟の立面図2面と、パン屋・コモンスペース・住戸が重なる断面図2面" caption="立面図・断面図（S=1:200）" fig={10} />
-  <Figure src={models} alt="青いスタイロフォームのボリューム模型と、白い模型で路地や住棟のあいだを撮った写真" caption="模型" fig={11} />
+  <Figure src={unitPlan} alt="リビング・ダイニングの前に、斜めに広がるテラスをもつ住戸の平面図" caption="1戸平面図（S=1:50）" fig={10} />
+  <Figure src={unitSection} alt="リビングとバルコニーを横から切った、住戸の断面図" caption="1戸断面図（S=1:50）" fig={11} />
+  <Figure src={elev1} alt="段状にセットバックする住棟を見た立面図" caption="立面図Ⅰ（S=1:200）" fig={12} />
+  <Figure src={elev2} alt="段状にセットバックする住棟を、別の向きから見た立面図" caption="立面図Ⅱ（S=1:200）" fig={13} />
+  <Figure src={sectA} alt="パン屋・カフェと住戸が重なる断面図" caption="断面図A（S=1:200）" fig={14} />
+  <Figure src={sectB} alt="コモンスペース・パン屋と住戸が重なる、4つの断面図" caption="断面図B（S=1:200）" fig={15} />
+</Block>
+
+<Block n={5} title="パース">
+  <Figure src={alley} alt="ガラス張りのコモンスペースと外階段にはさまれた路地のパース" caption="路地" fig={16} />
+  <Figure src={glass} alt="ガラス張りのコモンスペースが面する、参道沿いの広場のパース" caption="参道沿いのコモンスペース" fig={17} />
+  <Figure src={perspExterior} alt="テラスが張り出す住戸の外観パース" caption="住戸の外観" fig={18} />
+  <Figure src={perspInterior} alt="大きな窓から緑が見える住戸の内観パース" caption="住戸の内観" fig={19} />
+</Block>
+
+<Block n={6} title="模型">
+  <Figure src={model1} alt="青いスタイロフォームを段状に積んだ、住棟のボリューム模型を正面から見た写真" caption="ボリューム模型：正面から" fig={20} />
+  <Figure src={model2} alt="段状に積んだ青いスタイロフォームの住棟が、三角形の敷地に並ぶ様子を斜めから見た写真" caption="ボリューム模型：斜めから" fig={21} />
+  <Figure src={model3} alt="白い模型で、ガラスの壁と住棟にはさまれた路地を、人の目の高さから見た写真" caption="模型：路地" fig={22} />
+  <Figure src={model4} alt="白い模型で、路地がななめに通り、住棟が段状に並ぶ様子を上から見た写真" caption="模型：全体を上から" fig={23} />
+  <Figure src={model5} alt="透明なガラスの壁と、白い住棟が重なる様子を近くから見た写真" caption="模型：ガラスの壁" fig={24} />
+  <Figure src={model6} alt="段状にせり出す白い住棟と、曲がる路地を低い位置から見た写真" caption="模型：段状の住棟" fig={25} />
 </Block>

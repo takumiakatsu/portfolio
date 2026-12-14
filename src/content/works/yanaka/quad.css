@@ -1,0 +1,7 @@
+/* 参道につどう：計画ダイアグラムを横一列に4つ並べる */
+.quad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.quad .figure { margin: 0; }
+.quad .figure img { aspect-ratio: 1 / 1.25; object-fit: contain; background: #fff; }
+.quad .figure figcaption { flex-direction: column; gap: 2px; font-size: 0.68rem; }
+.figure .note { margin: 6px 0 0; font-size: 0.74rem; line-height: 1.7; color: var(--ink); }
+@media (max-width: 760px) { .quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

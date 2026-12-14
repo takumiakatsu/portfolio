@@ -22,8 +22,10 @@ import plan from './plan.jpg';
 import floors from './floors.jpg';
 import slope from './slope.jpg';
 import stair from './stair.jpg';
-import models from './models.jpg';
-import furniture from './furniture.jpg';
+import './narrow.css';
+import model1 from './model-1.jpg';
+import model2 from './model-2.jpg';
+import model3 from './model-3.jpg';
 import shelves from './shelves.jpg';
 
 <Block n={1} title="駅とつながる図書館">
@@ -51,12 +53,15 @@ import shelves from './shelves.jpg';
     <Figure src={slope} alt="書架の横をのぼる木の階段とスロープのパース" caption="フロアをつなぐ段差" fig={6} />
     <Figure src={stair} alt="本棚に囲まれた階段のパース" caption="本棚と階段" fig={7} />
   </div>
-  <Figure src={models} alt="各階の床が見える白い模型と、周りの建物を青で表したボリューム模型" caption="模型" fig={8} />
+  <Figure src={model1} alt="外壁のない白い模型で、段違いに重なる各階の床と柱が見える" caption="模型：段違いのフロア" fig={8} />
+  <Figure src={model2} alt="周りの建物を青いスタイロフォームで表した、敷地のボリューム模型" caption="ボリューム模型：敷地と周辺" fig={9} />
+  <div class="narrow">
+    <Figure src={model3} alt="吹抜けを真上から見下ろした、白い模型の内部" caption="模型：内部を見下ろす" fig={10} />
+  </div>
 </Block>
 
 <Block n={4} title="本棚">
   座って本を読む、移動する、机に本を置いて読む、机で勉強する。さまざまな行為をうながす本棚を、1/10 の図面で提案した。
 
-  <Figure src={furniture} alt="大小の四角い棚を組み合わせ、座る場所や机になるくぼみをつくった本棚の立面図" caption="本棚（S=1:10）" fig={9} />
-  <Figure src={shelves} alt="壁一面の本棚に囲まれた開架スペースのパース" caption="開架スペース" fig={10} />
+  <Figure src={shelves} alt="壁一面の本棚に囲まれた開架スペースのパース" caption="開架スペース" fig={11} />
 </Block>

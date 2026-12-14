@@ -21,7 +21,8 @@ import atrium from './atrium.jpg';
 import section from './section.jpg';
 import plan1 from './plan1.jpg';
 import offices from './offices.jpg';
-import interior from './interior.jpg';
+import interiorTop from './interior-top.jpg';
+import interiorBottom from './interior-bottom.jpg';
 import plan4 from './plan4.jpg';
 import iso from './iso.jpg';
 
@@ -37,20 +38,19 @@ import iso from './iso.jpg';
   <Figure src={atrium} alt="斜めの鉄骨が組まれた吹抜けに、階段状の床と階段が重なるアトリウムのパース" caption="アトリウム" fig={3} />
   <Figure src={section} alt="下の階にカフェ・エントランスホール・ギャラリー・シェアオフィス、上の階にワークプレイスを色分けした断面パース" caption="断面パース A-A'（S=1:100）" fig={4} />
   <Figure src={plan1} alt="多角形の敷地に、斜めに振った吹抜けと階段を置いた1階平面図" caption="1階平面図" fig={5} />
+  <Figure src={plan4} alt="執務机が並ぶオフィスの横に、鉄骨の吹抜けと会議室がある4階平面図" caption="4階平面図" fig={6} />
 </Block>
 
 <Block n={3} title="互い違いの吹抜け">
   オフィスの中では、仕事の生産性を上げるため、眺望の良い場所にコミュニケーションスペースと開放感のある2層吹抜けを互い違いに設けた。東側のオフィスは床を半階分上げ、上下の階の距離感をやわらげている。西側のオフィスとは外部空間をはさんで、互いに垣間見る関係が生まれる。
 
-  <Figure src={offices} alt="東側オフィスと西側オフィスが外部空間をはさんで半階ずれ、視線が行き交う様子を示した図" caption="オフィスの構成" fig={6} />
-  <div class="pair">
-    <Figure src={interior} alt="床に開いた吹抜けと、その下で打ち合わせをする人を描いたオフィス内観のパース" caption="コミュニケーションスペース" fig={7} />
-    <Figure src={plan4} alt="執務机が並ぶオフィスの横に、鉄骨の吹抜けと会議室がある4階平面図" caption="4階平面図" fig={8} />
-  </div>
+  <Figure src={offices} alt="東側オフィスと西側オフィスが外部空間をはさんで半階ずれ、視線が行き交う様子を示した図" caption="オフィスの構成" fig={7} />
+  <Figure src={interiorTop} alt="床に開いた吹抜けを、上の階から見下ろしたオフィス内観のパース" caption="コミュニケーションスペース：吹抜けを見下ろす" fig={8} />
+  <Figure src={interiorBottom} alt="吹抜けの下で、打ち合わせをする人を描いたオフィス内観のパース" caption="コミュニケーションスペース：吹抜けの下" fig={9} />
 </Block>
 
 <Block n={4} title="素材で仕切る">
   RC造の耐震壁、スラブと階段と家具、ガラスとサッシとS造。テクスチャの違いや外部空間でゆるやかに空間を仕切り、建物全体に一体感が生まれるオフィスビルを設計した。
 
-  <Figure src={iso} alt="RC造の骨組み、床と階段、ガラスと鉄骨の外皮を分解して示したアイソメトリック図" caption="アイソメトリック図" fig={9} />
+  <Figure src={iso} alt="RC造の骨組み、床と階段、ガラスと鉄骨の外皮を分解して示したアイソメトリック図" caption="アイソメトリック図" fig={10} />
 </Block>

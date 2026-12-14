@@ -17,7 +17,12 @@ import Block from '../../../components/mdx/Block.astro';
 import Figure from '../../../components/mdx/Figure.astro';
 import campidoglio from './campidoglio.jpg';
 import invalides from './invalides.jpg';
-import altes from './altes.jpg';
+import maison from './maison.jpg';
+import altesPlan1 from './altes-plan-1.jpg';
+import altesPlan2 from './altes-plan-2.jpg';
+import altesSection from './altes-section.jpg';
+import rijks1 from './rijks-1.jpg';
+import rijks2 from './rijks-2.jpg';
 import pont from './pont.jpg';
 
 <Block n={1} title="広場と都市">
@@ -26,15 +31,20 @@ import pont from './pont.jpg';
   <Figure src={campidoglio} alt="楕円の広場を中心に、向きの異なる建物が取り囲む、カンピドーリオ広場の平面図" caption="カンピドーリオ広場（ローマ）" fig={2} />
 </Block>
 
-<Block n={2} title="断面で見る">
-  アンヴァリッドの断面では、二重のドームの内側と外側の形が、別々に決められているのがわかる。ポン・デュ・ガールは、水道橋の高さと長さを、細長い断面で見る。
+<Block n={2} title="断面と立面で見る">
+  アンヴァリッドの断面では、二重のドームの内側と外側の形が、別々に決められているのがわかる。シャドー・ド・メゾンは、屋根の下に重なる階と、地下の部屋まで、一つの断面に収まっている。ポン・デュ・ガールは、水道橋の高さと長さを、細長い立面で見る。
 
   <Figure src={invalides} alt="二重のドームをもつアンヴァリッドの断面図。壁と柱は黒く塗りつぶされている" caption="アンヴァリッド（パリ）断面" fig={3} />
-  <Figure src={pont} alt="谷をまたぐ3層のアーチの水道橋、ポン・デュ・ガールの断面図" caption="ポン・デュ・ガール" fig={4} />
+  <Figure src={maison} alt="屋根の下に階が重なり、地下の部屋まで見せた、シャドー・ド・メゾンの断面図" caption="シャドー・ド・メゾン（パリ）断面" fig={4} />
+  <Figure src={pont} alt="谷をまたぐ3層のアーチの水道橋、ポン・デュ・ガールの立面図" caption="ポン・デュ・ガール（立面）" fig={5} />
 </Block>
 
 <Block n={3} title="中庭と廊下の平面">
   アルテス・ムゼウムは、円形のホールを中心に、四角い中庭が左右にそろう。同じ「美術館」でも、アムステルダムの国立美術館は、廊下で中庭が分けられている。平面を並べると、廊下と中庭のつくり方の違いが見える。
 
-  <Figure src={altes} alt="円形のホールを中心に、左右に中庭が並ぶアルテス・ムゼウムの2層の平面図と断面図" caption="アルテス・ムゼウム" fig={5} />
+  <Figure src={altesPlan2} alt="円形のホールを柱が囲むアルテス・ムゼウムの1階平面図。入口の階段が付く" caption="アルテス・ムゼウム：1階平面図" fig={6} />
+  <Figure src={altesPlan1} alt="円形のホールを中心に、左右に中庭が並ぶアルテス・ムゼウムの2階平面図" caption="アルテス・ムゼウム：2階平面図" fig={7} />
+  <Figure src={altesSection} alt="円形のホールのドームを中心に、屋根から基礎までを見せたアルテス・ムゼウムの断面図" caption="アルテス・ムゼウム：断面図" fig={8} />
+  <Figure src={rijks1} alt="四角い中庭を2つ並べ、中央の廊下で分けた、アムステルダム国立美術館の下の階の平面図" caption="アムステルダム国立美術館：1階平面図（S=1:800）" fig={9} />
+  <Figure src={rijks2} alt="中庭をはさんで展示室が並ぶ、アムステルダム国立美術館の上の階の平面図" caption="アムステルダム国立美術館：2階平面図（S=1:800）" fig={10} />
 </Block>

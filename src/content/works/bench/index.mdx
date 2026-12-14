@@ -16,13 +16,13 @@ tools: [Rhino, Lumion, Photoshop, Illustrator]
 ---
 import Block from '../../../components/mdx/Block.astro';
 import Figure from '../../../components/mdx/Figure.astro';
+import './narrow.css';
 import Numbers from '../../../components/mdx/Numbers.astro';
 import diagram from './diagram.jpg';
 import site from './site.jpg';
 import tree from './tree.jpg';
 import elevation from './elevation.jpg';
 import section from './section.jpg';
-import sketch from './sketch.jpg';
 
 <Numbers items={[
   { value: '2', unit: 'つ', label: '大きさのちがうベンチ' },
@@ -39,10 +39,10 @@ import sketch from './sketch.jpg';
 <Block n={2} title="園庭の隅に置く">
   提案範囲は、保育園の園庭の隅にある、2辺が 2.5m の三角形。となりにはハナミズキが立ち、送り迎えや菜園へ向かう園児の動線が通る。
 
-  <div class="pair">
+  <div class="narrow">
     <Figure src={site} alt="隣地との境界とハナミズキのあいだに、黄色い三角形の提案範囲と園児の動線を描いた敷地図" caption="提案範囲（コンペの敷地図面）" fig={3} />
-    <Figure src={tree} alt="木の下の、球を削った2つのベンチに子どもが座り、手前に別の子どもが立つパース" caption="木のそばに座る" fig={4} />
   </div>
+  <Figure src={tree} alt="木の下の、球を削った2つのベンチに子どもが座り、手前に別の子どもが立つパース" caption="木のそばに座る" fig={4} />
 </Block>
 
 <Block n={3} title="2つの球">
@@ -54,6 +54,4 @@ import sketch from './sketch.jpg';
 
 <Block n={4} title="三角形の中のスケッチ">
   提案範囲の三角形を並べて描き、その中に曲線の形をいくつも描いて試した。
-
-  <Figure src={sketch} alt="スケッチブックに並んだ三角形の枠の中に、S字や波の形を鉛筆で描き比べたスケッチ" caption="スケッチ" fig={7} />
 </Block>
