@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import Figure from './mdx/Figure.astro';
+import mill from '../content/works/aavs/mill.jpg';
+import beam from '../content/works/aavs/beam.jpg';
+import eaves from '../content/works/aavs/eaves.jpg';
+import logs from '../content/works/aavs/logs.jpg';
+import clamps from '../content/works/aavs/clamps.jpg';
+import map from '../content/works/aavs/map.jpg';
+import panels from '../content/works/aavs/panels.jpg';
+import roofing from '../content/works/aavs/roofing.jpg';
+import robot from '../content/works/aavs/robot.jpg';
+import transport from '../content/works/aavs/transport.jpg';
+import assembly from '../content/works/aavs/assembly.jpg';
+import raising from '../content/works/aavs/raising.jpg';
+import joint from '../content/works/aavs/joint.jpg';
+import gathering from '../content/works/aavs/gathering.jpg';
+
+const phases = [
+  { name: '見学・調査', place: '神奈川・東京', start: 1, days: [
+    [mill, '製材所を訪ねる', '製材所で長い角材を運ぶ様子'],
+    [beam, '古い仕口を観察する', '台の上に置かれた梁の木口と切り欠き'],
+    [eaves, '軒下から木組みを見る', '軒下から見上げた柱と梁の接合部'],
+  ] },
+  { name: '設計・加工', place: '厚木｜VUILD', start: 4, days: [
+    [logs, '回収した梁を洗う', '屋外に並べた梁を高圧洗浄機で洗う様子'],
+    [clamps, '加工に使う道具を揃える', 'クランプと加工用の小さな部品'],
+    [map, '屋根の部材割りを確認する', '部材に番号を振った三角形の屋根の図面'],
+    [panels, '屋根の形を実寸で確かめる', '作業台に並ぶ三角形の屋根パネル'],
+    [roofing, '屋根の表面を仕上げる', '工房の外で表面を黒く仕上げた屋根パネル'],
+    [robot, 'KUKAで梁を加工する', 'オレンジ色のロボットアームが木材を加工する様子'],
+  ] },
+  { name: '移動・現地施工', place: '石川・能登', start: 10, days: [
+    [transport, '能登へ移動する', '移動日に見た木材を積んだトラック'],
+    [assembly, '地上で部材を組む', '作業台を囲んで梁を組み合わせる参加者'],
+    [raising, '柱を立て、梁を架ける', '交差する柱と梁の間で作業する参加者'],
+  ] },
+] as const;
+const pad = (n: number) => String(n).padStart(2,'0');
+const date = (day: number) => day <= 5 ? '07.' + (26 + day) : '08.' + pad(day - 5);
+---
+<section id="schedule" aria-label="ワークショップの記録">
+  <header>
+    <h2>古材が再び屋根を支えるまで</h2>
+    <span>2026.07.27 — 08.07</span>
+  </header>
+  <p>のと復耕ラボが倒壊した建物から回収し、保管してきた木材を使った。古い仕口が残り、曲がり方も違う梁をどう組み合わせるか。工房での試作から現地での組み立てまでを、撮影日順にたどる。</p>
+  <nav aria-label="日付から写真へ">
+    {phases.map(({ name, start, days }) => (
+      <div class="strip" style={`--days:${days.length}`}>
+        <a class="phase-link" href={`#day-${start}`}>{name}</a>
+        {days.map((_,i) => <a class="date" href={`#day-${start+i}`} aria-label={date(start+i)+' '+days[i][1]}>{date(start+i)}</a>)}
+      </div>
+    ))}
+  </nav>
+  {phases.map(({ name, place, start, days }, index) => (
+    <section class="phase">
+      <div class="heading"><span>PHASE {pad(index+1)}</span><h3>{name}</h3><small>{place}</small></div>
+      <div class="days">
+        {days.map(([src,title,alt],i) => (
+          <article id={`day-${start+i}`}>
+            <div class="stamp"><span>DAY {pad(start+i)}</span><time datetime={'2026-'+date(start+i).replace('.','-')}>{date(start+i)}</time></div>
+            <a href={src.src} target="_blank" rel="noopener" aria-label={title+'の写真を拡大'}>
+              <Image src={src} alt={alt} widths={[480,900,src.width].filter(w=>w<=src.width)} sizes="(max-width: 650px) 95vw, 390px" />
+            </a>
+            <h4>{title}</h4>
+          </article>
+        ))}
+      </div>
+      {index === 1 && <p>私はGrasshopperでKUKAの動きを組み立てる演習に参加した。回収材の形を一本ずつ測り、RhinoとGrasshopperで仕口を設計する。画面上の形と、実際に工具が木に入る位置を行き来する工程だった。</p>}
+    </section>
+  ))}
+  <section class="finish">
+    <div class="heading"><span>08.08</span><h3>屋根の下に集まる</h3><small>会期翌日｜能登</small></div>
+    <div class="result">
+      <Figure src={joint} alt="柱の根元に残る四角い穴と木片" caption="回収材に残る仕口" fig={2} />
+      <Figure src={gathering} alt="田んぼを背にパビリオンの屋根の下に集まる人々" caption="完成したパビリオン" fig={3} />
+    </div>
+    <small>主催　VUILD ／ AA Hooke Park ／ Office Ten Architecture</small>
+  </section>
+</section>
+<style>
+  #schedule { margin: 72px 0; font-variant-numeric: tabular-nums; }
+  header,.heading,.stamp { display:flex; align-items:baseline; gap: 18px; flex-wrap:wrap; }
+  header,.stamp { justify-content:space-between; }
+  h2 { font-size:clamp(1.35rem,3vw,2rem); }
+  p { max-width:43em; margin:20px 0; }
+  nav { display:flex; gap:12px; margin-top:36px; }
+  .strip { flex:var(--days); display:grid; grid-template-columns:repeat(var(--days),1fr); }
+  .strip a { text-decoration:none; }
+  .phase-link { grid-column:1/-1; font-weight:bold; padding-bottom:8px; border-bottom:3px solid var(--accent); }
+  .strip:nth-child(2) .phase-link { border-color:#604c38; }
+  .strip:last-child .phase-link { border-color:#343b31; }
+  .date { font-size:.86rem; padding:12px 0; text-align:center; background:#ffffff24; }
+  .date:hover,.date:focus-visible { background:var(--ink); color:white; }
+  .phase,.finish { margin-top:76px; }
+  .heading { margin-bottom:22px; }
+  .heading span,.stamp span { color:var(--accent); font-size:.8rem; letter-spacing:.1em; }
+  .heading small { margin-left:auto; }
+  h3 { font-size:1.45rem; }
+  .days,.result { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 18px; }
+  article { scroll-margin-top:110px; }
+  .stamp { border-top:1px solid #2226; padding:8px 0; }
+  article:target .stamp { border-color:var(--accent); font-weight:bold; }
+  article a { display:block; }
+  article img { aspect-ratio:4/3; object-fit:cover; }
+  h4 { margin:8px 0 0; font-size:1rem; }
+  .result { grid-template-columns:1fr 2fr; }
+  .result :global(figure) { display:grid; grid-template-rows:1fr auto; }
+  .result :global(img) { height:100%; object-fit:cover; min-height:0; }
+  @media(max-width:800px) {
+    nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .strip:nth-child(2) { grid-column:1/-1; grid-row:2; }
+    .strip:last-child { grid-column:1/-1; grid-row:3; }
+    .strip:first-child { grid-column:1/-1; }
+    .strip { grid-template-columns:repeat(6,1fr); }
+    .strip:not(:nth-child(2)) .date { grid-column:span 2; }
+    .phase,.finish { margin-top:52px; }
+    .heading,header { gap:6px 12px; }
+    .days { column-gap:12px; }
+    h4 {font-size:.9rem;}
+  }
+  @media(max-width:650px) {
+    .days,.result {grid-template-columns:1fr;}
+    .heading small { flex-basis:100%; }
+    .result :global(img) {height:auto; max-height:65vw;}
+    .days {row-gap:24px;}
+  }
+</style>
