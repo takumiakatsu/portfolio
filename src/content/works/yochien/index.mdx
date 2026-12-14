@@ -8,8 +8,9 @@ type: 建築設計製図Ⅱ・幼稚園
 collab: 個人
 axis: [READ]
 status: 公開
-cover: ./cover.jpg
-coverAlt: ゆるやかに波打つ床を細い柱が支える、白い模型を横から見た写真
+cover: ./sketch.jpg
+coverAlt: 木々のあいだに、波打つ床が重なる建物を描いた、色鉛筆のスケッチ
+coverCaption: スケッチ：木々のあいだの波打つ床
 claim: ゆるやかに波打つ床を、細い柱で支えた幼稚園の案。
 ---
 import Block from '../../../components/mdx/Block.astro';
@@ -17,6 +18,14 @@ import Figure from '../../../components/mdx/Figure.astro';
 import modelTop from './model-top.jpg';
 import sitePlan from './site-plan.jpg';
 import plaza from './plaza.jpg';
+import sideCover from './cover.jpg';
+import side from './side.jpg';
+import oblique from './oblique.jpg';
+import ring from './ring.jpg';
+import pilotis from './pilotis.jpg';
+import court1 from './court-1.jpg';
+import court2 from './court-2.jpg';
+import under from './under.jpg';
 
 
 <Block n={1} title="波打つ床">
@@ -25,9 +34,20 @@ import plaza from './plaza.jpg';
   <Figure src={modelTop} alt="波打つ床の輪郭をもつ、ドーナツ形の模型を斜め上から見た写真" caption="模型" fig={2} />
 </Block>
 
-<Block n={2} title="敷地のまわり">
-  <div class="pair">
-    <Figure src={plaza} alt="木々に囲まれた、広い舗装の広場の写真" caption="敷地まわりの写真" fig={3} />
-    <Figure src={sitePlan} alt="敷地まわりの建物を、線と色の印で描きこんだ、手描きの配置図" caption="配置の検討" fig={4} />
-  </div>
+<Block n={2} title="模型">
+  中庭を囲む輪のような床が、坂のように上がり下がりしながら一周する。床は細い柱で持ち上げ、下を通り抜けられるようにした。
+
+  <Figure src={sideCover} alt="ゆるやかに波打つ床を細い柱が支える、白い模型を横から見た写真" caption="横から見た模型" fig={3} />
+  <Figure src={side} alt="細い柱に支えられた床が、坂のように上がっていく模型を横から見た写真" caption="横から：坂のように上がる床" fig={4} />
+  <Figure src={oblique} alt="中庭の穴があいた、角の丸い白い模型を斜め上から見た写真" caption="斜め上から見た全体" fig={5} />
+  <Figure src={ring} alt="中庭を囲む輪のような床の、白い模型の写真" caption="中庭を囲む床" fig={6} />
+  <Figure src={pilotis} alt="太い柱と細い柱が、透明な壁の床を持ち上げる模型の写真" caption="柱で持ち上げた床" fig={7} />
+  <Figure src={court1} alt="屋上の床越しに、中庭と下の階を見下ろす模型の写真" caption="屋上から中庭を見下ろす" fig={8} />
+  <Figure src={court2} alt="うねる屋上の床と、その下に重なる床を見る模型の写真" caption="重なる床" fig={9} />
+  <Figure src={under} alt="床の下から、並ぶ柱のあいだを見通す模型の写真" caption="床の下の柱のあいだ" fig={10} />
+</Block>
+
+<Block n={3} title="敷地のまわり">
+  <Figure src={plaza} alt="木々に囲まれた、広い舗装の広場の写真" caption="敷地まわりの写真" fig={11} />
+  <Figure src={sitePlan} alt="敷地まわりの建物を、線と色の印で描きこんだ、手描きの配置図" caption="配置の検討" fig={12} />
 </Block>
