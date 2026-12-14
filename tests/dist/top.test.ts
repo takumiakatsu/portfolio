@@ -10,13 +10,13 @@ test('トップは作品だけ：説明文と3つの軸は ABOUT へ', () => {
   const about = loadPage('about/');
   const axis = about.querySelectorAll('.axis > div').map((d) => d.text);
   expect(axis).toHaveLength(3);
-  ['READ', 'COMPUTE', 'MAKE'].forEach((k, i) => expect(axis[i]).toContain(k));
-  expect(about.text).toContain('場所を読み、計算で形にし、自分の手でつくる');
+  ['EXPLORE', 'PRACTICE', 'SHARE'].forEach((k, i) => expect(axis[i]).toContain(k));
+  expect(about.querySelectorAll('.philosophy')).toHaveLength(3);
 });
 
 test('目次（ダイアログ）：時系列（新しい順）、準備中はリンクなし', () => {
   const rows = doc.querySelectorAll('table.index tbody tr');
-  expect(rows.map((r) => r.getAttribute('data-no'))).toEqual(['A-01', 'A-03', 'P-09', 'A-02', 'T-03', 'D-08', 'P-07', 'P-01', 'P-06', 'D-02', 'D-01', 'D-09', 'P-08', 'P-02', 'P-05', 'D-03', 'D-07', 'D-04', 'D-05', 'E-06', 'E-05', 'D-06', 'E-04', 'E-03', 'E-02', 'E-01']);
+  expect(rows.map((r) => r.getAttribute('data-no'))).toEqual(['A-01', 'A-03', 'P-09', 'A-02', 'T-03', 'D-08', 'P-07', 'P-01', 'P-06', 'D-02', 'T-04', 'D-01', 'D-09', 'P-08', 'P-02', 'P-05', 'D-03', 'D-07', 'D-04', 'D-05', 'E-06', 'E-05', 'D-06', 'E-04', 'E-03', 'E-02', 'E-01']);
   expect(rows.at(-1)!.querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/pavilion/');
   expect(rows[0].classList.contains('soon')).toBe(true);
   expect(rows[0].querySelector('a')).toBeNull();
@@ -26,7 +26,9 @@ test('目次（ダイアログ）：時系列（新しい順）、準備中は�
 
 test('カード：すべて同じ大きさ（small）。準備中は div、公開はリンク', () => {
   const cards = doc.querySelectorAll('.cards > .card');
-  expect(cards).toHaveLength(26);
+  expect(cards).toHaveLength(27);
+  expect(doc.querySelector('#terrain .ph img')).not.toBeNull();
+  expect(doc.querySelector('#terrain')?.getAttribute('href')).toBe('/portfolio/works/terrain/');
   for (const c of cards) expect(c.classList.contains('small')).toBe(true);
   expect(cards[0].tagName).toBe('DIV');
   expect(cards[0].classList.contains('soon')).toBe(true);
@@ -41,9 +43,9 @@ test('カードは、目次と同じ時系列の並び（新しい順）', () =>
   expect(nos.slice(0, 3)).toEqual(['A-01', 'A-03', 'P-09']);
 });
 
-test('目次ボタンと、26作品の目次', () => {
+test('目次ボタンと、27作品の目次', () => {
   expect(doc.querySelector('button.toc-open')?.text.trim()).toBe('目次');
-  expect(doc.querySelector('dialog#toc')!.text).toContain('DRAWING LIST — 26 WORKS');
+  expect(doc.querySelector('dialog#toc')!.text).toContain('DRAWING LIST — 27 WORKS');
 });
 
 test('初期の作品：トップのカードに並び、それぞれ作品ページへ', () => {

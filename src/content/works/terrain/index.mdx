@@ -1,0 +1,80 @@
+---
+no: T-04
+order: 10
+title: 地形ツール
+group: T
+year: 2025
+type: 地形生成・模型制作
+collab: 個人
+axis: [COMPUTE, MAKE]
+status: 公開
+cover: ./cover.jpg
+coverAlt: 緑に塗った山の起伏と砂色の敷地を斜めから見た地形模型
+coverCaption: 山に囲まれた半原水源地跡地を、敷地の高さから見る
+claim: 卒業設計「メイド・イン・アイカワ」のために、半原水源地跡地と周囲の山を一つの地形模型にした。谷がどこで開け、平らな土地がどこまで続くのかを、目線の高さを変えながら確かめた。
+tools: [Rhino, Grasshopper, 3Dプリント]
+---
+
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import valley from './valley.jpg';
+import white from './white.jpg';
+import painted from './painted.jpg';
+
+import { Image } from 'astro:assets';
+import contours from './contours.png';
+import surface from './surface.png';
+import definition from './definition.png';
+
+<Block n={1} title="等高線から地形をつくる">
+  国土地理院の等高線をRhinoに取り込み、Grasshopperで等高線の頂点を取り出す。頂点を結んで地形のメッシュをつくり、格子状に並べた点をメッシュに鉛直に投影して、地表面をサーフェスとして再構成する。
+
+  <figure class="figure terrain-comparison">
+    <div><small>INPUT</small>国土地理院の等高線（Curve）</div>
+    <div><small>OUTPUT</small>地形（Mesh / Surface）</div>
+    <Image src={contours} alt="山の斜面に沿って密集する等高線" />
+    <Image src={surface} alt="同じ範囲の起伏を再現した地形サーフェス" />
+    <figcaption><span>国土地理院の等高線から生成した地形</span><span>FIG. 02</span></figcaption>
+  </figure>
+
+  <Figure src={definition} alt="Grasshopperの定義。上段で等高線の頂点からメッシュを生成し、下段で投影した点からサーフェスをつくる" caption="Grasshopper定義｜等高線からメッシュとサーフェスを生成" fig={3} />
+
+  <a href={definition.src} target="_blank" rel="noopener">定義図を原寸で開く ↗</a>
+
+</Block>
+
+import before from './box-before.png';
+import after from './box-after.png';
+import move from './box-move.png';
+
+<Block n={2} title="建物Boxを地形に配置する">
+  平面上に並ぶ建物の位置を保ったまま、一棟ずつ地形の高さに合わせる。青は移動前の建物、赤は地表に配置した建物を示す。
+
+  <figure class="figure terrain-comparison">
+    <div><small>BEFORE</small>作業平面上の建物</div>
+    <div><small>AFTER</small>地形に沿って配置した建物</div>
+    <Image src={before} alt="白い地形の下に青い建物が同じ高さで並ぶ" />
+    <Image src={after} alt="元の青い建物の上に、谷の起伏に沿って赤い建物が並ぶ" />
+    <figcaption><span>同じ視点で見る建物の配置前と配置後</span><span>FIG. 04</span></figcaption>
+  </figure>
+
+  各建物の基準点から地形メッシュまでの距離を求め、その分だけ建物を移動する。
+
+  <Figure src={move} alt="Mesh Rayで地形との交点を求め、Moveで建物の高さを合わせる定義" caption="Grasshopper定義｜建物Boxを地表まで移動する" fig={5} />
+  <a href={move.src} target="_blank" rel="noopener">配置の定義を原寸で開く ↗</a>
+</Block>
+
+<Block n={3} title="尾根と谷を読む">
+  3Dプリントした白い模型に斜めから光が当たると、細い谷に影が落ちる。山から延びる尾根を目で追うと、斜面が緩やかになり、敷地の平らな面につながる。
+
+  <Figure src={valley} alt="山の裾から平らな土地にかけての起伏を斜めから見た白い模型" caption="山裾と平地の境目" fig={6} />
+</Block>
+
+<Block n={4} title="縮尺を変えて比較する">
+  まず1:20,000で試作し、次に1:10,000に拡大して建物・河川・主要道路に高低差をつけた。山を緑に、開けた土地を砂色に塗り分けた。真上から見ると、写真の左上から続く平地がいったん細くなり、水源地の周りで再び広がる様子がわかる。
+
+  <div class="pair terrain-plans">
+    <Figure src={white} alt="白い地形模型を真上から見た全景" caption="1:20,000｜白い試作模型" fig={7} />
+    <Figure src={painted} alt="緑の山と砂色の平地を塗り分けた模型の全景" caption="1:10,000｜着色した模型" fig={8} />
+  </div>
+</Block>

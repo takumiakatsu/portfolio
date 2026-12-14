@@ -14,7 +14,7 @@ const categories = {
   'プロジェクト': ['yatai','aavs','hikaku','displaywall','gah','susono'],
   'コンペ': ['bench','sdr','office-bt'],
   '研究': ['wajima','diploma','shell'],
-  '自主制作': ['lab-shelf','fake-fala','dr-cover','tools'],
+  '自主制作': ['lab-shelf','fake-fala','dr-cover','tools','terrain'],
 };
 // どのカードも同じ大きさ（3列）
 const cardSize = (_w: WorkLike) => 'small' as const;
@@ -71,7 +71,7 @@ const cardSize = (_w: WorkLike) => 'small' as const;
   // スマホ（ホバーできない画面）：1回目のタップで白くして作品名を出し、2回目のタップで開く
   const touch = matchMedia('(hover: none)');
   const clearActive = () => document.querySelectorAll('.card.is-active').forEach((c) => c.classList.remove('is-active'));
-  document.querySelectorAll<HTMLAnchorElement>('a.card').forEach((card) =>
+  document.querySelectorAll<HTMLElement>('.card:not(.soon)').forEach((card) =>
     card.addEventListener('click', (e) => {
       if (!touch.matches || card.classList.contains('is-active')) return;
       e.preventDefault();

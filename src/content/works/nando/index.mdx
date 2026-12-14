@@ -11,8 +11,8 @@ axis: [COMPUTE]
 status: 公開
 cover: ./01-model.jpg
 coverAlt: リボン状の外壁が何層にも巻き付く白い模型と、段ボールの地形
-coverCaption: 模型
-claim: モノの棲家と人の居場所を等価に扱い、小さな空間を連ねる住まい。
+coverCaption: 段状の敷地に沿って、白い帯が住戸の内外をつなぐ
+claim: 納戸はかつて、道具をしまう場所であり、人が眠る場所でもあった。モノの棲家と人の居場所を同じように大切にし、小さな「ナンド」を連ねて100人が暮らす集合住宅を考えた。
 tools: [Rhino, Grasshopper]
 ---
 import Block from '../../../components/mdx/Block.astro';
@@ -22,19 +22,57 @@ import flow from './09-flow.jpg';
 import curve from './08-curve.jpg';
 import plan from './02-plan.jpg';
 import model from './05-model.jpg';
+import shelf from './shelf.jpg';
+import retreat from './retreat.jpg';
+import study from './study.png';
+import render from './render.jpg';
+import section from './section.png';
+import detail from './detail.png';
 
-<Block n={1} title="外壁の生成">
-  動線と高さから、リボン状の外壁を生成する。動線のパターンと、場所ごとの外壁の高さを Grasshopper の入力にした。
+<Block n={1} title="ナンドを連ねる">
+  平面図のリボンを目でたどると、壁がふくらんで人が集まれる場所になり、くびれた先には一人で過ごせる小さな場所が現れる。壁の内側にも外側にも、家具を置き、立ち止まれる余白をつくった。
+
+  <Figure src={plan} alt="4つの四角いコアの間を曲線が巡り、家具の並ぶ大小の居場所を包む平面図" caption="平面図｜壁のふくらみと家具の配置" fig={2} />
+  <a href={plan.src} target="_blank" rel="noopener">平面図を拡大する ↗</a>
+</Block>
+
+<Block n={2} title="暮らしの三つの場面">
+  **開くナンド**　しまっていた趣味の道具を、通りから見える棚に並べる。曲がり角で足を止めた人と、棚の持ち主の間に会話が生まれる。
+
+  <Figure src={shelf} alt="通りに面した丸い壁の開口と、その上に立つ人の模型" caption="開く｜趣味の棚と通りの接点" fig={3} />
+
+  **漂うナンド**　人の気配を感じたいときは明るい縁へ、少し離れたいときは壁の奥へ。その日の気分に合わせて、居場所を選ぶ。
+
+  <Figure src={retreat} alt="テーブルのある明るい上階と、その下に奥まった小さな空間" caption="漂う｜光の当たる縁と奥まった余白" fig={4} />
+
+  **巡るナンド**　道具を使う手元が隣の場所から見える。誰かが得意なことを、別の誰かが教わる。手仕事や知恵を交換できる距離に、住まいの中の作業場所を置いた。
+
+  <Figure src={model} alt="曲面の壁が途切れる場所で、隣り合う人の姿が見える模型" caption="巡る｜手仕事を介して人が出会う場所" fig={5} />
+</Block>
+
+<Block n={3} title="紙の帯から外壁へ">
+  はじめに、スタイロフォームの箱を紙の帯でつなぎ、帯を巻く順序や重なり方を試した。模型で手を動かしながら決めていた形を、動線と壁の高さに分け、Grasshopperで調整できるようにした。
+
+  <Figure src={study} alt="箱の間を紙でつなぎ、曲面を重ねた検討模型4点" caption="検討模型｜箱をつなぐ紙の帯を巻き替える" fig={6} />
+
+  平面上で帯がどこを通るかを決め、次に、その経路に沿って壁の上端がどう上下するかを曲線で指定する。同じ動線でも、壁を低くすると向こう側が見え、高くすると奥まった場所ができる。
 
   <InOut>
     <Fragment slot="inputs">
-      <Figure src={flow} alt="動線のパターンの図" caption="入力 1：動線" fig={2} />
-      <Figure src={curve} alt="外壁の高さの曲線" caption="入力 2：高さ" fig={3} />
+      <Figure src={flow} alt="複数のループが重なる動線のパターン" caption="入力 1｜動線のパターン" fig={7} />
+      <Figure src={curve} alt="制御点を上下させて設定する高さの曲線" caption="入力 2｜外壁の高さ" fig={8} />
     </Fragment>
-    <Figure src={plan} alt="リボン状の外壁で囲まれた住戸の平面図" caption="出力：平面" fig={4} />
+    <Figure src={render} alt="街区の中で、高さの異なる帯が各階を巡る立体モデル" caption="出力｜動線と高さを組み合わせた外壁" fig={9} />
   </InOut>
 </Block>
 
-<Block n={2} title="模型">
-  <Figure src={model} alt="模型の内部" caption="模型" fig={5} />
+<Block n={4} title="断面で見る暮らし">
+  敷地の段差を横切る断面で見ると、同じ階でも、外壁が床の近くまで下がるところと、人の背を越えるところがある。中央のエレベーターを目印に、左右の床と壁の高さを見比べてほしい。
+
+  <Figure src={section} alt="段差のある敷地に立つ集合住宅の断面と、中央の2本のエレベーター" caption="断面図｜原図 1:200" fig={10} />
+
+  共同設計では、外壁を生成するGrasshopperの試作に加え、模型用の図面、矩計図、3Dプリントを担当した。矩計図では、ダイニングとベッドルームを取り上げ、床の端で壁がどのように立ち上がるかを描いた。
+
+  <Figure src={detail} alt="ダイニングとベッドルームの床と外壁の取り合いを描いた断面詳細" caption="矩計図｜ダイニングとベッドルーム　原図 1:25" fig={11} />
+  <a href={detail.src} target="_blank" rel="noopener">矩計図を拡大する ↗</a>
 </Block>

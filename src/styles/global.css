@@ -148,6 +148,7 @@ p { margin: 0; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .pair .figure { margin: 0; }
 .pair .figure img { aspect-ratio: 4 / 3; object-fit: cover; }
+.terrain-plans .figure img { aspect-ratio: auto; }
 
 .quote { font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.7; padding: 4px 0 4px 1.2em; text-indent: -0.6em; margin: 0 0 24px; max-width: 30em; color: var(--ink); }
 
@@ -169,7 +170,7 @@ p { margin: 0; }
 
 /* 初期の作品 */
 .card { scroll-margin-top: 96px; }
-.card:target .ph { outline: 3px solid var(--accent); outline-offset: 4px; }
+.card:target:not(#terrain) .ph { outline: 3px solid var(--accent); outline-offset: 4px; }
 
 /* 表示の切り替えと軸の絞り込み（JS が動くときだけ出す） */
 .controls { display: none; }
@@ -251,3 +252,9 @@ img.icon { display: inline-block; width: 28px; height: 28px; margin: 0 10px 0 0;
 #toc .index { width: calc(100% - 48px); margin: 0 24px 24px; }
 .about .axis, .block .axis { margin-top: 8px; }
 @media (max-width: 760px) { .block .axis { grid-template-columns: 1fr; gap: 20px; } #toc { max-height: calc(100vh - 32px); } .toc-head { padding: 16px 16px 8px; } #toc .index { width: calc(100% - 32px); margin: 0 16px 16px; } }
+
+.terrain-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1%; }
+.terrain-comparison div { align-self: end; padding-bottom: 6px; font-size: clamp(.72rem, 1.1vw, .94rem); text-align: center; text-wrap: balance; }
+.terrain-comparison small { display: block; letter-spacing: .12em; color: var(--muted); }
+.terrain-comparison img { display: block; width: 100%; height: auto; aspect-ratio: 2.08; object-fit: cover; }
+.terrain-comparison figcaption { grid-column: 1 / -1; }

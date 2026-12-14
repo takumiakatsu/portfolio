@@ -5,7 +5,7 @@ interface Props { work: WorkLike; size: 'wide' | 'half' | 'small' }
 const { work, size } = Astro.props;
 const { data } = work;
 const open = hasPage(work); // 作品ページがある（リンクにする）
-const shown = data.status === '公開' && !!data.cover; // 写真を見せる（初期の作品はページなし）
+const shown = !!data.cover;
 const Tag = open ? 'a' : 'div';
 ---
 <Tag class:list={['card', size, { soon: !shown }]} id={work.id} data-no={data.no} data-axes={data.axis.join(' ')} href={open ? workPath(work.id) : undefined}>

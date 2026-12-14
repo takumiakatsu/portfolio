@@ -7,7 +7,7 @@ import { SITE } from '../site';
     <div>
       <span class="eyebrow">ABOUT</span>
       <h1>{SITE.name}</h1>
-      <p class="claim">場所を読み、計算で形にし、自分の手でつくる。</p>
+      <p class="claim">技術を探求し、建築で実践し、作品を通じて発信する。</p>
     </div>
     <table class="meta">
       <tr><th>NAME</th><td>{SITE.name} / {SITE.nameEn}</td></tr>
@@ -16,10 +16,12 @@ import { SITE } from '../site';
   </section>
 
   <section class="block">
-    <div class="label">01<b>プロフィール</b></div>
+    <div class="label">01<b>設計思想</b></div>
     <div class="body">
       <p class="eyebrow">ARCHITECTURE × COMPUTATIONAL DESIGN</p>
-      <p>建築設計と、Grasshopper などを使った計算による設計を行き来しながら、場所と材料に合った形を探しています。</p>
+      <p class="philosophy">AIの発展によって、新しい技術を学び、活用するためのハードルは下がりつつあります。一方で、建築分野におけるテクノロジーの活用には、まだ多くの可能性が残されていると感じています。</p>
+      <p class="philosophy">これからの建築を担う世代こそ、主体的にテクノロジーを学び、使いこなすためのリテラシーを身につけることが重要だと考えています。</p>
+      <p class="philosophy">自ら技術を探求し、設計や実践を通じてその可能性を示すとともに、作品やプロジェクトを通じて、その価値を広く発信できる設計者を目指しています。</p>
     </div>
   </section>
 
@@ -27,34 +29,109 @@ import { SITE } from '../site';
     <div class="label">02<b>3つの軸</b></div>
     <div class="body">
       <div class="axis">
-        <div><span class="n">01 — READ</span><h3>場所を読む</h3><p>失われたもの、残っているものから設計を始める。<br />→ 輪島朝市の再建</p></div>
-        <div><span class="n">02 — COMPUTE</span><h3>計算で形にする</h3><p>動線や高さを入力にして、形を生成する。<br />→ ナンドの連鎖</p></div>
-        <div><span class="n">03 — MAKE</span><h3>実際につくる</h3><p>材料の役割を分け、運べる重さで組み上げる。<br />→ 収納付き屋台</p></div>
+        <div><span class="n">01 — EXPLORE</span><h3>探求する</h3><p>新しい技術を自ら学び、建築にどう活かせるかを探る。</p></div>
+        <div><span class="n">02 — PRACTICE</span><h3>実践する</h3><p>学んだ技術を設計や製作に取り入れ、その可能性を確かめる。</p></div>
+        <div><span class="n">03 — SHARE</span><h3>発信する</h3><p>作品やプロジェクトを通じて、技術の使い方や試行錯誤の過程を伝える。</p></div>
       </div>
     </div>
   </section>
 
   <section class="block">
-    <div class="label">03<b>経歴</b></div>
+    <div class="label">03<b>AIの活用</b></div>
+    <div class="body workflow">
+      <h3>設計の試行錯誤を、毎日の記録に残す</h3>
+      <ol>
+        <li>
+          <span class="eyebrow">DESIGN</span>
+          <h4>Rhino 9 / Grasshopper</h4>
+          <p>形を検討し、Karamba3Dで構造を解析。Tunnyで設計条件を変えながら最適な形を探ります。</p>
+        </li>
+        <li>
+          <span class="eyebrow">AI</span>
+          <h4>Raven / Claude Code</h4>
+          <p>Ravenとの対話でモデルや定義を修正します。Claude CodeからMCP経由でRhinoを操作し、記録用のスクリプトを毎晩実行します。</p>
+        </li>
+        <li>
+          <span class="eyebrow">ARCHIVE</span>
+          <h4>Obsidian</h4>
+          <p>その日に保存した.ghファイルの名前と場所を日ごとに記録。対話や解析の結果を関連するノートと結び、設計の過程をたどれるようにします。</p>
+        </li>
+      </ol>
+      <p class="eyebrow">記録の内訳　2026.11.02 時点</p>
+      <dl>
+        <div><dt>デイリーノート</dt><dd>90日分</dd></div>
+        <div><dt>概念ノート</dt><dd>35件</dd></div>
+        <div><dt>Ravenのチャット</dt><dd>49件</dd></div>
+        <div><dt>TunnyのStudy</dt><dd>116件</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">04<b>学歴</b></div>
     <div class="body">
       <table class="meta">
-        <tr><th>—</th><td>{SITE.affiliation} 在籍</td></tr>
+        <tr><th>2021.04</th><td>東京工芸大学 入学</td></tr>
+        <tr><th>2025.03</th><td>東京工芸大学 卒業</td></tr>
+        <tr><th>2025.04</th><td>東京工芸大学大学院 入学</td></tr>
+        <tr><th>2027.03</th><td>東京工芸大学大学院 修了見込</td></tr>
       </table>
     </div>
   </section>
 
   <section class="block">
-    <div class="label">04<b>スキル</b></div>
+    <div class="label">05<b>経歴</b></div>
+    <div class="body">
+      <table class="meta experience">
+        <tr><th>B3・1か月</th><td>隈研吾建築都市設計事務所<br /><span>模型・スタディ・パース</span></td></tr>
+        <tr><th>M1・2週間</th><td>平田晃久建築設計事務所<br /><span>モデリング・モックアップ</span></td></tr>
+        <tr><th>M2・2か月</th><td>中村拓志＆NAP建築設計事務所<br /><span>モデリング・モックアップ・パース・Grasshopper</span></td></tr>
+        <tr><th>M2・2か月</th><td>アルゴリズムデザインラボ<br /><span>清水建設の新人研修サポート（Grasshopper 講習）</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">06<b>スキル</b></div>
     <div class="body">
       <table class="meta">
-        <tr><th>DESIGN</th><td>Rhino / Grasshopper / Dynamo</td></tr>
+        <tr><th>DESIGN</th><td>Rhinoceros / Grasshopper / Dynamo</td></tr>
+        <tr><th>AI</th><td>Claude（Claude Code） / ChatGPT（Codex）</td></tr>
+        <tr><th>PLUGINS</th><td>Karamba3D / Kangaroo2 / Tunny / Raven</td></tr>
+        <tr><th>CODE</th><td>Python / C#（GHPython / C# Script）</td></tr>
+        <tr><th>CAD / BIM</th><td>AutoCAD / Revit</td></tr>
+        <tr><th>GRAPHICS</th><td>Illustrator / Photoshop / InDesign</td></tr>
+        <tr><th>RENDER</th><td>Lumion</td></tr>
         <tr><th>MAKE</th><td>3Dプリント、模型、実物大の制作（屋台）</td></tr>
       </table>
     </div>
   </section>
 
   <section class="block" id="contact">
-    <div class="label">05<b>連絡先</b></div>
+    <div class="label">07<b>連絡先</b></div>
     <div class="body"><p>{SITE.contact}</p></div>
   </section>
 </Base>
+
+<style>
+  .philosophy { max-width: 42em; }
+  .philosophy + .philosophy { margin-top: 1em; }
+  .axis > div > * { color: #333; }
+  .experience span { color: #444; font-size: 0.94em; }
+  .experience th { white-space: nowrap; }
+  .workflow h3 { font-size: 1.25rem; }
+  .workflow ol, .workflow dl { display: grid; padding: 0; color: #333; font-size: 0.88rem; }
+  .workflow ol { list-style: none; grid-template-columns: repeat(3, 1fr); gap: 36px; margin: 28px 0 36px; }
+  .workflow li { position: relative; border-top: 1px solid #aaa; padding-top: 12px; }
+  .workflow li + li::before { content: "→"; position: absolute; top: 36px; left: -28px; }
+  .workflow h4 { margin: 6px 0 10px; font-size: 1rem; }
+  .workflow li p { line-height: 1.8; }
+  .workflow dl { grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; }
+  .workflow dt { font-size: 0.8rem; }
+  .workflow dd { margin: 0; font-size: 1.25rem; }
+  @media (max-width: 1000px) {
+    .workflow ol { grid-template-columns: 1fr; gap: 40px; }
+    .workflow li + li::before { content: "↓"; top: -34px; left: 0; }
+    .workflow dl { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

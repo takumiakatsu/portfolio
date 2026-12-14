@@ -161,7 +161,7 @@ test('初期の作品（E-01〜E-05）：作品ページがあり、写真には
 });
 
 test('前後リンクは、目次と同じ時系列の並び（新しい順）でつながる', () => {
-  const order = ['wajima', 'yatai', 'aavs', 'nando', 'hikaku', 'nokishita', 'lab-shelf', 'displaywall', 'bench', 'diploma', 'shinagawa', 'shinagawa1', 'fake-fala', 'sdr', 'office-bt', 'library', 'yanaka', 'community', 'office', 'dr-cover', 'yochien', 'housing', 'nobiru', 'kasanaru', 'light', 'pavilion'].filter((id) => pageExists(`works/${id}/`));
+  const order = ['wajima', 'yatai', 'aavs', 'nando', 'hikaku', 'nokishita', 'lab-shelf', 'displaywall', 'bench', 'diploma', 'terrain', 'shinagawa', 'shinagawa1', 'fake-fala', 'sdr', 'office-bt', 'library', 'yanaka', 'community', 'office', 'dr-cover', 'yochien', 'housing', 'nobiru', 'kasanaru', 'light', 'pavilion'].filter((id) => pageExists(`works/${id}/`));
   const links = (id: string) => loadPage(`works/${id}/`).querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   order.forEach((id, i) => {
     if (i > 0) expect(links(id)).toContain(`/portfolio/works/${order[i - 1]}/`);
