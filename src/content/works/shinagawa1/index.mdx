@@ -1,0 +1,52 @@
+---
+no: D-09
+order: 12
+title: 品川浦ターミナル
+group: D
+year: 2024
+type: 建築設計製図Ⅴ（第一課題）・フェリーターミナルとカフェ
+collab: 個人
+axis: [READ]
+status: 公開
+cover: ./ferry-approach.jpg
+coverAlt: ボートウォークからフェリーターミナルと係留した船を見るパース
+coverCaption: ボートウォークから、フェリーターミナルへ
+claim: ボートウォークと大きな屋根が、運河の水辺へ人を迎え入れる。
+tools: [Rhino, AutoCAD, Lumion]
+---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import ferryWalk from './ferry-walk.jpg';
+import ferryCafe from './ferry-cafe.jpg';
+import cafeWater from './cafe-water.jpg';
+import cafeInside from './cafe-inside.jpg';
+import cafeTerrace from './cafe-terrace.jpg';
+import fSite from './f-site.jpg';
+import fPlan from './f-plan.jpg';
+import fSection from './f-section.jpg';
+import fElev1 from './f-elev-1.jpg';
+import fElev2 from './f-elev-2.jpg';
+
+<Block n={1} title="水辺へ迎え入れる">
+  運河沿いに、フェリーターミナルとカフェを計画した。ボートウォークと大きな屋根でつなぎ、観光で訪れる人を、品川浦の水辺へ迎え入れる。
+
+  <Figure src={ferryWalk} alt="運河に沿って延びるボートウォークと、その先のフェリーターミナルのパース" caption="運河に沿ったボートウォーク" fig={2} />
+  <Figure src={ferryCafe} alt="水面に張り出したボートウォークと、運河沿いのフェリーターミナルのパース" caption="フェリーターミナルとボートウォーク" fig={3} />
+</Block>
+
+<Block n={2} title="カフェ">
+  <Figure src={cafeWater} alt="運河の対岸から、木の屋根のカフェとフェリー乗り場を見るパース" caption="運河の対岸から見る" fig={4} />
+  <Figure src={cafeTerrace} alt="木の屋根の下に椅子が並び、運河を見渡せるカフェのテラスのパース" caption="カフェのテラス" fig={5} />
+  <Figure src={cafeInside} alt="円形の吹抜けと丸いベンチのある、木の天井のターミナルの内観パース" caption="ターミナルの内観" fig={6} />
+</Block>
+
+<Block n={3} title="配置と平面">
+  <Figure src={fSite} alt="品川浦の運河沿いの敷地を示した配置図。ボートウォークとフェリーターミナル、休憩スペースを描いている" caption="配置図" fig={7} />
+  <Figure src={fPlan} alt="運河沿いに延びるボートウォークと、両端の休憩スペースを描いた平面図" caption="ボートウォークと休憩スペースの平面図" fig={8} />
+</Block>
+
+<Block n={4} title="断面と立面">
+  <Figure src={fSection} alt="フェリーターミナルの断面図。フードコートと待合室、ボートウォーク、船溜まり場" caption="断面図" fig={9} />
+  <Figure src={fElev1} alt="フェリーターミナルの立面図（運河側）" caption="立面図Ⅰ" fig={10} />
+  <Figure src={fElev2} alt="フェリーターミナルの立面図（側面）" caption="立面図Ⅱ" fig={11} />
+</Block>

@@ -16,7 +16,7 @@ test('トップは作品だけ：説明文と3つの軸は ABOUT へ', () => {
 
 test('目次（ダイアログ）：時系列（新しい順）、準備中はリンクなし', () => {
   const rows = doc.querySelectorAll('table.index tbody tr');
-  expect(rows.map((r) => r.getAttribute('data-no'))).toEqual(['A-01', 'A-03', 'P-09', 'A-02', 'T-03', 'D-08', 'P-07', 'P-01', 'P-06', 'D-02', 'D-01', 'P-08', 'P-02', 'P-05', 'D-03', 'D-07', 'D-04', 'D-05', 'E-06', 'E-05', 'D-06', 'E-04', 'E-03', 'E-02', 'E-01']);
+  expect(rows.map((r) => r.getAttribute('data-no'))).toEqual(['A-01', 'A-03', 'P-09', 'A-02', 'T-03', 'D-08', 'P-07', 'P-01', 'P-06', 'D-02', 'D-01', 'D-09', 'P-08', 'P-02', 'P-05', 'D-03', 'D-07', 'D-04', 'D-05', 'E-06', 'E-05', 'D-06', 'E-04', 'E-03', 'E-02', 'E-01']);
   expect(rows.at(-1)!.querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/pavilion/');
   expect(rows[0].classList.contains('soon')).toBe(true);
   expect(rows[0].querySelector('a')).toBeNull();
@@ -26,7 +26,7 @@ test('目次（ダイアログ）：時系列（新しい順）、準備中は�
 
 test('カード：すべて同じ大きさ（small）。準備中は div、公開はリンク', () => {
   const cards = doc.querySelectorAll('.cards > .card');
-  expect(cards).toHaveLength(25);
+  expect(cards).toHaveLength(26);
   for (const c of cards) expect(c.classList.contains('small')).toBe(true);
   expect(cards[0].tagName).toBe('DIV');
   expect(cards[0].classList.contains('soon')).toBe(true);
@@ -41,9 +41,9 @@ test('カードは、目次と同じ時系列の並び（新しい順）', () =>
   expect(nos.slice(0, 3)).toEqual(['A-01', 'A-03', 'P-09']);
 });
 
-test('目次ボタンと、25作品の目次', () => {
+test('目次ボタンと、26作品の目次', () => {
   expect(doc.querySelector('button.toc-open')?.text.trim()).toBe('目次');
-  expect(doc.querySelector('dialog#toc')!.text).toContain('DRAWING LIST — 25 WORKS');
+  expect(doc.querySelector('dialog#toc')!.text).toContain('DRAWING LIST — 26 WORKS');
 });
 
 test('初期の作品：トップのカードに並び、それぞれ作品ページへ', () => {

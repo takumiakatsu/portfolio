@@ -4,25 +4,33 @@ import Base from '../layouts/Base.astro';
 import IndexTable from '../components/IndexTable.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { SITE } from '../site';
-import { AXES, listed, sortWorks, type WorkLike } from '../lib/works';
+import { listed, sortWorks, type WorkLike } from '../lib/works';
 
 const works = sortWorks((await getCollection('works')).filter(listed));
 // カードも目次と同じ並び（時系列の新しい順）
 const cards = works;
+const categories = {
+  '設計課題': ['nando','nokishita','shinagawa','shinagawa1','library','yanaka','community','office','yochien','housing','nobiru','kasanaru','light','pavilion'],
+  'プロジェクト': ['yatai','aavs','hikaku','displaywall','gah','susono'],
+  'コンペ': ['bench','sdr','office-bt'],
+  '研究': ['wajima','diploma','shell'],
+  '自主制作': ['lab-shelf','fake-fala','dr-cover','tools'],
+};
 // どのカードも同じ大きさ（3列）
 const cardSize = (_w: WorkLike) => 'small' as const;
 ---
 <Base>
   <h1 class="sr-only">{SITE.name} — Works</h1>
 
-  <div class="controls" role="group" aria-label="絞り込みと目次">
+  <div class="controls" role="group" aria-label="作品の絞り込みと目次">
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <div class="seg" data-seg="axis">
-      <button type="button" data-axis="ALL" aria-pressed="true">ALL<sup class="n"></sup></button>
-      {AXES.map((a) => <button type="button" data-axis={a} aria-pressed="false">{a}<sup class="n"></sup></button>)}
+    <div class="seg filters" role="group" aria-label="取り組み方で絞り込み">
+      <button type="button" aria-pressed="true">ALL</button>
+      {Object.entries(categories).map(([label, ids]) =>
+        <button type="button" aria-pressed="false" data-ids={ids.join(' ')}>{label}</button>)}
     </div>
     <div class="seg"><button type="button" class="toc-open" aria-haspopup="dialog" aria-controls="toc">目次</button></div>
-    <p class="count" aria-live="polite"><span id="count">{cards.length}</span> WORKS</p>
+    <p class="count" aria-live="polite">{cards.length} WORKS</p>
   </div>
 
   <div class="view" id="works">
@@ -31,7 +39,7 @@ const cardSize = (_w: WorkLike) => 'small' as const;
     </div>
   </div>
 
-  <dialog id="toc" aria-label="目次" data-axes-scope>
+  <dialog id="toc" aria-label="目次">
     <div class="toc-head"><h2>目次</h2><span>DRAWING LIST — {works.length} WORKS</span><button type="button" class="toc-close">CLOSE</button></div>
     <IndexTable works={works} />
   </dialog>
@@ -39,34 +47,19 @@ const cardSize = (_w: WorkLike) => 'small' as const;
 </Base>
 
 <script>
-  const count = document.getElementById('count')!;
-  const AXIS_HASH = /^#axis=(READ|COMPUTE|MAKE)$/;
-  let axis = 'ALL';
-  const has = (el: HTMLElement, a: string) => a === 'ALL' || el.dataset.axes!.split(' ').includes(a);
-  const rows = () => [...document.querySelectorAll<HTMLElement>('.cards [data-axes]')];
-  function press(key: string) {
-    document.querySelectorAll<HTMLButtonElement>('[data-seg="axis"] button').forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.axis === key)));
-  }
-  /** 各ボタンの横に、その軸にあたる作品の数を出す。 */
-  function updateCounts() {
-    const items = rows();
-    document.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach((b) => {
-      b.querySelector('.n')!.textContent = String(items.filter((el) => has(el, b.dataset.axis!)).length);
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const cards = document.querySelectorAll<HTMLElement>('.cards .card');
+  const count = document.querySelector('.controls .count')!;
+  filters.forEach((button) => button.addEventListener('click', () => {
+    const ids = button.dataset.ids?.split(' ');
+    filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    let visible = 0;
+    cards.forEach((card) => {
+      card.hidden = !!ids && !ids.includes(card.id);
+      if (!card.hidden) visible++;
     });
-    count.textContent = String(items.filter((el) => !el.hidden).length);
-  }
-  function setAxis(a: string) {
-    axis = a;
-    press(a);
-    // 目次の行もカードも、同じ軸で絞る
-    document.querySelectorAll<HTMLElement>('[data-axes]').forEach((el) => { el.hidden = !has(el, axis); });
-    updateCounts();
-    // 絞り込みの状態をアドレスに残す（共有・戻るで復元できる）
-    history.replaceState(null, '', a === 'ALL' ? location.pathname + location.search : `#axis=${a}`);
-  }
-  document.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach((b) =>
-    b.addEventListener('click', () => setAxis(b.dataset.axis!)));
+    count.textContent = visible + (visible === 1 ? ' WORK' : ' WORKS');
+  }));
   // 目次は、小さなボタンで開く
   const toc = document.getElementById('toc') as HTMLDialogElement;
   document.querySelector('.toc-open')!.addEventListener('click', () => toc.showModal());
@@ -86,7 +79,4 @@ const cardSize = (_w: WorkLike) => 'small' as const;
       card.classList.add('is-active');
     }));
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.card')) clearActive(); });
-  updateCounts();
-  const m = AXIS_HASH.exec(location.hash);
-  if (m) setAxis(m[1]);
 </script>

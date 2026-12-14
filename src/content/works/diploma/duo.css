@@ -1,0 +1,4 @@
+/* 縦長の写真を、切らずに2枚並べる（どちらも 3:4） */
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.duo .figure { margin: 0; }
+.duo .figure img { aspect-ratio: 3 / 4; object-fit: cover; }
