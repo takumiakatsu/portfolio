@@ -1,0 +1,22 @@
+/* 模型の垂直線を基準に、撮影位置による傾きと遠近を補正する。 */
+.wrap:has(> .work-head[data-no="E-04"]) .figure {
+  container-type: inline-size;
+  overflow: hidden;
+}
+.wrap:has(> .work-head[data-no="E-04"]) .figure figcaption {
+  position: relative;
+  background: var(--bg);
+}
+.work-head[data-no="E-04"] + .figure img {
+  transform: scale(1.22) perspective(82cqw) skewX(-9deg) rotateX(-22deg);
+}
+.work-head[data-no="E-04"] ~ .block .figure {
+  & img[src*="/approach."] { transform: scale(1.04) perspective(160cqw) rotateX(-4deg); }
+  & img[src*="/interior."] { transform: scale(1.04) perspective(175cqw) rotateX(-7deg); }
+  & img[src*="/volume."] { transform: scale(1.08) skewX(-3deg); }
+  & img[src*="/overhead."] { transform: scale(1.11) perspective(155cqw) rotateX(-13deg); }
+  & img[src*="/daylight."] { transform: scale(1.13) rotate(2deg) skewX(-1deg) perspective(130cqw) rotateY(9deg); }
+  & img[src*="/rooms."] { transform: scale(1.34, 1.20) translateX(6%) perspective(84cqw) skewX(11deg) rotateX(-21deg); }
+  & img[src*="/entrance."] { transform: scale(1.04) rotate(.9deg); }
+  & img[src*="/stair."] { transform: scale(1.14) perspective(87cqw) skewX(-2deg) rotateX(-18deg); }
+}

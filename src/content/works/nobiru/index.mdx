@@ -10,30 +10,52 @@ axis: [READ]
 status: 公開
 cover: ./cover.jpg
 coverAlt: 傾いた敷地から屋根が段々に延びる、白い模型
-claim: 屋根は敷地から延びる。約10°の敷地の傾斜をそのまま屋根につなげ、屋根の上で歩く・寝そべる・座るといった行為が生まれる。
+coverCaption: 斜面から延びる三枚の屋根と九つの開口
+claim: 坂道を歩いていたら、いつの間にか家の屋根に乗っている。敷地の約10°の傾きをそのまま延ばし、歩いたり、腰を下ろしたり、寝そべったりできる屋根を考えた。
 ---
+import './photos.css';
 import Block from '../../../components/mdx/Block.astro';
 import Figure from '../../../components/mdx/Figure.astro';
-import roof from './roof.jpg';
+
 import volume from './volume.jpg';
 import rooms from './rooms.jpg';
 import interior from './interior.jpg';
 import stair from './stair.jpg';
 
 
-<Block n={1} title="傾斜が、そのまま屋根になる">
-  屋根は敷地から延びる。約10°の敷地の傾斜をそのまま屋根につなげ、屋根の上で歩く・寝そべる・座るといった行為が生まれる。
+import section from './section.svg';
+import approach from './approach.jpg';
+import daylight from './daylight.jpg';
+import entrance from './entrance.jpg';
+import overhead from './overhead.jpg';
 
-  <Figure src={roof} alt="斜めの屋根板が、敷地の斜面から延びて、いくつかの窓をもつ白い模型" caption="模型：屋根" fig={2} />
+<Block n={1} title="坂道の先が屋根になる">
+  敷地の高い側から見ると、地面の先に三枚の細長い屋根が続く。反対側へ回ると、同じ屋根の下に壁が立ち上がり、住宅の輪郭が見えてくる。
+
+  <Figure src={approach} alt="斜面に目線を近づけると三列の開口が奥へ続く" caption="坂の上から｜足元に広がる屋根" fig={2} />
+  <Figure src={interior} alt="低い側から見上げた外壁と高さの違う三枚の屋根" caption="坂の下から｜屋根の段差が外形に現れる" fig={3} />
 </Block>
 
-<Block n={2} title="模型">
-  <div class="pair">
-    <Figure src={volume} alt="斜面に沿って段になった敷地の上に、箱が載る白い模型" caption="模型：全体" fig={3} />
-    <Figure src={rooms} alt="屋根を外した、いくつかの部屋に仕切られた白い模型を上から見た写真" caption="模型：部屋の割り" fig={4} />
-  </div>
-  <div class="pair">
-    <Figure src={interior} alt="階段が見える、白い模型の内側を、低い位置から見た写真" caption="模型の内側" fig={5} />
-    <Figure src={stair} alt="複数の階が、光のこぼれる吹き抜けでつながる白い模型の内側" caption="吹き抜けと階段" fig={6} />
-  </div>
+<Block n={2} title="斜めの屋根、水平な床">
+  屋根は敷地と同じ勾配で延びる。一方、室内の床は水平に保ち、高さの異なる床を階段でつないだ。床が水平に続くところでも、屋根に沿って天井までの距離が変わる。
+
+  <Figure src={section} alt="傾いた屋根の線と、階段を挟んで高さの変わる水平な床を示した断面線図" caption="断面の検討｜屋根の勾配を赤茶色で示す" fig={4} />
+  <a href={section.src} target="_blank" rel="noopener">断面線図を拡大する ↗</a>
+
+  <Figure src={volume} alt="模型を側面から見たときに重なって見える床と屋根" caption="模型を横から見て、床と屋根の間隔を確かめる" fig={5} />
+</Block>
+
+<Block n={3} title="九つの窓から光を落とす">
+  三枚の屋根に、それぞれ三つずつ開口を設けた。上から見ると整然と並ぶ九つの窓が、室内からは高さの違う光の列に見える。
+
+  <Figure src={overhead} alt="白い模型を真上から見た三行三列の屋根の開口" caption="屋根の上｜三列に並ぶ開口" fig={6} />
+  <Figure src={daylight} alt="天井の開口を通る光が階段の奥まで連なる室内模型" caption="屋根の下｜天井の段差に沿って続く光" fig={7} />
+</Block>
+
+<Block n={4} title="階段から見上げる">
+  屋根を外すと、壁で仕切った部屋と、上下の床をつなぐ階段の位置が分かる。模型の入口まで目線を下げると、奥の階段の先に、上から光が差し込む場所が見える。
+
+  <Figure src={rooms} alt="屋根を外した白い模型を上から見た室内の間仕切り" caption="屋根を外して見た部屋の並び" fig={8} />
+  <Figure src={entrance} alt="外壁の開口越しに正面の階段が見える" caption="入口から階段を見通す" fig={9} />
+  <Figure src={stair} alt="階段の下から見上げた吹き抜けと天窓" caption="吹き抜けから天窓を見上げる" fig={10} />
 </Block>

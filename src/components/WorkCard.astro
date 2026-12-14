@@ -5,13 +5,14 @@ interface Props { work: WorkLike; size: 'wide' | 'half' | 'small' }
 const { work, size } = Astro.props;
 const { data } = work;
 const open = hasPage(work); // 作品ページがある（リンクにする）
-const shown = !!data.cover;
+const photo = data.thumbnail ?? data.cover;
+const shown = !!photo;
 const Tag = open ? 'a' : 'div';
 ---
 <Tag class:list={['card', size, { soon: !shown }]} id={work.id} data-no={data.no} data-axes={data.axis.join(' ')} href={open ? workPath(work.id) : undefined}>
   <div class="ph">
     {shown
-      ? <Image src={data.cover!} style={data.coverPosition ? `object-position:${data.coverPosition}` : undefined} alt={data.coverAlt ?? data.title} widths={[640, 1200].filter((x) => x < data.cover!.width).concat(Math.min(1200, data.cover!.width))} sizes="(max-width: 760px) 100vw, 600px" />
+      ? <Image src={photo!} style={data.coverPosition ? `object-position:${data.coverPosition}` : undefined} alt={data.thumbnailAlt ?? data.coverAlt ?? data.title} widths={[640, 1200].filter((x) => x < photo!.width).concat(Math.min(1200, photo!.width))} sizes="(max-width: 760px) 100vw, 600px" />
       : <span>{data.title} — 準備中</span>}
     {shown && <span class="cover" aria-hidden="true"></span>}
   </div>

@@ -17,6 +17,8 @@ export type WorkData = {
   /** 並び順（小さいほど先）。時系列の新しい順に手で振る。 */
   order?: number;
   cover?: ImageMetadata;
+  thumbnail?: ImageMetadata;
+  thumbnailAlt?: string;
   /** 作品を表す小さな線画アイコン（任意）。一覧の作品名の横に出す。 */
   icon?: ImageMetadata;
   coverAlt?: string;

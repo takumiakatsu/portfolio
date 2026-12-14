@@ -58,10 +58,39 @@ import cookie from './cookie02.jpg';
   <Figure src={zu14} alt="屋台の断面図と断面詳細図" caption="断面図 A ／ 断面詳細図 A" fig={3} />
 </Block>
 
-<Block n={4} title="使われ方">
+import cutting from './cutting.jpg';
+import base from './base.jpg';
+import panels from './panels.jpg';
+import marking from './marking.jpg';
+import fastening from './fastening.jpg';
+import alignment from './alignment.jpg';
+import frameGrid from './frame-grid.jpg';
+
+<Block n={4} title="屋台を組み立てる">
+  図面の寸法を木材に写し、定規を当てて印を付ける。板材を切り出し、収納の底板に木枠を固定した。
+
+  <Figure src={marking} alt="作業台に広げた図面の横で、木材に定規を当てて印を付ける様子" caption="木材に寸法を写す" fig={4} />
+  <div class="pair">
+    <Figure src={cutting} alt="屋外の作業台でガイドに沿って板を切り出す様子" caption="板材を切り出す" fig={5} />
+    <Figure src={base} alt="車輪を置いた作業台で底板と木枠をビスで固定する様子" caption="底板と木枠を固定する" fig={6} />
+  </div>
+
+  アルミフレームは作業台の上に並べ、横材の間隔を確かめながら接合部を締めていった。
+
+  <Figure src={fastening} alt="アルミフレームを片手で押さえ、電動ドライバーで接合部を締める様子" caption="フレームの接合部を固定する" fig={7} />
+
+  <div class="pair">
+    <Figure src={alignment} alt="フレームに金属製の定規を当てて位置を確認する手元" caption="横材の位置を確認する" fig={8} />
+    <Figure src={frameGrid} alt="格子状に組み上げたアルミフレームを真上から見た写真" caption="組み上がったフレーム" fig={9} />
+  </div>
+
+  <Figure src={panels} alt="複数人でアルミフレームに木の側板を合わせる様子" caption="収納の側板をフレームに取り付ける" fig={10} />
+</Block>
+
+<Block n={5} title="使われ方">
   <p class="quote">使い方を説明するつもりだったけれど、店主さんは説明を待たずに、お店の準備を始めた。</p>
 
   2026年10月、団地の広場で開いたイベントで、手作りの焼き菓子を売るお店として使われた。カウンターに商品を並べ、下の収納には在庫や備品を入れた。屋台のまわりに住民の方々が集まり、会話をしながら買い物を楽しむ様子が見られた。
 
-  <Figure src={cookie} alt="屋台のカウンターに並んだ焼き菓子" caption="カウンター（2026.10）" fig={4} />
+  <Figure src={cookie} alt="屋台のカウンターに並んだ焼き菓子" caption="カウンター（2026.10）" fig={11} />
 </Block>

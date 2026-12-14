@@ -8,30 +8,51 @@ type: 建築設計製図Ⅰ（課題A）・住宅
 collab: 個人
 axis: [READ]
 status: 公開
-cover: ./cover.jpg
-coverAlt: 角材の骨組みでつくった、屋根の形がちがう5つの箱がつながる模型
-claim: 床の高さを少しずつ変えた部屋が重なる住宅。ふつうは「移動する」だけの廊下に、「くつろぐ」「読書する」「絵を描く」といった動詞を重ねた。
+cover: ./rooms.jpg
+coverAlt: 屋根を外し、木の床と白い壁が連なる住宅模型を真上から見た写真
+coverCaption: 屋根を外して、部屋から部屋への通り道を見る
+claim: 廊下で本を読む。通り道に腰を下ろし、絵を描く。五つの部屋を少しずつずらしてつなぎ、移動の途中に立ち止まれる場所をつくった。
 ---
 import Block from '../../../components/mdx/Block.astro';
 import Figure from '../../../components/mdx/Figure.astro';
 import volumes from './volumes.jpg';
-import frameInside from './frame-inside.jpg';
+
 import frameSide from './frame-side.jpg';
 
 
-<Block n={1} title="動詞を重ねる">
-  床の高さを少しずつ変えた部屋が重なる住宅。ふつうは「移動する」だけの廊下に、「くつろぐ」「読書する」「絵を描く」といった動詞を重ねた。
+import plan from './plan.svg';
+import levels from './levels.svg';
+import layout from './layout.jpg';
+import threshold from './threshold.jpg';
+import frameOverview from './cover.jpg';
+import assembly from './assembly.jpg';
+
+<Block n={1} title="廊下に動詞を重ねる">
+  図面の左端から右端まで、部屋を順にたどってみる。隣の部屋へ抜けるたびに壁の向きが変わり、通り道の脇に三角形の余白ができる。そこに本を広げる人がいても、隣を誰かが通り抜けられる。そんな距離を考えた。
+
+  <Figure src={plan} alt="斜めの壁を介して五つの部屋が左右に連なる平面線図" caption="平面図｜向きの違う部屋をつなぐ" fig={2} />
+  <a href={plan.src} target="_blank" rel="noopener">平面図を拡大する ↗</a>
 </Block>
 
-<Block n={2} title="敷地と配置の検討">
-  敷地の地形を、等高線の層に起こして、その上で箱の置き方を検討した。
+<Block n={2} title="五つの床と高低差">
+  一番低い床を基準にすると、隣の床までは約50cm、両端では2mの差がある。平面では左右に振れる部屋の連なりが、断面では少しずつ上がっていく。下図の同じ記号は同じ床を示す。
 
-  <Figure src={volumes} alt="敷地の模型の上に、屋根の形がちがう白い箱をいくつも置いて、配置を検討している写真" caption="箱を置いて検討する" fig={2} />
+  <Figure src={levels} alt="五つの床の平面形と高さの模式図。AからEへ約500mmずつ上がり、EはAより2000mm高い" caption="床の平面形と高さ｜Aを基準とした概算値（mm）" fig={3} />
+  <a href={levels.src} target="_blank" rel="noopener">床の高低差を拡大する ↗</a>
+  <Figure src={threshold} alt="低い目線から開口越しに奥の床と壁を見通す白い模型" caption="入口から、奥の部屋を見通す" fig={4} />
 </Block>
 
-<Block n={3} title="骨組みの模型">
-  <div class="pair">
-    <Figure src={frameInside} alt="敷地の台紙の上に置いた、仕切りのある白い箱の模型を、上から見た写真" caption="箱の内側の仕切り" fig={3} />
-    <Figure src={frameSide} alt="角材の骨組みでつくった、屋根の形がちがう箱がつながる模型を、横から見た写真" caption="骨組みの模型" fig={4} />
-  </div>
+<Block n={3} title="斜面に置いてみる">
+  等高線に沿って板を切り重ね、敷地の起伏を模型にした。まず床の輪郭だけを置き、次に壁と屋根を加えた。上から見たときの重なりと、横から見たときの屋根の段差を見比べた。
+
+  <Figure src={layout} alt="等高線を重ねた敷地模型に薄い木の板を並べた状態" caption="配置の検討｜地形の上で床の向きを探る" fig={5} />
+  <Figure src={volumes} alt="敷地模型に屋根の形が異なる白い箱を並べた様子" caption="ボリュームの検討｜壁と屋根を加える" fig={6} />
+</Block>
+
+<Block n={4} title="骨組みから見る">
+  白い壁で囲った模型を、今度は細い角材で組み直した。柱の列が折れるところで、屋根を支える材の向きも切り替わる。壁を取り去ると、五つの部屋の境目と、その先へ続く床が同時に見えてくる。
+
+  <Figure src={assembly} alt="作業台に平らに並べた角材の格子と敷地模型" caption="組み立て前の部材" fig={7} />
+  <Figure src={frameSide} alt="五つの部屋の柱と屋根の骨組みを横から見た模型" caption="柱の間から隣の部屋を見通す" fig={8} />
+  <Figure src={frameOverview} alt="角材で組んだ五つの箱を斜め上から見た模型" caption="向きと高さを変えながら連なる、五つの木の骨組み" fig={9} />
 </Block>

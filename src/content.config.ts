@@ -27,6 +27,8 @@ const works = defineCollection({
         /** true にすると、トップのカードの並びの最後へ送る（目次は番号順のまま）。 */
         order: z.number().int().optional(),
         cover: image().optional(),
+        thumbnail: image().optional(),
+        thumbnailAlt: z.string().optional(),
         icon: image().optional(),
         coverAlt: z.string().optional(),
         coverCaption: z.string().optional(),
