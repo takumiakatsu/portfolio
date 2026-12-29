@@ -1,12 +1,71 @@
 ---
 no: A-01
 order: 1
-title: 輪島朝市の再建
+title: 活動から導かれる建築
 group: A
 year: 2026
-type: 修士設計
+type: 修士設計・輪島朝市の再建（制作中）
 collab: 個人
 axis: [READ, COMPUTE]
-status: 準備中
-claim: 修士設計。完成後に公開します。
+status: 公開
+cover: ./honsetsu.jpg
+coverAlt: 石畳の通りの両側に、瓦屋根の2階建てと波打つ屋根が並び、軒下で朝市が開かれている完成予想図
+coverCaption: 22軒が建った時点の朝市通り
+claim: 2024年の地震と火災で焼失した輪島朝市通りを、朝市を止めずに再建する。一本ずつ形の違う古材で屋根を架けて市を戻し、その梁を残したまま、一軒ずつ家へ育てる。
+tools: [Rhino, Grasshopper]
 ---
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import Numbers from '../../../components/mdx/Numbers.astro';
+import site from './site.jpg';
+import roofplan from './roofplan.jpg';
+import rules from './rules.jpg';
+import beam from './beam.jpg';
+import kasetsu from './kasetsu.jpg';
+import stages from './stages.jpg';
+import stall from './stall.jpg';
+import section from './section.jpg';
+import living from './living.jpg';
+import alley from './alley.jpg';
+
+<Numbers items={[
+  { value: '4', unit: '街区', label: '計画の範囲' },
+  { value: '48', unit: '区画', label: '震災前の家の並びから' },
+  { value: '198', unit: '本', label: '形の違う梁' },
+  { value: '22', unit: '軒', label: '本設の家' },
+]} />
+
+<Block n={1} title="活動が先にある">
+  復興でまず取り戻すべきは、建物ではなく、人の営みだと考えた。朝市は通りの再建を待たずに、別の場所で営業を始めている。建築を、その営みを支える道具としてとらえる。
+
+  <Figure src={site} alt="能登半島での輪島の位置と、輪島市街での朝市通りの位置を示した2枚の地図" caption="敷地｜石川県輪島市・朝市通り（国土地理院 最適化ベクトルタイルを加工して作成）" fig={2} />
+</Block>
+
+<Block n={2} title="形ではなく、規則を決める">
+  完成した形を先に決めず、五つの規則を決めた。震災前の家の並びで区画を分ける。区画ごとに梁の反りの向きをそろえる。空き地と路地には建てない。建てられる人から一軒ずつ建てる。梁は外さず、2階の床を受ける梁にする。いつ、どこに建てるかは、そこに戻る人が決める。
+
+  <Figure src={rules} alt="区画の分け方、梁の向き、空き地、建てる順、梁の使い方を示した五つの図" caption="五つの規則" fig={3} />
+  <Figure src={roofplan} alt="通りを挟む4街区に、家の瓦屋根と仮設の屋根が交互に並ぶ屋根伏図" caption="4街区の屋根伏図｜濃い灰は家の瓦屋根、薄い青は残る仮設の屋根" fig={4} />
+</Block>
+
+<Block n={3} title="枝を、梁に見立てる">
+  学内で拾った枝508本を三次元データにし、曲がった古材に見立てた。曲がりを弱めて古材の太さまで拡大し、区画の幅に足りる長さで、反りの向きが合うものを梁に選んだ。198本の梁は、すべて別の枝からできている。
+
+  <Figure src={beam} alt="枝を拾い、形を直し、拡大して切り出し、屋根の梁から2階の床の梁になるまでの五つの図" caption="一本の梁の過程" fig={5} />
+</Block>
+
+<Block n={4} title="波の屋根で、市を戻す">
+  はじめに、すべての区画に柱と曲がった梁だけの屋根を架け、朝市を通りに戻す。区画ごとに反りの向きが変わるため、屋根は波のように連なり、段差から光が入る。その後、建てられる人から家を建てる。街区Aでは、工事をする家の台を隣の広場へ移し、市を続ける。
+
+  <Figure src={kasetsu} alt="石畳の通りの両側に、波打つ木の屋根が連なり、その下で朝市が開かれている完成予想図" caption="仮設｜波の屋根が連なる朝市通り" fig={6} />
+  <Figure src={stages} alt="仮設の屋根から、1軒目の工事、3軒、5軒と家が増えていく四つの段階の図" caption="街区Aの段階" fig={7} />
+</Block>
+
+<Block n={5} title="市の上に住む">
+  家は瓦屋根の2階建て。1階の通り側には壁を立てず、朝市の場所として残す。階段と水回りは裏に集め、2階で暮らす。屋根を支えていた梁は2階の床を受け、1階の市から見上げることができる。
+
+  <Figure src={stall} alt="曲がった梁の下に朝市の台が並び、客が品物を選んでいる完成予想図" caption="家の1階に残る朝市の場所" fig={8} />
+  <Figure src={section} alt="通りから朝市の場所、土間、仕込み場、裏の路地へ続き、2階に居間と寝室がある家の断面図" caption="売り手の家の断面" fig={9} />
+  <Figure src={living} alt="木の梁が架かる2階の居間から、窓越しに向かいの屋根が見える完成予想図" caption="2階の居間" fig={10} />
+  <Figure src={alley} alt="家の裏に続く路地を人が歩く完成予想図" caption="荷さばきと住む人の玄関をつなぐ、裏の路地" fig={11} />
+</Block>

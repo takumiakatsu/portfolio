@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest';
-import { allHtmlFiles, loadPage, pageExists } from './helpers';
+import { loadPage, pageExists } from './helpers';
 
-test('公開作品のページがあり、準備中はない', () => {
+test('公開作品のページがある', () => {
   expect(pageExists('works/nando/')).toBe(true);
   expect(pageExists('works/yatai/')).toBe(true);
-  expect(pageExists('works/wajima/')).toBe(false);
+  expect(pageExists('works/wajima/')).toBe(true);
 });
 
 test('ナンド：見出しと担当', () => {
@@ -14,11 +14,14 @@ test('ナンド：見出しと担当', () => {
   expect(doc.querySelector('.work-head')?.getAttribute('data-no')).toContain('A-02');
 });
 
-test('準備中の作品へのリンクはどこにもない', () => {
-  for (const f of allHtmlFiles()) {
-    const hrefs = loadPage(f).querySelectorAll('a[href]').map((a) => a.getAttribute('href') ?? '');
-    expect(hrefs.some((h) => h.includes('works/wajima')), f).toBe(false);
-  }
+test('修士設計：A-01 の個人作品で、計画の数字と地図の出典を出す', () => {
+  const doc = loadPage('works/wajima/');
+  expect(doc.querySelector('h1')?.text.trim()).toBe('活動から導かれる建築');
+  expect(doc.querySelector('.work-head')?.getAttribute('data-no')).toContain('A-01');
+  expect(doc.querySelector('td.mine')).toBeNull();
+  expect(doc.querySelector('.numbers')?.text).toContain('198');
+  expect(doc.text).toContain('国土地理院');
+  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
 });
 
 test('屋台：数字の帯と3つの工夫、製作費は出さない', () => {

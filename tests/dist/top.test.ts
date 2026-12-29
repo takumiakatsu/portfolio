@@ -14,26 +14,22 @@ test('トップは作品だけ：説明文と3つの軸は ABOUT へ', () => {
   expect(about.querySelectorAll('.philosophy')).toHaveLength(3);
 });
 
-test('目次（ダイアログ）：時系列（古い順）、準備中はリンクなし', () => {
+test('目次（ダイアログ）：時系列（古い順）で、各作品ページへリンクする', () => {
   const rows = doc.querySelectorAll('table.index tbody tr');
   expect(rows.map((r) => r.getAttribute('data-no'))).toEqual(['E-01', 'E-02', 'E-03', 'E-04', 'D-06', 'E-05', 'D-05', 'D-04', 'D-07', 'D-03', 'E-06', 'P-02', 'P-08', 'P-05', 'D-09', 'D-01', 'D-02', 'T-04', 'T-03', 'A-02', 'D-08', 'P-06', 'P-07', 'P-01', 'A-01', 'A-03', 'P-09']);
   expect(rows[0].querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/pavilion/');
-  expect(rows[24].classList.contains('soon')).toBe(true);
-  expect(rows[24].querySelector('a')).toBeNull();
-  expect(rows[24].text).toContain('準備中');
+  expect(rows[24].querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/wajima/');
+  for (const r of rows) expect(r.classList.contains('soon')).toBe(false);
   expect(rows[25].querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/yatai/');
 });
 
-test('カード：すべて同じ大きさ（small）。準備中は div、公開はリンク', () => {
+test('カード：すべて同じ大きさ（small）。どれもリンク', () => {
   const cards = doc.querySelectorAll('.cards > .card');
   expect(cards).toHaveLength(27);
   expect(doc.querySelector('#terrain .ph img')).not.toBeNull();
   expect(doc.querySelector('#terrain')?.getAttribute('href')).toBe('/portfolio/works/terrain/');
   for (const c of cards) expect(c.classList.contains('small')).toBe(true);
-  expect(cards[24].tagName).toBe('DIV');
-  expect(cards[24].classList.contains('soon')).toBe(true);
-  expect(cards[25].tagName).toBe('A');
-  expect(cards[26].tagName).toBe('A');
+  for (const c of cards) expect(c.tagName).toBe('A');
 });
 
 test('カードは、目次と同じ時系列の並び（古い順）', () => {
