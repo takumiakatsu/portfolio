@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { hasPage, workPath, type WorkLike } from '../lib/works';
-interface Props { work: WorkLike; size: 'wide' | 'half' | 'small' }
-const { work, size } = Astro.props;
+interface Props { work: WorkLike; category: string; size: 'wide' | 'half' | 'small' }
+const { work, size, category } = Astro.props;
 const { data } = work;
 const open = hasPage(work); // 作品ページがある（リンクにする）
 const photo = data.thumbnail ?? data.cover;
@@ -13,10 +13,10 @@ const Tag = open ? 'a' : 'div';
   <div class="ph">
     {shown
       ? <Image src={photo!} style={data.coverPosition ? `object-position:${data.coverPosition}` : undefined} alt={data.thumbnailAlt ?? data.coverAlt ?? data.title} widths={[640, 1200].filter((x) => x < photo!.width).concat(Math.min(1200, photo!.width))} sizes="(max-width: 760px) 100vw, 600px" />
-      : <span>{data.title} — 準備中</span>}
-    {shown && <span class="cover" aria-hidden="true"></span>}
+      : <span>準備中</span>}
   </div>
   <div class="info">
     <h3>{shown && data.icon && <Image class="icon" src={data.icon} width={64} height={64} alt="" aria-hidden="true" loading="eager" />}{data.title}</h3><span class="year">{data.year}</span>
+    <div class="meta"><span>{category}</span><span>{data.collab}</span></div>
   </div>
 </Tag>

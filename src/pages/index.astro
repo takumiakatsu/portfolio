@@ -35,7 +35,7 @@ const cardSize = (_w: WorkLike) => 'small' as const;
 
   <div class="view" id="works">
     <div class="cards">
-      {cards.map((w) => <WorkCard work={w} size={cardSize(w)} />)}
+      {cards.map((w) => <WorkCard work={w} category={Object.entries(categories).filter(([, ids]) => ids.includes(w.id)).map(([label]) => label).join('・')} size={cardSize(w)} />)}
     </div>
   </div>
 
@@ -68,22 +68,12 @@ const cardSize = (_w: WorkLike) => 'small' as const;
     const t = e.target as HTMLElement;
     if (t === toc || t.closest('a')) toc.close(); // 外側（背景）か、作品へのリンクで閉じる
   });
-  // スマホ（ホバーできない画面）：1回目のタップで白くして作品名を出し、2回目のタップで開く
-  const touch = matchMedia('(hover: none)');
-  const clearActive = () => document.querySelectorAll('.card.is-active').forEach((c) => c.classList.remove('is-active'));
-  document.querySelectorAll<HTMLElement>('.card:not(.soon)').forEach((card) =>
-    card.addEventListener('click', (e) => {
-      if (!touch.matches || card.classList.contains('is-active')) return;
-      e.preventDefault();
-      clearActive();
-      card.classList.add('is-active');
-    }));
-  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.card')) clearActive(); });
 </script>
 
 <style is:global>
   body:has(#works .cards) {
     --bg: #f8f8f5;
+    --works-ink: #525456;
     --tint: rgb(0 0 0 / 4.5%);
   }
   .top, .wrap { max-width: 1440px; padding-inline: 5vw; }
@@ -97,7 +87,7 @@ const cardSize = (_w: WorkLike) => 'small' as const;
     background: none; color: #555; font-size: 13px; padding: 0; letter-spacing: .05em;
   }
   .top nav a:first-child, .controls .filters button:is(:hover, [aria-pressed=true]) {
-    color: #973b24; font-weight: 700;
+    color: var(--works-ink); font-weight: 700;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px;
   }
   .controls .count {
@@ -109,7 +99,7 @@ const cardSize = (_w: WorkLike) => 'small' as const;
     background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
     border-block: 1px solid; box-sizing: border-box;
   }
-  .cards { gap: 28px 16px; }
+  .cards { gap: 36px 16px; }
 
   @media (max-width: 760px) {
     .top, .wrap { padding-inline: 4vw; }
@@ -122,6 +112,6 @@ const cardSize = (_w: WorkLike) => 'small' as const;
     .controls .filters { width: 100%; justify-content: space-between; gap: 0; }
     .controls .seg button { font-size: clamp(10px, 3vw, 13px); letter-spacing: 0; min-height: 40px; }
     .controls .count { margin: 0 auto 0 0; font-size: 10px; }
-    .cards { gap: 20px 12px; }
+    .cards { gap: 27px 12px; }
   }
 </style>
