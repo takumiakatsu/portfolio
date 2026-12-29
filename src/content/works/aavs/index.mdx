@@ -6,15 +6,74 @@ group: P
 year: 2026
 type: ワークショップ・ヴァナキュラー・クラフトからデジタル・ファブリケーションへ
 collab: 共同
-myPart: GrasshopperでのKUKA操作演習・現地施工
+myPart: GrasshopperでKUKAの動きを組み立てる演習・現地施工
 axis: [COMPUTE, MAKE]
 status: 公開
 cover: ./pavilion.jpg
 coverAlt: 回収した木材を組んだ脚の上に、黒い屋根がのる小さなパビリオン。奥に山と田んぼが広がる
 coverCaption: 能登で組み上げたパビリオン
-claim: 2026年7月27日から8月7日までの12日間。神奈川で一本ずつ形の違う古材に合わせて仕口を設計し、ロボットで加工した。最後は能登へ移り、皆でパビリオンを組み上げた。
+claim: 2026年7月27日から8月7日までの12日間。神奈川で一本ずつ形の違う古材に合わせて仕口を設計し、VUILD のスタッフがロボットで加工した。最後は能登へ移り、皆でパビリオンを組み上げた。
 tools: [Rhino, Grasshopper, KUKA]
 ---
-import Journal from '../../../components/AavsJournal.astro';
+import './photos.css';
+import Block from '../../../components/mdx/Block.astro';
+import Figure from '../../../components/mdx/Figure.astro';
+import mill from './mill.jpg';
+import eaves from './eaves.jpg';
+import logs from './logs.jpg';
+import robot from './robot.jpg';
+import clamps from './clamps.jpg';
+import map from './map.jpg';
+import panels from './panels.jpg';
+import roofing from './roofing.jpg';
+import assembly from './assembly.jpg';
+import raising from './raising.jpg';
+import gathering from './gathering.jpg';
 
-<Journal />
+<Block n={1} title="木と木組みを見る">
+  加工の前に、製材所を訪ね、軒下から柱と梁の組み方を見た。
+
+  <div class="aavs-photos">
+    <Figure src={mill} alt="製材所で長い角材を運ぶ様子" caption="製材所を訪ねる" fig={2} />
+    <Figure src={eaves} alt="軒下から見上げた柱と梁の接合部" caption="軒下から木組みを見る" fig={3} />
+  </div>
+</Block>
+
+<Block n={2} title="古材を洗う">
+  素材は、のと復耕ラボが倒壊した建物から回収し、保管してきた木材。古い仕口が残り、曲がり方も一本ずつ違う。まず洗って、仕口の形を確かめた。
+
+  <div class="aavs-photos">
+    <Figure src={logs} alt="屋外に並べた梁を高圧洗浄機で洗う様子" caption="回収した梁を洗う" fig={4} />
+  </div>
+</Block>
+
+<Block n={3} title="仕口をロボットで加工する">
+  回収材の形を一本ずつ測り、Rhino と Grasshopper で仕口を設計した。KUKA のロボットを操作し、実際に木を加工したのは VUILD のスタッフ。私たち参加者は、Grasshopper で KUKA の動きを組み立てる演習に取り組んだ。
+
+  <div class="aavs-photos">
+    <Figure src={robot} alt="オレンジ色のロボットアームが木材を加工する様子" caption="VUILD のスタッフによる KUKA での加工" fig={5} />
+    <Figure src={clamps} alt="クランプと加工用の小さな部品" caption="加工に使う道具" fig={6} />
+  </div>
+</Block>
+
+<Block n={4} title="三角形の屋根をつくる">
+  屋根は三角形の面を部材に割り、一つずつ番号を振った。工房でパネルを並べて実寸で形を確かめ、表面を黒く仕上げた。
+
+  <div class="aavs-photos">
+    <Figure src={map} alt="部材に番号を振った三角形の屋根の図面" caption="屋根の部材割り" fig={7} />
+    <Figure src={panels} alt="作業台に並ぶ三角形の屋根パネル" caption="屋根の形を実寸で確かめる" fig={8} />
+    <Figure src={roofing} alt="工房の外で表面を黒く仕上げた屋根パネル" caption="屋根の表面を仕上げる" fig={9} />
+  </div>
+</Block>
+
+<Block n={5} title="能登で組み上げる">
+  最後は能登へ移った。地上で部材を組み、柱を立て、梁を架ける。完成した屋根の下に、皆で集まった。
+
+  <div class="aavs-photos last-large">
+    <Figure src={assembly} alt="作業台を囲んで梁を組み合わせる参加者" caption="地上で部材を組む" fig={10} />
+    <Figure src={raising} alt="交差する柱と梁の間で作業する参加者" caption="柱を立て、梁を架ける" fig={11} />
+    <Figure src={gathering} alt="田んぼを背にパビリオンの屋根の下に集まる人々" caption="完成したパビリオン" fig={12} />
+  </div>
+
+  主催は VUILD、AA Hooke Park、Office Ten Architecture。
+</Block>

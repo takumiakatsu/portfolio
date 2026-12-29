@@ -1,0 +1,15 @@
+/* トピックごとの写真を2列に並べる。1枚だけの節と、3枚の節の最初の1枚は幅いっぱいに見せる（last-large は最後の1枚）。 */
+.aavs-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 18px;
+  margin: 28px 0;
+}
+.aavs-photos .figure { margin: 0; }
+.aavs-photos .figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.aavs-photos .figure:only-child,
+.aavs-photos:not(.last-large) .figure:first-child:nth-last-child(3),
+.aavs-photos.last-large .figure:last-child { grid-column: 1 / -1; }
+@media (max-width: 650px) {
+  .aavs-photos { grid-template-columns: 1fr; }
+}
