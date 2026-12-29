@@ -80,3 +80,18 @@ const cardSize = (_w: WorkLike) => 'small' as const;
     }));
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.card')) clearActive(); });
 </script>
+
+<style is:global>
+  body:has(#works .cards) {
+    --bg: #f8f8f5;
+    --tint: rgb(0 0 0 / 4.5%);
+  }
+  .top, .wrap { max-width: 1440px; padding-inline: 5vw; }
+  .js .controls { margin-bottom: 18px; }
+  .cards { gap: 28px 16px; }
+
+  @media (max-width: 760px) {
+    .top, .wrap { padding-inline: 4vw; }
+    .cards { gap: 20px 12px; }
+  }
+</style>
