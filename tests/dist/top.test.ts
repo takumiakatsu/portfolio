@@ -14,14 +14,14 @@ test('トップは作品だけ：説明文と3つの軸は ABOUT へ', () => {
   expect(about.querySelectorAll('.philosophy')).toHaveLength(3);
 });
 
-test('目次（ダイアログ）：時系列（新しい順）、準備中はリンクなし', () => {
+test('目次（ダイアログ）：時系列（古い順）、準備中はリンクなし', () => {
   const rows = doc.querySelectorAll('table.index tbody tr');
-  expect(rows.map((r) => r.getAttribute('data-no'))).toEqual(['A-01', 'A-03', 'P-09', 'A-02', 'T-03', 'D-08', 'P-07', 'P-01', 'P-06', 'D-02', 'T-04', 'D-01', 'D-09', 'P-08', 'P-02', 'P-05', 'D-03', 'D-07', 'D-04', 'D-05', 'E-06', 'E-05', 'D-06', 'E-04', 'E-03', 'E-02', 'E-01']);
-  expect(rows.at(-1)!.querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/pavilion/');
-  expect(rows[0].classList.contains('soon')).toBe(true);
-  expect(rows[0].querySelector('a')).toBeNull();
-  expect(rows[0].text).toContain('準備中');
-  expect(rows[1].querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/yatai/');
+  expect(rows.map((r) => r.getAttribute('data-no'))).toEqual(['E-01', 'E-02', 'E-03', 'E-04', 'D-06', 'E-05', 'D-05', 'D-04', 'D-07', 'D-03', 'E-06', 'P-02', 'P-08', 'P-05', 'D-09', 'D-01', 'D-02', 'T-04', 'T-03', 'A-02', 'D-08', 'P-06', 'P-07', 'P-01', 'A-01', 'A-03', 'P-09']);
+  expect(rows[0].querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/pavilion/');
+  expect(rows[24].classList.contains('soon')).toBe(true);
+  expect(rows[24].querySelector('a')).toBeNull();
+  expect(rows[24].text).toContain('準備中');
+  expect(rows[25].querySelector('a')?.getAttribute('href')).toBe('/portfolio/works/yatai/');
 });
 
 test('カード：すべて同じ大きさ（small）。準備中は div、公開はリンク', () => {
@@ -30,17 +30,17 @@ test('カード：すべて同じ大きさ（small）。準備中は div、公�
   expect(doc.querySelector('#terrain .ph img')).not.toBeNull();
   expect(doc.querySelector('#terrain')?.getAttribute('href')).toBe('/portfolio/works/terrain/');
   for (const c of cards) expect(c.classList.contains('small')).toBe(true);
-  expect(cards[0].tagName).toBe('DIV');
-  expect(cards[0].classList.contains('soon')).toBe(true);
-  expect(cards[1].tagName).toBe('A');
-  expect(cards[2].tagName).toBe('A');
+  expect(cards[24].tagName).toBe('DIV');
+  expect(cards[24].classList.contains('soon')).toBe(true);
+  expect(cards[25].tagName).toBe('A');
+  expect(cards[26].tagName).toBe('A');
 });
 
-test('カードは、目次と同じ時系列の並び（新しい順）', () => {
+test('カードは、目次と同じ時系列の並び（古い順）', () => {
   const nos = doc.querySelectorAll('.cards > .card').map((c) => c.getAttribute('data-no'));
   const rows = doc.querySelectorAll('table.index tbody tr').map((r) => r.getAttribute('data-no'));
   expect(nos).toEqual(rows);
-  expect(nos.slice(0, 3)).toEqual(['A-01', 'A-03', 'P-09']);
+  expect(nos.slice(0, 3)).toEqual(['E-01', 'E-02', 'E-03']);
 });
 
 test('目次ボタンと、27作品の目次', () => {
@@ -50,8 +50,8 @@ test('目次ボタンと、27作品の目次', () => {
 
 test('初期の作品：トップのカードに並び、それぞれ作品ページへ', () => {
   const early = doc.querySelectorAll('.cards > .card').filter((c) => c.getAttribute('data-no')!.startsWith('E-'));
-  expect(early.map((c) => c.getAttribute('id'))).toEqual(['dr-cover', 'yochien', 'nobiru', 'kasanaru', 'light', 'pavilion']);
-  expect(early.map((c) => c.getAttribute('data-no'))).toEqual(['E-06', 'E-05', 'E-04', 'E-03', 'E-02', 'E-01']);
+  expect(early.map((c) => c.getAttribute('id'))).toEqual(['pavilion', 'light', 'kasanaru', 'nobiru', 'yochien', 'dr-cover']);
+  expect(early.map((c) => c.getAttribute('data-no'))).toEqual(['E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06']);
   for (const c of early) {
     expect(c.tagName).toBe('A');
     expect(c.getAttribute('href')).toBe(`/portfolio/works/${c.getAttribute('id')}/`);
