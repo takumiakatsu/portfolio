@@ -71,23 +71,13 @@ const cardSize = (_w: WorkLike) => 'small' as const;
 </script>
 
 <style is:global>
-  body:has(#works .cards) {
-    --bg: #f8f8f5;
-    --works-ink: #525456;
-    --tint: rgb(0 0 0 / 4.5%);
-  }
-  .top, .wrap { max-width: 1440px; padding-inline: 5vw; }
-  .top { padding-block: 30px; }
-  .top .brand { gap: 18px; }
-  .top .brand b { font-size: 22px; letter-spacing: .08em; }
-  .top nav { gap: 30px; letter-spacing: .12em; }
   .js .controls { gap: 12px; margin: 0 0 18px; padding: 6px 0; }
   .controls .seg { padding: 0; background: none; gap: clamp(14px, 2.3vw, 38px); }
   .controls .seg button {
     background: none; color: #555; font-size: 13px; padding: 0; letter-spacing: .05em;
   }
-  .top nav a:first-child, .controls .filters button:is(:hover, [aria-pressed=true]) {
-    color: var(--works-ink); font-weight: 700;
+  .controls .filters button:is(:hover, [aria-pressed=true]) {
+    color: var(--muted); font-weight: 700;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px;
   }
   .controls .count {
@@ -102,12 +92,6 @@ const cardSize = (_w: WorkLike) => 'small' as const;
   .cards { gap: 36px 16px; }
 
   @media (max-width: 760px) {
-    .top, .wrap { padding-inline: 4vw; }
-    .top { flex-direction: row; align-items: center; padding-block: 20px; gap: 4px; }
-    .top .brand { flex-direction: column; gap: 2px; line-height: 1.5; }
-    .top .brand b { font-size: 18px; }
-    .top .brand span { font-size: 9px; }
-    .top nav { gap: 12px; font-size: 10px; letter-spacing: .05em; }
     .js .controls { gap: 0 12px; margin-bottom: 10px; padding: 0; }
     .controls .filters { width: 100%; justify-content: space-between; gap: 0; }
     .controls .seg button { font-size: clamp(10px, 3vw, 13px); letter-spacing: 0; min-height: 40px; }

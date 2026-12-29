@@ -116,13 +116,12 @@ import { SITE } from '../site';
 <style>
   .philosophy { max-width: 42em; }
   .philosophy + .philosophy { margin-top: 1em; }
-  .axis > div > * { color: #333; }
-  .experience span { color: #444; font-size: 0.94em; }
+  .experience span { color: var(--muted); font-size: 0.94em; }
   .experience th { white-space: nowrap; }
   .workflow h3 { font-size: 1.25rem; }
-  .workflow ol, .workflow dl { display: grid; padding: 0; color: #333; font-size: 0.88rem; }
+  .workflow ol, .workflow dl { display: grid; padding: 0; font-size: 0.88rem; }
   .workflow ol { list-style: none; grid-template-columns: repeat(3, 1fr); gap: 36px; margin: 28px 0 36px; }
-  .workflow li { position: relative; border-top: 1px solid #aaa; padding-top: 12px; }
+  .workflow li { position: relative; border-top: 1px solid #aaa9; padding-top: 12px; }
   .workflow li + li::before { content: "→"; position: absolute; top: 36px; left: -28px; }
   .workflow h4 { margin: 6px 0 10px; font-size: 1rem; }
   .workflow li p { line-height: 1.8; }

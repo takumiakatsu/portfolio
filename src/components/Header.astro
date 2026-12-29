@@ -1,12 +1,13 @@
 ---
 import { SITE } from '../site';
 import { withBase } from '../lib/works';
+const about = Astro.url.pathname.startsWith(withBase('about'));
 ---
 <header class="top">
   <a class="brand" href={withBase('')}><b>{SITE.name}</b><span>{SITE.nameEn.toUpperCase()}</span></a>
   <nav>
-    <a href={withBase('#works')}>WORKS</a>
-    <a href={withBase('about/')}>ABOUT</a>
+    <a href={withBase('#works')} aria-current={about ? undefined : 'true'}>WORKS</a>
+    <a href={withBase('about/')} aria-current={about ? 'page' : undefined}>ABOUT</a>
     <a href={withBase('about/#contact')}>CONTACT</a>
   </nav>
 </header>
