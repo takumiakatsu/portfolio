@@ -7,7 +7,7 @@ import { SITE } from '../site';
 import { listed, sortWorks, type WorkLike } from '../lib/works';
 
 const works = sortWorks((await getCollection('works')).filter(listed));
-// カードも目次と同じ並び（制作年の古い順）
+// カードも目次と同じ並び（時系列の新しい順）
 const cards = works;
 const categories = {
   '設計課題': ['nando','nokishita','shinagawa','shinagawa1','library','yanaka','community','office','yochien','housing','nobiru','kasanaru','light','pavilion'],

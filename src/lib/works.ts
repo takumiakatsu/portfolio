@@ -14,7 +14,7 @@ export type WorkData = {
   axis: Axis[];
   status: '公開' | '準備中';
   hidden?: boolean;
-  /** 同じ制作年の中での並び順（小さいほど先）。 */
+  /** 並び順（小さいほど先）。時系列の新しい順に手で振る。 */
   order?: number;
   cover?: ImageMetadata;
   thumbnail?: ImageMetadata;
@@ -35,11 +35,10 @@ export const GROUPS = ['A', 'D', 'P', 'T', 'E'] as const satisfies readonly Grou
 export const GROUP_ORDER: readonly Group[] = GROUPS;
 export const AXES = ['READ', 'COMPUTE', 'MAKE'] as const satisfies readonly Axis[];
 
-/** 制作年の昇順、同年は order 順。order がないものは最後へ、グループ順（A→D→P→T→E）→ no 順。元の配列は変えない。 */
+/** order 順（新しい作品が先）。order がないものは最後へ、グループ順（A→D→P→T→E）→ no 順。元の配列は変えない。 */
 export function sortWorks<T extends WorkLike>(works: T[]): T[] {
   return [...works].sort(
     (a, b) =>
-      a.data.year - b.data.year ||
       (a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
       GROUP_ORDER.indexOf(a.data.group) - GROUP_ORDER.indexOf(b.data.group) ||
       a.data.no.localeCompare(b.data.no),
