@@ -16,19 +16,19 @@ import Block from '../../../components/mdx/Block.astro';
 import Figure from '../../../components/mdx/Figure.astro';
 import parts from './parts.jpg';
 import inside from './inside.jpg';
-import wall from './wall.jpg';
+import south from './south.jpg';
 import wall2 from './wall2.jpg';
 
 
-<Block n={1} title="光を読む">
-  時間とともに変わる光の向きと強さを、方角ごとに読む。強い光が入る南は開口部を小さく、弱い光が入る北は大きくして、光と闇の差をつくった。
+<Block n={1} title="一日の光">
+  東側は午前中に最も明るく、午後にかけて少しずつ暗くなる。西側は反対に、日没にかけて明るくなる。南の小さな開口は、強い光とまわりの闇を際立たせる。北の大きな開口は、弱い光で室内を広く照らす。
 </Block>
 
 <Block n={2} title="模型">
   バルサ材の模型で、壁の開口と、室内に回る光を確かめた。
 
   <Figure src={wall2} alt="三角形の塔から3方向に低い棟がのびる、バルサ材の模型を斜め上から見た写真" caption="模型：三角形の塔と3つの棟" fig={2} />
-  <Figure src={wall} alt="小さな窓のあいた、バルサ材の壁が続く模型を横から見た写真" caption="壁の開口" fig={3} />
+  <Figure src={south} alt="バルサ材の壁にあいた横長の窓の奥に、小さな三角形の開口から入る光が見える模型の写真" caption="窓越しに見える、南の小さな開口の光" fig={3} />
   <Figure src={inside} alt="壁の内側が、光を受けてうっすらと橙色に見えるバルサ材の模型" caption="壁の内側" fig={4} />
 </Block>
 
