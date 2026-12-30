@@ -5,7 +5,8 @@ title: 品川浦ターミナル
 group: D
 year: 2024
 type: 建築設計製図Ⅴ（第一課題）・フェリーターミナルとカフェ
-collab: 個人
+collab: 共同
+myPart: 設計・図面・パース（主に3Dモデリング）
 axis: [READ]
 status: 公開
 cover: ./ferry-approach.jpg
@@ -34,18 +35,25 @@ import fElev2 from './f-elev-2.jpg';
   <Figure src={ferryCafe} alt="水面に張り出したボートウォークと、運河沿いのフェリーターミナルのパース" caption="フェリーターミナルとボートウォーク" fig={3} />
 </Block>
 
-<Block n={2} title="カフェ">
-  <Figure src={cafeWater} alt="運河の対岸から、木の屋根のカフェとフェリー乗り場を見るパース" caption="運河の対岸から見る" fig={4} />
-  <Figure src={cafeTerrace} alt="木の屋根の下に椅子が並び、運河を見渡せるカフェのテラスのパース" caption="カフェのテラス" fig={5} />
-  <Figure src={cafeInside} alt="円形の吹抜けと丸いベンチのある、木の天井のターミナルの内観パース" caption="ターミナルの内観" fig={6} />
+<Block n={2} title="船を待つ">
+  フェリーターミナルは3階建てで、1階と2階を待合室、3階をフードコートにした。中央に吹抜けを設け、三つの階をつないでいる。
+
+  <Figure src={cafeInside} alt="円形の吹抜けと丸いベンチのある、木の天井のターミナルの内観パース" caption="ターミナルの内観" fig={4} />
 </Block>
 
-<Block n={3} title="配置と平面">
+<Block n={3} title="カフェ">
+  カフェは、船溜まりをはさんでターミナルの向かい側に置いた。木の屋根の下に、運河に向いた席を並べている。
+
+  <Figure src={cafeWater} alt="運河の対岸から、木の屋根のカフェとフェリー乗り場を見るパース" caption="運河の対岸から見る" fig={5} />
+  <Figure src={cafeTerrace} alt="木の屋根の下に椅子が並び、運河を見渡せるカフェのテラスのパース" caption="カフェのテラス" fig={6} />
+</Block>
+
+<Block n={4} title="配置と平面">
   <Figure src={fSite} alt="品川浦の運河沿いの敷地を示した配置図。ボートウォークとフェリーターミナル、休憩スペースを描いている" caption="配置図" fig={7} />
   <Figure src={fPlan} alt="運河沿いに延びるボートウォークと、両端の休憩スペースを描いた平面図" caption="ボートウォークと休憩スペースの平面図" fig={8} />
 </Block>
 
-<Block n={4} title="断面と立面">
+<Block n={5} title="断面と立面">
   <Figure src={fSection} alt="フェリーターミナルの断面図。フードコートと待合室、ボートウォーク、船溜まり場" caption="断面図" fig={9} />
   <Figure src={fElev1} alt="フェリーターミナルの立面図（運河側）" caption="立面図Ⅰ" fig={10} />
   <Figure src={fElev2} alt="フェリーターミナルの立面図（側面）" caption="立面図Ⅱ" fig={11} />
