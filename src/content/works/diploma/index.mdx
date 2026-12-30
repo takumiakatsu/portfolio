@@ -33,6 +33,8 @@ import envDefine from './env-define.jpg';
 import envAxon from './env-axon.jpg';
 import overview from './overview.jpg';
 import axon from './axon.jpg';
+import clusterAxon from './cluster-1.svg?url';
+import clusterPlans from './cluster-2.svg?url';
 import wallStages from './wall-stages.svg?url';
 import Gallery from '../../../components/AikawaGallery.astro';
 import mTerrainWhite from './model-terrain-white.jpg';
@@ -77,6 +79,18 @@ import mRetreatDetail from './model-retreat-detail.jpg';
 
   <Figure src={axon} alt="中津川沿いの水源地跡地に、エントランス・道の駅・寺子屋・リトリートを配置した全体のアクソメ図" caption="全体構成｜入口から道の駅、寺子屋、川辺までをたどる" fig={5} />
 
+  どこから入り、どこへ向かうかは、一人ひとりが選べる。図の色面はそれぞれの活動が広がる範囲を、線はその間を行き来する一例を示す。
+
+  <figure class="figure" id="activity-clusters">
+    <img class="cluster" src={clusterAxon} width="1440" height="1210" loading="lazy" alt="全体アクソメ。道の駅の青緑、寺子屋の紫、リトリートの黄土の領域が、フードコート、寺院前の参道、川辺のテラスで重なる。" />
+    <figcaption><span>活動領域の重なり｜フードコート、寺院前の参道、川辺のテラス</span><span>FIG. 06</span></figcaption>
+  </figure>
+
+  <figure class="figure" id="activity-plans">
+    <img class="cluster" src={clusterPlans} width="1440" height="1740" loading="lazy" alt="道の駅と寺子屋の平面図では食事と学習、リトリートの平面図では参道を歩く人と川辺で休む人の活動領域と動線を重ねた。" />
+    <figcaption><span>平面で見る活動領域と動線｜道の駅・寺子屋とリトリート</span><span>FIG. 07</span></figcaption>
+  </figure>
+
 </Block>
 
 <Block n={4} title="プールの中に、曲がりくねった道を通す">
@@ -84,62 +98,62 @@ import mRetreatDetail from './model-retreat-detail.jpg';
 
   <figure class="figure" id="wall-stages">
     <img class="wall-stages" src={wallStages} width="1440" height="1640" loading="lazy" alt="水槽を4つに分ける既存の擁壁、外周のA・Eと仕切り壁のB・C・Dを部分撤去した状態、残した壁を台座に木の屋根を架ける新設案を同じ向きで示した分解アクソメ図" />
-    <figcaption><span>既存・撤去・新設｜擁壁を切り開き、木の屋根を架ける</span><span>FIG. 06</span></figcaption>
+    <figcaption><span>既存・撤去・新設｜擁壁を切り開き、木の屋根を架ける</span><span>FIG. 08</span></figcaption>
   </figure>
 
-  <Figure src={plan} alt="プールの中に、曲がりくねった道の駅とフードコート、スケート場、多目的広場、寺子屋を配置した平面図と断面図" caption="道の駅・寺子屋の平面と断面｜既存の矩形と、その内側を折り返すフードコート" fig={7} />
+  <Figure src={plan} alt="プールの中に、曲がりくねった道の駅とフードコート、スケート場、多目的広場、寺子屋を配置した平面図と断面図" caption="道の駅・寺子屋の平面と断面｜既存の矩形と、その内側を折り返すフードコート" fig={9} />
 
-  <Figure src={mSiteTop} alt="水源地のプールの中に、曲がりくねった道と屋根が並ぶ敷地の模型を上から見た写真" caption="敷地模型｜上から見たプールの輪郭と道の曲がり方" fig={8} />
+  <Figure src={mSiteTop} alt="水源地のプールの中に、曲がりくねった道と屋根が並ぶ敷地の模型を上から見た写真" caption="敷地模型｜上から見たプールの輪郭と道の曲がり方" fig={10} />
 
   残した擁壁の一部を木造屋根の台座に使う。屋根の形を考える際には、ベトナムの竹造建築を調べた。細い部材を繰り返しながら大きな空間を覆う構成を木で試み、円形の開口に向かって部材を放射状に並べた。
 
-  <Figure src={base} alt="石積みの円形の段の上に、円盤状の屋根が浮かぶパース" caption="外側｜円形の台座と低く張り出す軒" fig={9} />
+  <Figure src={base} alt="石積みの円形の段の上に、円盤状の屋根が浮かぶパース" caption="外側｜円形の台座と低く張り出す軒" fig={11} />
 
-  <Figure src={dome} alt="放射状に木の部材が並ぶドームの下に、机と椅子が並ぶ内観パース" caption="内側｜木の部材が天井の開口へ集まる" fig={10} />
+  <Figure src={dome} alt="放射状に木の部材が並ぶドームの下に、机と椅子が並ぶ内観パース" caption="内側｜木の部材が天井の開口へ集まる" fig={12} />
 
 </Block>
 
 <Block n={5} title="参道の先で、屋根が川辺に広がる">
   寺院前の交差点から川へ向かうと、細くなった屋根が水路を渡り、対岸で大きく広がる。屋根の下には、多目的室とキッチンを囲む円形の場所を連ねた。参道を歩く動きが、川辺で座り、食べ、休む時間へと変わる。
 
-  <Figure src={retreat} alt="参道の交差点から、円形の多目的室・キッチン・トイレが連なるリトリートの平面図と断面図" caption="リトリートの平面と断面｜参道の交差点からテラスまでのつながり" fig={11} />
+  <Figure src={retreat} alt="参道の交差点から、円形の多目的室・キッチン・トイレが連なるリトリートの平面図と断面図" caption="リトリートの平面と断面｜参道の交差点からテラスまでのつながり" fig={13} />
 
-  <Figure src={mRetreatTop} alt="川辺のリトリートの屋根を上から見た模型の写真。放射状の細い部材と、円形の穴がある" caption="屋根の模型｜円形の開口と、隣り合う屋根のくびれ" fig={12} />
+  <Figure src={mRetreatTop} alt="川辺のリトリートの屋根を上から見た模型の写真。放射状の細い部材と、円形の穴がある" caption="屋根の模型｜円形の開口と、隣り合う屋根のくびれ" fig={14} />
 
-  <Figure src={mRetreatSide} alt="川辺のリトリートを、横から見た模型の写真。薄い屋根が、円形の台座の上に広がる" caption="断面を横から見る｜台座と屋根の間に残る開口" fig={13} />
+  <Figure src={mRetreatSide} alt="川辺のリトリートを、横から見た模型の写真。薄い屋根が、円形の台座の上に広がる" caption="断面を横から見る｜台座と屋根の間に残る開口" fig={15} />
 
   水源地では、既存の壁に切れ目を入れて人を迎えた。川辺では、屋根の下から寺院を振り返ることができる。道の駅を訪れた人にも、寺院に通う人にも、この川と寺院が同じ風景の中に見える場所をつくりたい。
 
-  <Figure src={temple} alt="川辺の円形のテラスから、山を背にしたベトナム寺院を望むパース" caption="川辺のテラスから、山を背にした寺院を振り返る" fig={14} />
+  <Figure src={temple} alt="川辺の円形のテラスから、山を背にしたベトナム寺院を望むパース" caption="川辺のテラスから、山を背にした寺院を振り返る" fig={16} />
 
 </Block>
 
 <details open>
   <summary>補足図版　／　環境ユニットの検討と模型制作の記録</summary>
 
-  <Figure src={envDefine} alt="カテゴリー・構造・使い方の3つの軸で、on と off を分け、環境ユニットを8通りに定義した図" caption="環境ユニットの定義" fig={15} />
+  <Figure src={envDefine} alt="カテゴリー・構造・使い方の3つの軸で、on と off を分け、環境ユニットを8通りに定義した図" caption="環境ユニットの定義" fig={17} />
 
-  <Figure src={units} alt="閉じた環境ユニットが重なり合い、互いに干渉し合うクラスターになるまでを4段階で示した図" caption="環境クラスターの形成" fig={16} />
+  <Figure src={units} alt="閉じた環境ユニットが重なり合い、互いに干渉し合うクラスターになるまでを4段階で示した図" caption="環境クラスターの形成" fig={18} />
 
-  <Figure src={overview} alt="水源地の大きなプールの中に、白い屋根が連なり、奥にベトナム寺院の屋根が見える全体のモデル" caption="プールに連なる屋根" fig={17} />
+  <Figure src={overview} alt="水源地の大きなプールの中に、白い屋根が連なり、奥にベトナム寺院の屋根が見える全体のモデル" caption="プールに連なる屋根" fig={19} />
 
-  <Figure src={mTerrainWhite} alt="白い立体印刷で出力した、水源地周辺の地形の模型" caption="地形の出力" fig={18} />
+  <Figure src={mTerrainWhite} alt="白い立体印刷で出力した、水源地周辺の地形の模型" caption="地形の出力" fig={20} />
 
-  <Figure src={mTerrainPaint} alt="山の緑と、開けた土地の砂色に塗り分けた地形の模型" caption="地形の着色" fig={19} />
+  <Figure src={mTerrainPaint} alt="山の緑と、開けた土地の砂色に塗り分けた地形の模型" caption="地形の着色" fig={21} />
 
-  <Figure src={mSiteOblique} alt="川沿いの細長い敷地に、プール、集落、川辺の屋根が並ぶ模型を斜めから見た写真" caption="川に沿う敷地" fig={20} />
+  <Figure src={mSiteOblique} alt="川沿いの細長い敷地に、プール、集落、川辺の屋根が並ぶ模型を斜めから見た写真" caption="川に沿う敷地" fig={22} />
 
-  <Figure src={mRoofsLow} alt="プールの縁の向こうに、きのこのような形の屋根が浮かぶ模型を、低い位置から見た写真" caption="プールの縁から" fig={21} />
+  <Figure src={mRoofsLow} alt="プールの縁の向こうに、きのこのような形の屋根が浮かぶ模型を、低い位置から見た写真" caption="プールの縁から" fig={23} />
 
-  <Figure src={mRoofsTemple} alt="川辺の円盤状の屋根と、奥のベトナム寺院の屋根が並ぶ模型の写真" caption="二つの屋根" fig={22} />
+  <Figure src={mRoofsTemple} alt="川辺の円盤状の屋根と、奥のベトナム寺院の屋根が並ぶ模型の写真" caption="二つの屋根" fig={24} />
 
-  <Figure src={mRetreatDetail} alt="リトリートの屋根の円形の穴と、その下の台座を近くで見た模型の写真" caption="開口部の模型" fig={23} />
+  <Figure src={mRetreatDetail} alt="リトリートの屋根の円形の穴と、その下の台座を近くで見た模型の写真" caption="開口部の模型" fig={25} />
 
-  <Figure src={stone} alt="木の屋根の下を、石積みの曲面の壁が仕切る室内のパース" caption="石の壁と木の屋根" fig={24} />
+  <Figure src={stone} alt="木の屋根の下を、石積みの曲面の壁が仕切る室内のパース" caption="石の壁と木の屋根" fig={26} />
 
-  <Figure src={pool} alt="水辺に、有機的な形の木造の屋根が低く架かるパース" caption="水辺から見た軒" fig={25} />
+  <Figure src={pool} alt="水辺に、有機的な形の木造の屋根が低く架かるパース" caption="水辺から見た軒" fig={27} />
 
-  <Figure src={river} alt="アーチ状に開いた屋根の下から、川と寺院を見るパース" caption="屋根の下から" fig={26} />
+  <Figure src={river} alt="アーチ状に開いた屋根の下から、川と寺院を見るパース" caption="屋根の下から" fig={28} />
 
 </details>
 </Gallery>
