@@ -20,15 +20,20 @@ import Numbers from '../../../components/mdx/Numbers.astro';
 import site from './site.jpg';
 import aerial from './aerial.jpg';
 import aerial2 from './aerial2.jpg';
-import plan1 from './plan1.jpg';
+import floor1 from './floor-1.png';
+import floor2 from './floor-2.png';
+import floor3 from './floor-3.png';
+import floor4 from './floor-4.png';
+import floor5 from './floor-5.png';
+import floor6 from './floor-6.png';
 import alley from './alley.jpg';
 import glass from './glass.jpg';
-import unitPlan from './unit-plan.jpg';
 import unitSection from './unit-section.jpg';
 import elev1 from './elev-1.jpg';
 import elev2 from './elev-2.jpg';
-import sectA from './sect-a.jpg';
-import sectB from './sect-b.jpg';
+import sectionA from './section-a.png';
+import sectionB from './section-b.png';
+import sectionC from './section-c.jpg';
 import perspExterior from './persp-exterior.jpg';
 import perspInterior from './persp-interior.jpg';
 import './quad.css';
@@ -62,7 +67,7 @@ import model6 from './model-6.jpg';
 
   <Figure src={aerial} alt="密集した街区の中に、段状に重なる分棟の住棟が並ぶ俯瞰パース" caption="俯瞰" fig={3} />
   <Figure src={aerial2} alt="並木の奥に、ガラスの階段室と白い住棟が組み合わさる俯瞰パース" caption="並木側から" fig={4} />
-  <Figure src={plan1} alt="三角形の敷地に分棟の住棟を配置し、そのあいだを参道と路地が通る1階平面図" caption="配置図兼1階平面図（S=1:200）" fig={5} />
+  <Figure src={floor1} alt="7つの住棟のあいだを参道と路地が通り、各棟のコモンスペース、パン屋、カフェと住戸の間取りが入った1階平面図" caption="1階平面図" fig={5} />
 </Block>
 
 <Block n={3} title="参道に向かい合うコモンスペース">
@@ -79,26 +84,37 @@ import model6 from './model-6.jpg';
 </Block>
 
 <Block n={4} title="住戸と断面">
-  <Figure src={unitPlan} alt="リビング・ダイニングの前に、斜めに広がるテラスをもつ住戸の平面図" caption="1戸平面図（S=1:50）" fig={10} />
-  <Figure src={unitSection} alt="リビングとバルコニーを横から切った、住戸の断面図" caption="1戸断面図（S=1:50）" fig={11} />
-  <Figure src={elev1} alt="段状にセットバックする住棟を見た立面図" caption="立面図Ⅰ（S=1:200）" fig={12} />
-  <Figure src={elev2} alt="段状にセットバックする住棟を、別の向きから見た立面図" caption="立面図Ⅱ（S=1:200）" fig={13} />
-  <Figure src={sectA} alt="パン屋・カフェと住戸が重なる断面図" caption="断面図A（S=1:200）" fig={14} />
-  <Figure src={sectB} alt="コモンスペース・パン屋と住戸が重なる、4つの断面図" caption="断面図B（S=1:200）" fig={15} />
+  住戸は、ワンルームから3LDKまでの42戸。どの階も、階段かエレベーターから各住戸の玄関へ入る。上の階ほど住棟が後ろへ下がり、下の階の屋根がテラスになる。
+
+  住戸の間取りは、設計時のモデルをもとに、2026年に描き起こした。
+
+  <Figure src={floor2} alt="7棟の住戸の間取りと、参道側に吹き抜けたコモンスペースを描いた2階平面図" caption="2階平面図" fig={10} />
+  <div class="floors">
+    <Figure src={floor3} alt="7棟の住戸の間取りを描いた3階平面図" caption="3階平面図" fig={11} />
+    <Figure src={floor4} alt="7棟の住戸の間取りと、下の階の屋根にできたテラスを描いた4階平面図" caption="4階平面図" fig={12} />
+    <Figure src={floor5} alt="6棟の住戸の間取りと、段状に重なるテラスを描いた5階平面図" caption="5階平面図" fig={13} />
+    <Figure src={floor6} alt="2棟の住戸の間取りと、ほかの棟の屋根を描いた6階平面図" caption="6階平面図" fig={14} />
+  </div>
+  <Figure src={sectionA} alt="1階にパン屋とカフェがあり、その上に住戸が段状に重なる2棟の断面図" caption="断面図A：パン屋・カフェと住戸" fig={15} />
+  <Figure src={sectionB} alt="LDKと洋室が並ぶ住戸が、6階まで段状に重なる住棟の断面図" caption="断面図B：住棟を長い方向に切る" fig={16} />
+  <Figure src={sectionC} alt="コモンスペースの階段と住戸が重なる、4つの断面図" caption="断面図C：コモンスペースと階段" fig={17} />
+  <Figure src={unitSection} alt="リビングとバルコニーを横から切った、住戸の断面図" caption="1戸断面図（S=1:50）" fig={18} />
+  <Figure src={elev1} alt="段状にセットバックする住棟を見た立面図" caption="立面図Ⅰ（S=1:200）" fig={19} />
+  <Figure src={elev2} alt="段状にセットバックする住棟を、別の向きから見た立面図" caption="立面図Ⅱ（S=1:200）" fig={20} />
 </Block>
 
 <Block n={5} title="パース">
-  <Figure src={alley} alt="ガラス張りのコモンスペースと外階段にはさまれた路地のパース" caption="路地" fig={16} />
-  <Figure src={glass} alt="ガラス張りのコモンスペースが面する、参道沿いの広場のパース" caption="参道沿いのコモンスペース" fig={17} />
-  <Figure src={perspExterior} alt="テラスが張り出す住戸の外観パース" caption="住戸の外観" fig={18} />
-  <Figure src={perspInterior} alt="大きな窓から緑が見える住戸の内観パース" caption="住戸の内観" fig={19} />
+  <Figure src={alley} alt="ガラス張りのコモンスペースと外階段にはさまれた路地のパース" caption="路地" fig={21} />
+  <Figure src={glass} alt="ガラス張りのコモンスペースが面する、参道沿いの広場のパース" caption="参道沿いのコモンスペース" fig={22} />
+  <Figure src={perspExterior} alt="テラスが張り出す住戸の外観パース" caption="住戸の外観" fig={23} />
+  <Figure src={perspInterior} alt="大きな窓から緑が見える住戸の内観パース" caption="住戸の内観" fig={24} />
 </Block>
 
 <Block n={6} title="模型">
-  <Figure src={model1} alt="青いスタイロフォームを段状に積んだ、住棟のボリューム模型を正面から見た写真" caption="ボリューム模型：正面から" fig={20} />
-  <Figure src={model2} alt="段状に積んだ青いスタイロフォームの住棟が、三角形の敷地に並ぶ様子を斜めから見た写真" caption="ボリューム模型：斜めから" fig={21} />
-  <Figure src={model3} alt="白い模型で、ガラスの壁と住棟にはさまれた路地を、人の目の高さから見た写真" caption="模型：路地" fig={22} />
-  <Figure src={model4} alt="白い模型で、路地がななめに通り、住棟が段状に並ぶ様子を上から見た写真" caption="模型：全体を上から" fig={23} />
-  <Figure src={model5} alt="透明なガラスの壁と、白い住棟が重なる様子を近くから見た写真" caption="模型：ガラスの壁" fig={24} />
-  <Figure src={model6} alt="段状にせり出す白い住棟と、曲がる路地を低い位置から見た写真" caption="模型：段状の住棟" fig={25} />
+  <Figure src={model1} alt="青いスタイロフォームを段状に積んだ、住棟のボリューム模型を正面から見た写真" caption="ボリューム模型：正面から" fig={25} />
+  <Figure src={model2} alt="段状に積んだ青いスタイロフォームの住棟が、三角形の敷地に並ぶ様子を斜めから見た写真" caption="ボリューム模型：斜めから" fig={26} />
+  <Figure src={model3} alt="白い模型で、ガラスの壁と住棟にはさまれた路地を、人の目の高さから見た写真" caption="模型：路地" fig={27} />
+  <Figure src={model4} alt="白い模型で、路地がななめに通り、住棟が段状に並ぶ様子を上から見た写真" caption="模型：全体を上から" fig={28} />
+  <Figure src={model5} alt="透明なガラスの壁と、白い住棟が重なる様子を近くから見た写真" caption="模型：ガラスの壁" fig={29} />
+  <Figure src={model6} alt="段状にせり出す白い住棟と、曲がる路地を低い位置から見た写真" caption="模型：段状の住棟" fig={30} />
 </Block>
