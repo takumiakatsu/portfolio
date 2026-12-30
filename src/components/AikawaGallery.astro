@@ -18,6 +18,7 @@
   dialog::backdrop { background: #111c; }
   dialog button { position: fixed; top: 12px; right: 18px; padding: 10px 16px; cursor: pointer; }
   dialog :global(img) { width: 100%; cursor: zoom-out; }
+  dialog :global(img.wall-stages) { min-width: 840px; }
 </style>
 
 <script>
@@ -38,7 +39,7 @@
       image.sizes = '95vw';
       viewer.append(image);
       viewer.showModal();
-      viewer.scrollTop = 0;
+      viewer.scrollTo(0, 0);
     });
   });
 </script>
