@@ -23,6 +23,13 @@ import Tips from '../../../components/mdx/Tips.astro';
 import zu3 from './zu3.jpg';
 import zu14 from './zu14.jpg';
 import cookie from './cookie02.jpg';
+import closed from './closed.jpg';
+import opened from './opened.jpg';
+import roof from './roof.jpg';
+import wheels from './wheels.jpg';
+import collab from './collab.jpg';
+import gathering from './gathering.jpg';
+import cafe from './cafe.jpg';
 
 <Numbers items={[
   { value: '103', unit: '本', label: 'FRAMES — 総延長 約53m' },
@@ -35,6 +42,11 @@ import cookie from './cookie02.jpg';
   緑ヶ丘団地の集会場では、住民が集まるイベントが開かれている。ただ、活動は室内で完結し、団地の広場はあまり使われていなかった。集会場の活動をそのまま屋外へ広げられれば、通りがかった人も気軽に立ち寄れる。その媒介として、収納付きの屋台を構想した。
 
   ふだんは集会場で、イベントの道具や備品をしまう収納家具として置いておく。イベントの日は中身を入れたまま押して運び、屋根を広げればそのまま屋台になる。
+
+  <div class="pair tall">
+    <Figure src={closed} alt="室内の壁ぎわに置いた、屋根をしまった状態の屋台" caption="屋根をしまった状態（2026.06）" fig={2} />
+    <Figure src={opened} alt="団地の広場で屋根を広げて布をかけ、カウンターに焼き菓子を並べた屋台" caption="屋根を広げ、布をかけた状態（2026.10）" fig={3} />
+  </div>
 </Block>
 
 <Block n={2} title="木材からアルミへ">
@@ -45,7 +57,7 @@ import cookie from './cookie02.jpg';
     after="骨組みをアルミフレーム（G-Fun）にし、面と仕上げを木にする。軽くて丈夫で、動く仕組みを組み込みやすい。団地を管理する公社に提案し、実現した。"
   />
 
-  <Figure src={zu3} alt="フレームの種類ごとに色分けした屋台の骨組みの図" caption="フレームの使い分け（NT・NH・NL・SH）" fig={2} />
+  <Figure src={zu3} alt="フレームの種類ごとに色分けした屋台の骨組みの図" caption="フレームの使い分け（NT・NH・NL・SH）" fig={4} />
 </Block>
 
 <Block n={3} title="3つの工夫">
@@ -55,7 +67,12 @@ import cookie from './cookie02.jpg';
     { title: '運べて、倒れにくい', text: 'アルミの骨組みで、大きな屋根でも二人で押して運べる。適度な重さがあるので屋外でも倒れにくい。大径タイヤで、芝生や段差でも押しやすい。' },
   ]} />
 
-  <Figure src={zu14} alt="屋台の断面図と断面詳細図" caption="断面図 A ／ 断面詳細図 A" fig={3} />
+  <div class="pair spaced">
+    <Figure src={roof} alt="布をかけた屋根のアルミフレームと接合部を、正面から見上げた写真" caption="屋根のフレーム" fig={5} />
+    <Figure src={wheels} alt="屋台の足元。右に赤いホイールの大きなタイヤ、左に小さなキャスターが付いている" caption="大径タイヤとキャスター" fig={6} />
+  </div>
+
+  <Figure src={zu14} alt="屋台の断面図と断面詳細図" caption="断面図 A ／ 断面詳細図 A" fig={7} />
 </Block>
 
 import cutting from './cutting.jpg';
@@ -69,22 +86,24 @@ import frameGrid from './frame-grid.jpg';
 <Block n={4} title="屋台を組み立てる">
   図面の寸法を木材に写し、定規を当てて印を付ける。板材を切り出し、収納の底板に木枠を固定した。
 
-  <Figure src={marking} alt="作業台に広げた図面の横で、木材に定規を当てて印を付ける様子" caption="木材に寸法を写す" fig={4} />
-  <div class="pair">
-    <Figure src={cutting} alt="屋外の作業台でガイドに沿って板を切り出す様子" caption="板材を切り出す" fig={5} />
-    <Figure src={base} alt="車輪を置いた作業台で底板と木枠をビスで固定する様子" caption="底板と木枠を固定する" fig={6} />
+  <Figure src={marking} alt="作業台に広げた図面の横で、木材に定規を当てて印を付ける様子" caption="木材に寸法を写す" fig={8} />
+  <div class="pair spaced">
+    <Figure src={cutting} alt="屋外の作業台でガイドに沿って板を切り出す様子" caption="板材を切り出す" fig={9} />
+    <Figure src={base} alt="車輪を置いた作業台で底板と木枠をビスで固定する様子" caption="底板と木枠を固定する" fig={10} />
   </div>
 
   アルミフレームは作業台の上に並べ、横材の間隔を確かめながら接合部を締めていった。
 
-  <Figure src={fastening} alt="アルミフレームを片手で押さえ、電動ドライバーで接合部を締める様子" caption="フレームの接合部を固定する" fig={7} />
+  <Figure src={fastening} alt="アルミフレームを片手で押さえ、電動ドライバーで接合部を締める様子" caption="フレームの接合部を固定する" fig={11} />
 
-  <div class="pair">
-    <Figure src={alignment} alt="フレームに金属製の定規を当てて位置を確認する手元" caption="横材の位置を確認する" fig={8} />
-    <Figure src={frameGrid} alt="格子状に組み上げたアルミフレームを真上から見た写真" caption="組み上がったフレーム" fig={9} />
+  <div class="pair spaced">
+    <Figure src={alignment} alt="フレームに金属製の定規を当てて位置を確認する手元" caption="横材の位置を確認する" fig={12} />
+    <Figure src={frameGrid} alt="格子状に組み上げたアルミフレームを真上から見た写真" caption="組み上がったフレーム" fig={13} />
   </div>
 
-  <Figure src={panels} alt="複数人でアルミフレームに木の側板を合わせる様子" caption="収納の側板をフレームに取り付ける" fig={10} />
+  <Figure src={panels} alt="複数人でアルミフレームに木の側板を合わせる様子" caption="収納の側板をフレームに取り付ける" fig={14} />
+
+  <Figure src={collab} alt="col.lab のガラス張りの中庭の前に置かれた、完成した屋台" caption="完成した屋台、大学の col.lab にて（2026.06）" fig={15} />
 </Block>
 
 <Block n={5} title="使われ方">
@@ -92,5 +111,12 @@ import frameGrid from './frame-grid.jpg';
 
   2026年10月、団地の広場で開いたイベントで、手作りの焼き菓子を売るお店として使われた。カウンターに商品を並べ、下の収納には在庫や備品を入れた。屋台のまわりに住民の方々が集まり、会話をしながら買い物を楽しむ様子が見られた。
 
-  <Figure src={cookie} alt="屋台のカウンターに並んだ焼き菓子" caption="カウンター（2026.10）" fig={11} />
+  <div class="pair spaced">
+    <Figure src={gathering} alt="団地の広場で、屋台のカウンターをのぞき込む人たちの後ろ姿" caption="広場に出した屋台（2026.10）" fig={16} />
+    <Figure src={cookie} alt="屋台のカウンターに並んだ焼き菓子" caption="カウンター（2026.10）" fig={17} />
+  </div>
+
+  11月には、集会場の前で開いた「ミドリバカフェ」でも使われた。
+
+  <Figure src={cafe} alt="集会場の前に置いた屋台のカウンターに、飲み物と紙コップ、電気ケトルが並ぶ" caption="ミドリバカフェ（2026.11）" fig={18} />
 </Block>

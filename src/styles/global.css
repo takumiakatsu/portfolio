@@ -150,6 +150,8 @@ p { margin: 0; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .pair .figure { margin: 0; }
 .pair .figure img { aspect-ratio: 4 / 3; object-fit: cover; }
+.pair.tall .figure img { aspect-ratio: 2 / 3; }
+.pair.spaced { margin-bottom: 32px; }
 .terrain-plans .figure img { aspect-ratio: auto; }
 
 .quote { font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.7; padding: 4px 0 4px 1.2em; text-indent: -0.6em; margin: 0 0 24px; max-width: 30em; color: var(--ink); }
