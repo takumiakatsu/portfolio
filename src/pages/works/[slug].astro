@@ -28,7 +28,7 @@ const { Content } = await render(work);
     <WorkMeta data={data} />
   </section>
 
-  {data.cover && <Figure src={data.cover} alt={data.coverAlt ?? `${data.title}のメイン写真`} caption={data.coverCaption ?? data.title} fig={1} />}
+  {data.cover && !data.coverInBody && <Figure src={data.cover} alt={data.coverAlt ?? `${data.title}のメイン写真`} caption={data.coverCaption ?? data.title} fig={1} />}
 
   <Content />
 

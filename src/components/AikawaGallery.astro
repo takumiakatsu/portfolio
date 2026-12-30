@@ -1,0 +1,44 @@
+<div class="aikawa">
+  <slot />
+  <dialog aria-label="図版の拡大表示">
+    <button type="button">閉じる</button>
+  </dialog>
+</div>
+
+<style>
+  .aikawa :global(.figure) { margin: 30px 0 44px; }
+  .aikawa :global(.body > p) { max-width: 43em; }
+  .aikawa :global(summary) { cursor: pointer; padding: 20px 0; border-block: 1px solid #aaa; }
+  .aikawa :global(figcaption span:last-child) { white-space: nowrap; }
+  @media (min-width: 761px) {
+    .aikawa :global(.block:first-child .figure) { margin-left: calc(-14rem - 32px); }
+  }
+  .aikawa :global(.enlarge) { display: block; background: none; border: 0; padding: 0; width: 100%; cursor: zoom-in; }
+  dialog { width: 95vw; max-width: 95vw; padding: 0; border: 0; }
+  dialog::backdrop { background: #111c; }
+  dialog button { position: fixed; top: 12px; right: 18px; padding: 10px 16px; cursor: pointer; }
+  dialog :global(img) { width: 100%; cursor: zoom-out; }
+</style>
+
+<script>
+  const gallery = document.querySelector('.aikawa')!;
+  const viewer = gallery.querySelector('dialog')!;
+  viewer.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => viewer.querySelector('img')?.remove());
+  gallery.querySelectorAll<HTMLImageElement>('figure img').forEach((photo) => {
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'enlarge';
+    trigger.setAttribute('aria-label', '拡大　' + photo.alt);
+    photo.replaceWith(trigger);
+    trigger.append(photo);
+    trigger.addEventListener('click', () => {
+      const image = photo.cloneNode() as HTMLImageElement;
+      image.loading = 'eager';
+      image.sizes = '95vw';
+      viewer.append(image);
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  });
+</script>
