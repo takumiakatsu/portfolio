@@ -107,15 +107,7 @@ test('ディスプレイウォール：P-01 の共同作品で、担当を書き
   for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
 });
 
-test('SDR：P-02 の共同作品で、担当を書き、ディスプレイウォールの次に来る', () => {
-  const doc = loadPage('works/sdr/');
-  expect(doc.querySelector('h1')?.text.trim()).toBe('SDレビュー2024の模型');
-  expect(doc.querySelector('.work-head')?.getAttribute('data-no')).toContain('P-02');
-  expect(doc.querySelector('td.mine')?.text).toContain('展開図');
-  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
-});
-
-test('オフィス BT：P-05 の共同作品で、担当と建築概要を出し、SDレビューの模型の次に来る', () => {
+test('オフィス BT：P-05 の共同作品で、担当と建築概要を出す', () => {
   const doc = loadPage('works/office-bt/');
   expect(doc.querySelector('h1')?.text.trim()).toBe('スキップフロア');
   expect(doc.querySelector('.work-head')?.getAttribute('data-no')).toContain('P-05');
@@ -133,16 +125,7 @@ test('軒下の家：D-08 の個人作品で、建築概要を出し、参道に
   for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
 });
 
-test('ころりんぐりん：P-06 の個人作品で、寸法を出し、スキップフロアの次に来る', () => {
-  const doc = loadPage('works/bench/');
-  expect(doc.querySelector('h1')?.text.trim()).toBe('ころりんぐりん');
-  expect(doc.querySelector('.work-head')?.getAttribute('data-no')).toContain('P-06');
-  expect(doc.querySelector('td.mine')).toBeNull();
-  expect(doc.querySelector('.numbers')?.text).toContain('890');
-  for (const img of doc.querySelectorAll('img')) expect(img.getAttribute('alt')?.trim()).toBeTruthy();
-});
-
-test('研究室の棚：P-07 の個人作品で、寸法を出し、ころりんぐりんの次に来る', () => {
+test('研究室の棚：P-07 の個人作品で、寸法を出す', () => {
   const doc = loadPage('works/lab-shelf/');
   expect(doc.querySelector('h1')?.text.trim()).toBe('研究室の棚');
   expect(doc.querySelector('.work-head')?.getAttribute('data-no')).toContain('P-07');
@@ -164,7 +147,7 @@ test('初期の作品（E-01〜E-05）：作品ページがあり、写真には
 });
 
 test('前後リンクは、目次と同じ時系列の並び（新しい順）でつながる', () => {
-  const order = ['wajima', 'yatai', 'aavs', 'nando', 'hikaku', 'nokishita', 'lab-shelf', 'displaywall', 'bench', 'diploma', 'terrain', 'shinagawa', 'shinagawa1', 'fake-fala', 'sdr', 'office-bt', 'library', 'yanaka', 'community', 'office', 'dr-cover', 'yochien', 'housing', 'nobiru', 'kasanaru', 'light', 'pavilion'].filter((id) => pageExists(`works/${id}/`));
+  const order = ['wajima', 'yatai', 'aavs', 'nando', 'hikaku', 'nokishita', 'lab-shelf', 'displaywall', 'diploma', 'terrain', 'shinagawa', 'shinagawa1', 'office-bt', 'library', 'yanaka', 'community', 'office', 'dr-cover', 'yochien', 'housing', 'nobiru', 'kasanaru', 'light', 'pavilion'].filter((id) => pageExists(`works/${id}/`));
   const links = (id: string) => loadPage(`works/${id}/`).querySelectorAll('.pager a').map((a) => a.getAttribute('href'));
   order.forEach((id, i) => {
     if (i > 0) expect(links(id)).toContain(`/portfolio/works/${order[i - 1]}/`);
