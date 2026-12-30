@@ -9,9 +9,9 @@ collab: 共同
 myPart: 設計・制作
 axis: [MAKE]
 status: 公開
-cover: ./make0623.jpg
-coverAlt: 中庭に置かれた、アルミの骨組みと木の収納でできた屋台
-coverCaption: 完成した屋台（2026.06）
+cover: ./gathering.jpg
+coverAlt: 団地の広場で、布の屋根を広げた屋台のカウンターをのぞき込む人たち
+coverCaption: 団地の広場で、お店として使われる屋台（2026.10）
 claim: ふだんは集会場の収納。イベントの日は押して外へ運び、屋根を広げれば屋台になる。
 tools: [アルミフレーム（G-Fun）, 針葉樹構造用合板, OSB合板, パイン集成材]
 ---
@@ -28,7 +28,7 @@ import opened from './opened.jpg';
 import roof from './roof.jpg';
 import wheels from './wheels.jpg';
 import collab from './collab.jpg';
-import gathering from './gathering.jpg';
+import finished from './make0623.jpg';
 import cafe from './cafe.jpg';
 
 <Numbers items={[
@@ -103,7 +103,10 @@ import frameGrid from './frame-grid.jpg';
 
   <Figure src={panels} alt="複数人でアルミフレームに木の側板を合わせる様子" caption="収納の側板をフレームに取り付ける" fig={14} />
 
-  <Figure src={collab} alt="col.lab のガラス張りの中庭の前に置かれた、完成した屋台" caption="完成した屋台、大学の col.lab にて（2026.06）" fig={15} />
+  <div class="pair spaced">
+    <Figure src={collab} alt="col.lab のガラス張りの中庭の前に置かれた、完成した屋台" caption="完成した屋台、大学の col.lab にて（2026.06）" fig={15} />
+    <Figure src={finished} alt="中庭に置かれた、アルミの骨組みと木の収納でできた屋台" caption="完成した屋台（2026.06）" fig={16} />
+  </div>
 </Block>
 
 <Block n={5} title="使われ方">
@@ -111,12 +114,10 @@ import frameGrid from './frame-grid.jpg';
 
   2026年10月、団地の広場で開いたイベントで、手作りの焼き菓子を売るお店として使われた。カウンターに商品を並べ、下の収納には在庫や備品を入れた。屋台のまわりに住民の方々が集まり、会話をしながら買い物を楽しむ様子が見られた。
 
-  <div class="pair spaced">
-    <Figure src={gathering} alt="団地の広場で、屋台のカウンターをのぞき込む人たちの後ろ姿" caption="広場に出した屋台（2026.10）" fig={16} />
-    <Figure src={cookie} alt="屋台のカウンターに並んだ焼き菓子" caption="カウンター（2026.10）" fig={17} />
-  </div>
-
   11月には、集会場の前で開いた「ミドリバカフェ」でも使われた。
 
-  <Figure src={cafe} alt="集会場の前に置いた屋台のカウンターに、飲み物と紙コップ、電気ケトルが並ぶ" caption="ミドリバカフェ（2026.11）" fig={18} />
+  <div class="pair spaced">
+    <Figure src={cookie} alt="屋台のカウンターに並んだ焼き菓子" caption="カウンター（2026.10）" fig={17} />
+    <Figure src={cafe} alt="集会場の前に置いた屋台のカウンターに、飲み物と紙コップ、電気ケトルが並ぶ" caption="ミドリバカフェ（2026.11）" fig={18} />
+  </div>
 </Block>

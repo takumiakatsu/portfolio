@@ -24,6 +24,8 @@ import stair from './stair.jpg';
 
 
 import section from './section.svg';
+import planLower from './plan-lower.svg';
+import planUpper from './plan-upper.svg';
 import approach from './approach.jpg';
 import daylight from './daylight.jpg';
 import entrance from './entrance.jpg';
@@ -55,7 +57,11 @@ import overhead from './overhead.jpg';
 <Block n={4} title="階段から見上げる">
   屋根を外すと、壁で仕切った部屋と、上下の床をつなぐ階段の位置が分かる。模型の入口まで目線を下げると、奥の階段の先に、上から光が差し込む場所が見える。
 
-  <Figure src={rooms} alt="屋根を外した白い模型を上から見た室内の間仕切り" caption="屋根を外して見た部屋の並び" fig={8} />
-  <Figure src={entrance} alt="外壁の開口越しに正面の階段が見える" caption="入口から階段を見通す" fig={9} />
-  <Figure src={stair} alt="階段の下から見上げた吹き抜けと天窓" caption="吹き抜けから天窓を見上げる" fig={10} />
+  <Figure src={planLower} alt="壁で囲った二つの部屋と、左右の階段を示した下の階の平面図" caption="平面図｜下の階" fig={8} />
+  <a href={planLower.src} target="_blank" rel="noopener">下の階の平面図を拡大する ↗</a>
+  <Figure src={planUpper} alt="三つの部屋が一列に並び、階段でつながる上の階の平面図" caption="平面図｜上の階" fig={9} />
+  <a href={planUpper.src} target="_blank" rel="noopener">上の階の平面図を拡大する ↗</a>
+  <Figure src={rooms} alt="屋根を外した白い模型を上から見た室内の間仕切り" caption="屋根を外して見た部屋の並び" fig={10} />
+  <Figure src={entrance} alt="外壁の開口越しに正面の階段が見える" caption="入口から階段を見通す" fig={11} />
+  <Figure src={stair} alt="階段の下から見上げた吹き抜けと天窓" caption="吹き抜けから天窓を見上げる" fig={12} />
 </Block>
