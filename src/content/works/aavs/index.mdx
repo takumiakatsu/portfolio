@@ -18,15 +18,19 @@ tools: [Rhino, Grasshopper, KUKA]
 import './photos.css';
 import Block from '../../../components/mdx/Block.astro';
 import Figure from '../../../components/mdx/Figure.astro';
-import mill from './mill.jpg';
+import mill from './sawmill.jpg';
 import eaves from './eaves.jpg';
 import logs from './logs.jpg';
 import robot from './robot.jpg';
 import clamps from './clamps.jpg';
+import ghPlanes from './gh-planes.png';
+import ghRobot from './gh-robot.png';
+import ghSim from './gh-sim.png';
+import ghAll from './gh-all.png';
 import map from './map.jpg';
 import panels from './panels.jpg';
 import roofing from './roofing.jpg';
-import assembly from './assembly.jpg';
+import assembly from './site.jpg';
 import raising from './raising.jpg';
 import gathering from './gathering.jpg';
 
@@ -34,7 +38,7 @@ import gathering from './gathering.jpg';
   加工の前に、製材所を訪ね、軒下から柱と梁の組み方を見た。
 
   <div class="aavs-photos">
-    <Figure src={mill} alt="製材所で長い角材を運ぶ様子" caption="製材所を訪ねる" fig={2} />
+    <Figure src={mill} alt="製材所の大きな帯のこ盤と、それを見る参加者" caption="製材所を訪ねる" fig={2} />
     <Figure src={eaves} alt="軒下から見上げた柱と梁の接合部" caption="軒下から木組みを見る" fig={3} />
   </div>
 </Block>
@@ -54,25 +58,36 @@ import gathering from './gathering.jpg';
     <Figure src={robot} alt="オレンジ色のロボットアームが木材を加工する様子" caption="VUILD のスタッフによる KUKA での加工" fig={5} />
     <Figure src={clamps} alt="クランプと加工用の小さな部品" caption="加工に使う道具" fig={6} />
   </div>
+
+  演習では、木材を1つの面で切り落とす動きを組んだ。切る面から縁の両端を取り出し、刃を当てる位置と向きを4つ決める。
+
+  <Figure src={ghPlanes} alt="面の中心と縁から、位置と向きを表す平面をつくるGrasshopperの画面" caption="演習の定義 1｜切る面から、刃の位置と向きを決める" fig={7} />
+
+  4つの位置を直線でつなぐ命令にして、KUKA|prc のロボットに渡す。画面の中で、刃が木材を通る様子と腕の姿勢を確かめた。
+
+  <Figure src={ghRobot} alt="直線移動の命令と、KUKAのロボットを動かす部品をつないだGrasshopperの画面" caption="演習の定義 2｜直線の動きをロボットに渡す" fig={8} />
+  <a href={ghAll.src} target="_blank" rel="noopener">定義の全体を拡大する ↗</a>
+
+  <Figure src={ghSim} alt="チェーンソーを付けたロボットアームが、箱形の木材に刃を通す3Dモデル" caption="画面の中で動きを確かめる｜赤い線は刃の通り道" fig={9} />
 </Block>
 
 <Block n={4} title="三角形の屋根をつくる">
   屋根は三角形の面を部材に割り、一つずつ番号を振った。工房でパネルを並べて実寸で形を確かめ、表面を黒く仕上げた。
 
   <div class="aavs-photos">
-    <Figure src={map} alt="部材に番号を振った三角形の屋根の図面" caption="屋根の部材割り" fig={7} />
-    <Figure src={panels} alt="作業台に並ぶ三角形の屋根パネル" caption="屋根の形を実寸で確かめる" fig={8} />
-    <Figure src={roofing} alt="工房の外で表面を黒く仕上げた屋根パネル" caption="屋根の表面を仕上げる" fig={9} />
+    <Figure src={map} alt="部材に番号を振った三角形の屋根の図面" caption="屋根の部材割り" fig={10} />
+    <Figure src={panels} alt="作業台に並ぶ三角形の屋根パネル" caption="屋根の形を実寸で確かめる" fig={11} />
+    <Figure src={roofing} alt="工房の外で表面を黒く仕上げた屋根パネル" caption="屋根の表面を仕上げる" fig={12} />
   </div>
 </Block>
 
 <Block n={5} title="能登で組み上げる">
-  最後は能登へ移った。地上で部材を組み、柱を立て、梁を架ける。完成した屋根の下に、皆で集まった。
+  最後は能登へ移った。回収材を敷地に並べ、地上で部材を組み、柱を立て、梁を架ける。完成した屋根の下に、皆で集まった。
 
   <div class="aavs-photos last-large">
-    <Figure src={assembly} alt="作業台を囲んで梁を組み合わせる参加者" caption="地上で部材を組む" fig={10} />
-    <Figure src={raising} alt="交差する柱と梁の間で作業する参加者" caption="柱を立て、梁を架ける" fig={11} />
-    <Figure src={gathering} alt="田んぼを背にパビリオンの屋根の下に集まる人々" caption="完成したパビリオン" fig={12} />
+    <Figure src={assembly} alt="砂利の敷地に並べた、曲がった古い梁" caption="敷地に並べた回収材" fig={13} />
+    <Figure src={raising} alt="交差する柱と梁の間で作業する参加者" caption="柱を立て、梁を架ける" fig={14} />
+    <Figure src={gathering} alt="田んぼを背にパビリオンの屋根の下に集まる人々" caption="完成したパビリオン" fig={15} />
   </div>
 
   主催は VUILD、AA Hooke Park、Office Ten Architecture。

@@ -26,6 +26,8 @@ import shelf from './shelf.jpg';
 import retreat from './retreat.jpg';
 import study from './study.png';
 import render from './render.jpg';
+import ghRibbon from './gh-ribbon.png';
+import ghRibbon3d from './gh-ribbon-3d.png';
 import section from './section.png';
 import detail from './detail.png';
 
@@ -64,15 +66,22 @@ import detail from './detail.png';
     </Fragment>
     <Figure src={render} alt="街区の中で、高さの異なる帯が各階を巡る立体モデル" caption="出力｜動線と高さを組み合わせた外壁" fig={9} />
   </InOut>
+
+  定義では、平面の線を点に分け、高さの曲線から読んだ値を一つずつ点の高さに入れて、もう一度線につなぐ。その線を3m持ち上げ、元の線との間に面を張ると、帯の下地になる。
+
+  <Figure src={ghRibbon} alt="平面の線と高さの点から立体の線をつくり、持ち上げて面を張るGrasshopperの画面" caption="Grasshopperの定義｜平面の線と高さから帯をつくる部分" fig={10} />
+  <a href={ghRibbon.src} target="_blank" rel="noopener">定義を拡大する ↗</a>
+
+  <Figure src={ghRibbon3d} alt="一続きの帯が上下しながら何層にも巡る白い立体" caption="定義から立ち上げた帯｜帯の幅は一律3m" fig={11} />
 </Block>
 
 <Block n={4} title="断面で見る暮らし">
   敷地の段差を横切る断面で見ると、同じ階でも、外壁が床の近くまで下がるところと、人の背を越えるところがある。中央のエレベーターを目印に、左右の床と壁の高さを見比べてほしい。
 
-  <Figure src={section} alt="段差のある敷地に立つ集合住宅の断面と、中央の2本のエレベーター" caption="断面図｜原図 1:200" fig={10} />
+  <Figure src={section} alt="段差のある敷地に立つ集合住宅の断面と、中央の2本のエレベーター" caption="断面図｜原図 1:200" fig={12} />
 
   共同設計では、外壁を生成するGrasshopperの試作に加え、模型用の図面、矩計図、3Dプリントを担当した。矩計図では、ダイニングとベッドルームを取り上げ、床の端で壁がどのように立ち上がるかを描いた。
 
-  <Figure src={detail} alt="ダイニングとベッドルームの床と外壁の取り合いを描いた断面詳細" caption="矩計図｜ダイニングとベッドルーム　原図 1:25" fig={11} />
+  <Figure src={detail} alt="ダイニングとベッドルームの床と外壁の取り合いを描いた断面詳細" caption="矩計図｜ダイニングとベッドルーム　原図 1:25" fig={13} />
   <a href={detail.src} target="_blank" rel="noopener">矩計図を拡大する ↗</a>
 </Block>
