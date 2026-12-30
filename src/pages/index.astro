@@ -9,10 +9,11 @@ import { listed, sortWorks, type WorkLike } from '../lib/works';
 const works = sortWorks((await getCollection('works')).filter(listed));
 // カードも目次と同じ並び（時系列の新しい順）
 const cards = works;
+// 一つの作品を複数の項目に入れてよい（カードには「設計課題・コンペ」のように並べて出す）
 const categories = {
   '設計課題': ['nando','nokishita','shinagawa','shinagawa1','library','yanaka','community','office','yochien','housing','nobiru','kasanaru','light','pavilion'],
-  'プロジェクト': ['yatai','aavs','hikaku','displaywall','gah','susono'],
-  'コンペ': ['bench','sdr','office-bt'],
+  'プロジェクト': ['yatai','aavs','hikaku','displaywall','office-bt','gah','susono'],
+  'コンペ': ['nando','bench','sdr','office-bt'],
   '研究': ['wajima','diploma','shell'],
   '自主制作': ['lab-shelf','fake-fala','dr-cover','tools','terrain'],
 };

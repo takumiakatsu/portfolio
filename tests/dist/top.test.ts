@@ -62,3 +62,12 @@ test('隠した作品（P-03・P-04・T-01・T-02）は、どこにも出ない'
   expect(doc.querySelectorAll('[data-no]').map((e) => e.getAttribute('data-no'))).not.toContain('T-01');
   expect(doc.querySelectorAll('[data-no]').map((e) => e.getAttribute('data-no'))).not.toContain('T-02');
 });
+
+test('絞り込み：一つの作品が複数の項目に入る（ナンドの連鎖、スキップフロア）', () => {
+  const buttons = doc.querySelectorAll('.filters button[data-ids]');
+  const labels = (id: string) => buttons.filter((b) => b.getAttribute('data-ids')!.split(' ').includes(id)).map((b) => b.text.trim());
+  expect(labels('nando')).toEqual(['設計課題', 'コンペ']);
+  expect(labels('office-bt')).toEqual(['プロジェクト', 'コンペ']);
+  expect(doc.querySelector('#nando .meta')!.text).toContain('設計課題・コンペ');
+  for (const c of doc.querySelectorAll('.cards > .card')) expect(labels(c.getAttribute('id')!).length).toBeGreaterThan(0);
+});
