@@ -22,6 +22,7 @@ import frameSide from './frame-side.jpg';
 
 import plan from './plan.svg';
 import levels from './levels.svg';
+import section from './section.svg';
 import layout from './layout.jpg';
 import threshold from './threshold.jpg';
 import rooms from './rooms.jpg';
@@ -40,19 +41,21 @@ import assembly from './assembly.jpg';
 
   <Figure src={levels} alt="五つの床の平面形と高さの模式図。AからEへ約500mmずつ上がり、EはAより2000mm高い" caption="床の平面形と高さ｜Aを基準とした概算値（mm）" fig={4} />
   <a href={levels.src} target="_blank" rel="noopener">床の高低差を拡大する ↗</a>
-  <Figure src={threshold} alt="低い目線から開口越しに奥の床と壁を見通す白い模型" caption="入口から、奥の部屋を見通す" fig={5} />
+  <Figure src={section} alt="五つの部屋を横に切った断面図。左から右へ床と屋根が一段ずつ上がっていく" caption="断面図｜床と屋根が一段ずつ上がる" fig={5} />
+  <a href={section.src} target="_blank" rel="noopener">断面図を拡大する ↗</a>
+  <Figure src={threshold} alt="低い目線から開口越しに奥の床と壁を見通す白い模型" caption="入口から、奥の部屋を見通す" fig={6} />
 </Block>
 
 <Block n={3} title="斜面に置いてみる">
   等高線に沿って板を切り重ね、敷地の起伏を模型にした。まず床の輪郭だけを置き、次に壁と屋根を加えた。上から見たときの重なりと、横から見たときの屋根の段差を見比べた。
 
-  <Figure src={layout} alt="等高線を重ねた敷地模型に薄い木の板を並べた状態" caption="配置の検討｜地形の上で床の向きを探る" fig={6} />
-  <Figure src={volumes} alt="敷地模型に屋根の形が異なる白い箱を並べた様子" caption="ボリュームの検討｜壁と屋根を加える" fig={7} />
+  <Figure src={layout} alt="等高線を重ねた敷地模型に薄い木の板を並べた状態" caption="配置の検討｜地形の上で床の向きを探る" fig={7} />
+  <Figure src={volumes} alt="敷地模型に屋根の形が異なる白い箱を並べた様子" caption="ボリュームの検討｜壁と屋根を加える" fig={8} />
 </Block>
 
 <Block n={4} title="骨組みから見る">
   白い壁で囲った模型を、今度は細い角材で組み直した。柱の列が折れるところで、屋根を支える材の向きも切り替わる。壁を取り去ると、五つの部屋の境目と、その先へ続く床が同時に見えてくる。
 
-  <Figure src={assembly} alt="作業台に平らに並べた角材の格子と敷地模型" caption="組み立て前の部材" fig={8} />
-  <Figure src={frameSide} alt="五つの部屋の柱と屋根の骨組みを横から見た模型" caption="柱の間から隣の部屋を見通す" fig={9} />
+  <Figure src={assembly} alt="作業台に平らに並べた角材の格子と敷地模型" caption="組み立て前の部材" fig={9} />
+  <Figure src={frameSide} alt="五つの部屋の柱と屋根の骨組みを横から見た模型" caption="柱の間から隣の部屋を見通す" fig={10} />
 </Block>
