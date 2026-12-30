@@ -21,6 +21,11 @@ import render28 from './render28.jpg';
 import render23 from './render23.jpg';
 import render24 from './render24.jpg';
 import render20 from './render20.jpg';
+import plan1 from './plan-1.png';
+import plan2 from './plan-2.png';
+import plan3 from './plan-3.png';
+import sectionA from './section-a.png';
+import sectionB from './section-b.png';
 
 <Block n={1} title="緑地と農地を整理する">
   計画地は農園が豊かに栄え、まわりには栗林や竹林などの緑があふれている。ただ、その木々は殺風景に思えるほど圧迫感のある生え方をしていた。そこで、緑地と農地の配置を整理することから考えた。
@@ -44,4 +49,16 @@ import render20 from './render20.jpg';
 
   <Figure src={render24} alt="屋上に低い縁で囲まれた畑が並ぶパース" caption="屋上の畑" fig={5} />
   <Figure src={render20} alt="屋上に植栽をのせ、段状に重なる建物の外観パース" caption="外観" fig={6} />
+</Block>
+
+<Block n={4} title="平面と断面">
+  1階には、子育て支援センターやこども屋内広場の棟と、ホールや武道場の棟が、敷地内の通路をはさんで並ぶ。2階はまちリビングとまちギャラリー、3階はクッキングスタジオと農園カフェで、2階と3階には、下の階の屋上を使った農園とテラスがある。
+
+  図面は、設計時の図面とモデルをもとに、2026年に描き起こした。
+
+  <Figure src={plan1} alt="通路をはさんで、こどもの場所とエントランスホールの棟と、ホールと武道場の棟が並ぶ1階平面図" caption="1階平面図" fig={7} />
+  <Figure src={plan2} alt="屋上の農園に面して、和室、まちリビング、まちギャラリーが一列に並ぶ2階平面図" caption="2階平面図" fig={8} />
+  <Figure src={plan3} alt="農園とテラスのあいだに、クッキングスタジオと農園カフェが建つ3階平面図" caption="3階平面図" fig={9} />
+  <Figure src={sectionA} alt="低くしたプレーパークから、子育て支援センターとその上の農園までを切った断面図" caption="A-A 断面図：プレーパークと農園" fig={10} />
+  <Figure src={sectionB} alt="エントランスホール、まちギャラリー、クッキングスタジオが重なり、右に吹き抜けのホールがある断面図" caption="B-B 断面図：建物を長い方向に切る" fig={11} />
 </Block>
