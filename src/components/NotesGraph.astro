@@ -1,0 +1,239 @@
+---
+import graph from '../data/notes-graph.json';
+const first = graph.days[0].month;
+const last = graph.days[graph.days.length - 1].month;
+---
+<figure class="notes-graph">
+  <canvas role="img" aria-label="Obsidianのノートのつながり。日ごとの記録が古い順に現れ、その日に使った道具・話題・作品のノートと線で結ばれていく"></canvas>
+  <div class="bar">
+    <span class="month" aria-hidden="true">{last}</span>
+    <ul>
+      <li class="day">1日の記録</li>
+      <li class="plugin">道具</li>
+      <li class="topic">話題</li>
+      <li class="project">作品</li>
+    </ul>
+    <button type="button">もう一度再生</button>
+  </div>
+  <figcaption>Obsidianに残した実際の記録のつながり（{first}–{last}）。点に触れると、つながる記録が浮かび上がる。</figcaption>
+</figure>
+
+<script>
+  import graph from '../data/notes-graph.json';
+
+  type Node = { x: number; y: number; vx: number; vy: number; r: number; kind: string; name: string; on: boolean; age: number; deg: number };
+  const COLOR: Record<string, string> = { day: '#b4b0a6', plugin: '#5b7d94', topic: '#71875c', project: '#b27a45' };
+  const STEP = 5; // 1日分が現れる間隔（コマ）
+
+  for (const root of document.querySelectorAll<HTMLElement>('.notes-graph')) {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const month = root.querySelector<HTMLElement>('.month')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const K = graph.notes.length;
+    let nodes: Node[] = [];
+    let links: [number, number][] = [];
+    let shown = 0, tick = 0, hover = -1, drag = -1, visible = false, raf = 0;
+    let w = 0, h = 0, cam = { x: 0, y: 0, s: 1 };
+
+    // 並びが毎回同じになるよう、乱数は使わない
+    const spin = (i: number, d: number) => ({ x: Math.cos(i * 2.39996) * d, y: Math.sin(i * 2.39996) * d });
+
+    function reset() {
+      nodes = [
+        ...graph.notes.map((n, i) => ({ ...spin(i, 60 + i * 4), vx: 0, vy: 0, r: 4, kind: n.kind, name: n.name, on: false, age: 0, deg: 0 })),
+        ...graph.days.map((_, i) => ({ ...spin(i, 40), vx: 0, vy: 0, r: 2.4, kind: 'day', name: '', on: false, age: 0, deg: 0 })),
+      ];
+      links = [];
+      shown = 0; tick = 0; hover = -1; drag = -1;
+      cam = { x: 0, y: 0, s: 1.6 };
+    }
+
+    function addDay() {
+      const d = graph.days[shown], id = K + shown, me = nodes[id];
+      const known = d.to.filter((t) => nodes[t].on);
+      const o = spin(shown, 14);
+      const from = known.length ? known : d.to;
+      me.x = from.reduce((a, t) => a + nodes[t].x, 0) / from.length + o.x;
+      me.y = from.reduce((a, t) => a + nodes[t].y, 0) / from.length + o.y;
+      me.on = true;
+      for (const t of d.to) {
+        const n = nodes[t];
+        if (!n.on && known.length) { const p = spin(t, 40); n.x = me.x + p.x; n.y = me.y + p.y; }
+        n.on = true; n.deg++; me.deg++;
+        n.r = 4 + Math.sqrt(n.deg) * 1.5;
+        links.push([id, t]);
+      }
+      month.textContent = d.month;
+      shown++;
+    }
+
+    function step() {
+      if (shown < graph.days.length && tick % STEP === 0) addDay();
+      tick++;
+      const live = nodes.filter((n) => n.on);
+      const [gx, gy] = w > h ? [0.0016, 0.0065] : [0.005, 0.003]; // 枠の縦横に合わせて広げる
+      for (let i = 0; i < live.length; i++) {
+        const a = live[i];
+        a.age = Math.min(1, a.age + 0.04);
+        for (let j = i + 1; j < live.length; j++) {
+          const b = live[j];
+          const dx = a.x - b.x, dy = a.y - b.y, q = dx * dx + dy * dy + 30;
+          const f = ((a.kind === 'day' ? 1 : 7) * (b.kind === 'day' ? 1 : 7) * 60) / q / Math.sqrt(q);
+          a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+        }
+        a.vx -= a.x * gx; a.vy -= a.y * gy;
+      }
+      for (const [i, j] of links) {
+        const a = nodes[i], b = nodes[j];
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+        const f = ((d - 40) / d) * 0.04 / Math.sqrt(a.deg);
+        a.vx += dx * f; a.vy += dy * f;
+        b.vx -= (dx * f) / Math.sqrt(b.deg); b.vy -= (dy * f) / Math.sqrt(b.deg);
+      }
+      // 出そろった後も、ゆっくり漂わせる
+      live.forEach((n, i) => {
+        if (nodes[drag] === n) { n.vx = n.vy = 0; return; }
+        n.vx += Math.cos(tick * 0.011 + i * 1.7) * 0.012;
+        n.vy += Math.sin(tick * 0.013 + i * 2.3) * 0.012;
+        n.vx *= 0.82; n.vy *= 0.82;
+        const v = Math.hypot(n.vx, n.vy), m = v > 6 ? 6 / v : 1;
+        n.x += n.vx * m; n.y += n.vy * m;
+      });
+      if (drag < 0) fit(live, 0.05);
+    }
+
+    function fit(live: Node[], k: number) {
+      const xs = live.map((n) => n.x), ys = live.map((n) => n.y);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const s = Math.min((w - Math.min(110, w * 0.16)) / (x1 - x0 + 1), (h - 56) / (y1 - y0 + 1), 1.9);
+      cam.s += (s - cam.s) * k;
+      cam.x += ((x0 + x1) / 2 - cam.x) * k;
+      cam.y += ((y0 + y1) / 2 - cam.y) * k;
+    }
+
+    const sx = (n: Node) => (n.x - cam.x) * cam.s + w / 2;
+    const sy = (n: Node) => (n.y - cam.y) * cam.s + h / 2;
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      const near = new Set<number>();
+      if (hover >= 0) {
+        near.add(hover);
+        for (const [i, j] of links) { if (i === hover) near.add(j); if (j === hover) near.add(i); }
+      }
+      const dim = (i: number) => (hover < 0 || near.has(i) ? 1 : 0.14);
+      const size = Math.max(0.62, Math.min(1.15, cam.s));
+      ctx.lineWidth = 0.7;
+      for (const [i, j] of links) {
+        const hot = i === hover || j === hover;
+        ctx.globalAlpha = nodes[i].age * (hover < 0 ? 0.5 : hot ? 0.95 : 0.1);
+        ctx.strokeStyle = hot ? '#525456' : '#bdb9af';
+        ctx.beginPath(); ctx.moveTo(sx(nodes[i]), sy(nodes[i])); ctx.lineTo(sx(nodes[j]), sy(nodes[j])); ctx.stroke();
+      }
+      for (let i = nodes.length - 1; i >= 0; i--) {
+        const n = nodes[i];
+        if (!n.on) continue;
+        ctx.globalAlpha = n.age * dim(i);
+        ctx.fillStyle = COLOR[n.kind];
+        ctx.beginPath(); ctx.arc(sx(n), sy(n), n.r * size * (1.6 - 0.6 * n.age), 0, 7); ctx.fill();
+      }
+      // 名前は大きい点から順に置き、重なるものは触れたときだけ出す
+      const boxes: number[][] = [];
+      ctx.font = '11px Arial, "Hiragino Sans", "Yu Gothic", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const order = nodes.map((_, i) => i).slice(0, K).filter((i) => nodes[i].on && nodes[i].name)
+        .sort((a, b) => Number(b === hover) - Number(a === hover) || Number(near.has(b)) - Number(near.has(a)) || nodes[b].deg - nodes[a].deg || a - b);
+      for (const i of order) {
+        const n = nodes[i], tw = ctx.measureText(n.name).width / 2 + 3;
+        const x = Math.max(tw, Math.min(w - tw, sx(n))), below = sy(n) + n.r * size + 3;
+        const free = (y: number) => !boxes.some((b) => x - tw < b[2] && x + tw > b[0] && y < b[3] && y + 13 > b[1]);
+        const y = [below, sy(n) - n.r * size - 15, below + 13].find(free) ?? (i === hover ? below : NaN);
+        if (Number.isNaN(y)) continue;
+        boxes.push([x - tw, y, x + tw, y + 13]);
+        ctx.globalAlpha = n.age * dim(i);
+        ctx.lineWidth = 3; ctx.strokeStyle = '#f8f8f5'; ctx.strokeText(n.name, x, y);
+        ctx.fillStyle = '#211f1c'; ctx.fillText(n.name, x, y);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function loop() {
+      step(); draw();
+      raf = visible ? requestAnimationFrame(loop) : 0;
+    }
+    function settle() {
+      for (let i = 0; i < graph.days.length * STEP + 500; i++) step();
+      fit(nodes.filter((n) => n.on), 1);
+      draw();
+    }
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (still && shown) fit(nodes.filter((n) => n.on), 1);
+      if (shown) draw();
+    }
+
+    function pick(e: PointerEvent) {
+      const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+      let best = -1, bd = 16;
+      nodes.forEach((n, i) => {
+        if (!n.on) return;
+        const d = Math.hypot(sx(n) - x, sy(n) - y) - n.r;
+        if (d < bd) { bd = d; best = i; }
+      });
+      return { best, x, y };
+    }
+    canvas.addEventListener('pointermove', (e) => {
+      const p = pick(e);
+      if (drag >= 0) {
+        nodes[drag].x = (p.x - w / 2) / cam.s + cam.x;
+        nodes[drag].y = (p.y - h / 2) / cam.s + cam.y;
+      } else hover = p.best;
+      canvas.style.cursor = hover >= 0 ? 'grab' : '';
+      if (still) draw();
+    });
+    canvas.addEventListener('pointerdown', (e) => {
+      hover = pick(e).best;
+      // 指の操作はページのスクロールを優先し、つかんで動かすのはマウスだけにする
+      if (e.pointerType === 'mouse' && hover >= 0 && !still) { drag = hover; canvas.setPointerCapture(e.pointerId); }
+      if (still) draw();
+    });
+    const drop = () => { drag = -1; };
+    canvas.addEventListener('pointerup', drop);
+    canvas.addEventListener('pointercancel', drop);
+    canvas.addEventListener('pointerleave', () => { if (drag < 0) { hover = -1; if (still) draw(); } });
+
+    reset();
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+    const button = root.querySelector('button')!;
+    if (still) {
+      button.hidden = true;
+      settle();
+    } else {
+      button.addEventListener('click', reset);
+      // 見えている間だけ動かす
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(loop);
+      }, { threshold: 0.25 }).observe(canvas);
+    }
+  }
+</script>
+
+<style>
+  .notes-graph { margin: 0; }
+  canvas { display: block; width: 100%; height: 440px; touch-action: pan-y; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 10px; font-family: Arial, "Hiragino Sans", "Yu Gothic", sans-serif; font-size: 0.75rem; color: var(--muted); }
+  .month { min-width: 4.4em; font-size: 0.95rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+  li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--c); }
+  .day { --c: #b4b0a6; } .plugin { --c: #5b7d94; } .topic { --c: #71875c; } .project { --c: #b27a45; }
+  button { margin-left: auto; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  button:hover { color: var(--ink); }
+  figcaption { margin-top: 8px; font-size: 0.8rem; line-height: 1.7; color: var(--muted); }
+  @media (max-width: 760px) { canvas { height: 380px; } }
+</style>

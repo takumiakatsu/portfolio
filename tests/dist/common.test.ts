@@ -33,7 +33,7 @@ describe.each(pages)('%s', (file) => {
 test('About に名前・所属・連絡先の欄', () => {
   const doc = loadPage('about/');
   expect(doc.text).toContain('赤津 拓実');
-  expect(doc.text).toContain('東京工芸大学大学院 建築学専攻');
+  expect(doc.text).toContain('東京工芸大学大学院 工学専攻');
   expect(doc.querySelector('#contact')).not.toBeNull();
 });
 
