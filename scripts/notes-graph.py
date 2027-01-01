@@ -7,6 +7,7 @@
 import glob, json, os, re, sys
 
 vault = sys.argv[1]
+HIDE = {'Tunny', 'Karamba3D'}  # 名前を出さず、点だけにする
 SHOW = {'AA Visiting School': 'AA Visiting School', '修士設計 輪島': '修士設計'}
 link = re.compile(r'\[\[([^\]|#]+)')
 
@@ -35,7 +36,7 @@ order = []
 for _, to in days:
     order += [x for x in to if x not in order]
 out = {
-    'notes': [{'kind': kinds[n], 'name': SHOW.get(n, '') if kinds[n] == 'project' else n.replace('_', ' ')} for n in order],
+    'notes': [{'kind': kinds[n], 'name': SHOW.get(n, '') if kinds[n] == 'project' else '' if n in HIDE else n.replace('_', ' ')} for n in order],
     'days': [{'month': d[:7].replace('-', '.'), 'to': [order.index(x) for x in to]} for d, to in days],
 }
 dst = os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'notes-graph.json')
