@@ -5,5 +5,5 @@ export const SITE = {
   contact: '9takumi7(at)gmail.com (at)→@',
   /** 検索に載せないあいだは true。設計書9章が片づいたら false にする。 */
   noindex: true,
-  updated: '2027.01.01',
+  updated: '2027.01.02',
 } as const;
