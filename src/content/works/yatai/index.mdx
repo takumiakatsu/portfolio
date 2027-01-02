@@ -30,6 +30,8 @@ import wheels from './wheels.jpg';
 import collab from './collab.jpg';
 import finished from './make0623.jpg';
 import cafe from './cafe.jpg';
+import sketch from './sketch.jpg';
+import profile from './profile.jpg';
 
 <Numbers items={[
   { value: '103', unit: '本', label: 'FRAMES — 総延長 約53m' },
@@ -57,7 +59,11 @@ import cafe from './cafe.jpg';
     after="骨組みをアルミフレーム（G-Fun）にし、面と仕上げを木にする。軽くて丈夫で、動く仕組みを組み込みやすい。団地を管理する公社に提案し、実現した。"
   />
 
-  <Figure src={zu3} alt="フレームの種類ごとに色分けした屋台の骨組みの図" caption="フレームの使い分け（NT・NH・NL・SH）" fig={4} />
+  <div class="pair spaced">
+    <Figure src={sketch} alt="屋台の骨組みと車輪、寸法を鉛筆で描いたスケッチ" caption="骨組みと車輪のスケッチ（2026.01）" fig={4} />
+    <Figure src={profile} alt="2本のアルミフレームの端部。八角形に近い断面に、溝と中空がある" caption="アルミフレームの断面" fig={5} />
+  </div>
+  <Figure src={zu3} alt="フレームの種類ごとに色分けした屋台の骨組みの図" caption="フレームの使い分け（NT・NH・NL・SH）" fig={6} />
 </Block>
 
 <Block n={3} title="3つの工夫">
@@ -68,11 +74,11 @@ import cafe from './cafe.jpg';
   ]} />
 
   <div class="pair spaced">
-    <Figure src={roof} alt="布をかけた屋根のアルミフレームと接合部を、正面から見上げた写真" caption="屋根のフレーム" fig={5} />
-    <Figure src={wheels} alt="屋台の足元。右に赤いホイールの大きなタイヤ、左に小さなキャスターが付いている" caption="大径タイヤとキャスター" fig={6} />
+    <Figure src={roof} alt="布をかけた屋根のアルミフレームと接合部を、正面から見上げた写真" caption="屋根のフレーム" fig={7} />
+    <Figure src={wheels} alt="屋台の足元。右に赤いホイールの大きなタイヤ、左に小さなキャスターが付いている" caption="大径タイヤとキャスター" fig={8} />
   </div>
 
-  <Figure src={zu14} alt="屋台の断面図と断面詳細図" caption="断面図 A ／ 断面詳細図 A" fig={7} />
+  <Figure src={zu14} alt="屋台の断面図と断面詳細図" caption="断面図 A ／ 断面詳細図 A" fig={9} />
 </Block>
 
 import cutting from './cutting.jpg';
@@ -82,30 +88,44 @@ import marking from './marking.jpg';
 import fastening from './fastening.jpg';
 import alignment from './alignment.jpg';
 import frameGrid from './frame-grid.jpg';
+import counter from './counter.jpg';
+import handles from './handles.jpg';
+import skeleton from './skeleton.jpg';
+import insert from './insert.jpg';
 
 <Block n={4} title="屋台を組み立てる">
   図面の寸法を木材に写し、定規を当てて印を付ける。板材を切り出し、収納の底板に木枠を固定した。
 
-  <Figure src={marking} alt="作業台に広げた図面の横で、木材に定規を当てて印を付ける様子" caption="木材に寸法を写す" fig={8} />
+  <Figure src={marking} alt="作業台に広げた図面の横で、木材に定規を当てて印を付ける様子" caption="木材に寸法を写す" fig={10} />
   <div class="pair spaced">
-    <Figure src={cutting} alt="屋外の作業台でガイドに沿って板を切り出す様子" caption="板材を切り出す" fig={9} />
-    <Figure src={base} alt="車輪を置いた作業台で底板と木枠をビスで固定する様子" caption="底板と木枠を固定する" fig={10} />
+    <Figure src={cutting} alt="屋外の作業台でガイドに沿って板を切り出す様子" caption="板材を切り出す" fig={11} />
+    <Figure src={base} alt="車輪を置いた作業台で底板と木枠をビスで固定する様子" caption="底板と木枠を固定する" fig={12} />
+  </div>
+
+  <div class="pair spaced">
+    <Figure src={counter} alt="木の天板の縁に彫った、T字形と長方形の浅い彫り込み" caption="天板の彫り込み" fig={13} />
+    <Figure src={handles} alt="OSB合板の扉に付けた、緑と黄色の長円形の取っ手" caption="扉に付けた3Dプリントの取っ手" fig={14} />
   </div>
 
   アルミフレームは作業台の上に並べ、横材の間隔を確かめながら接合部を締めていった。
 
-  <Figure src={fastening} alt="アルミフレームを片手で押さえ、電動ドライバーで接合部を締める様子" caption="フレームの接合部を固定する" fig={11} />
+  <Figure src={fastening} alt="アルミフレームを片手で押さえ、電動ドライバーで接合部を締める様子" caption="フレームの接合部を固定する" fig={15} />
 
   <div class="pair spaced">
-    <Figure src={alignment} alt="フレームに金属製の定規を当てて位置を確認する手元" caption="横材の位置を確認する" fig={12} />
-    <Figure src={frameGrid} alt="格子状に組み上げたアルミフレームを真上から見た写真" caption="組み上がったフレーム" fig={13} />
+    <Figure src={alignment} alt="フレームに金属製の定規を当てて位置を確認する手元" caption="横材の位置を確認する" fig={16} />
+    <Figure src={frameGrid} alt="格子状に組み上げたアルミフレームを真上から見た写真" caption="組み上がったフレーム" fig={17} />
   </div>
 
-  <Figure src={panels} alt="複数人でアルミフレームに木の側板を合わせる様子" caption="収納の側板をフレームに取り付ける" fig={14} />
+  <div class="pair spaced">
+    <Figure src={skeleton} alt="研究室に立てた、木の面が付く前の屋台のアルミの骨組み" caption="組み上がった骨組み" fig={18} />
+    <Figure src={insert} alt="アルミフレームの溝にはめた、赤い3Dプリントの部品" caption="フレームの溝にはめた3Dプリントの部品" fig={19} />
+  </div>
+
+  <Figure src={panels} alt="複数人でアルミフレームに木の側板を合わせる様子" caption="収納の側板をフレームに取り付ける" fig={20} />
 
   <div class="pair spaced">
-    <Figure src={collab} alt="col.lab のガラス張りの中庭の前に置かれた、完成した屋台" caption="完成した屋台、大学の col.lab にて（2026.06）" fig={15} />
-    <Figure src={finished} alt="中庭に置かれた、アルミの骨組みと木の収納でできた屋台" caption="完成した屋台（2026.06）" fig={16} />
+    <Figure src={collab} alt="col.lab のガラス張りの中庭の前に置かれた、完成した屋台" caption="完成した屋台、大学の col.lab にて（2026.06）" fig={21} />
+    <Figure src={finished} alt="中庭に置かれた、アルミの骨組みと木の収納でできた屋台" caption="完成した屋台（2026.06）" fig={22} />
   </div>
 </Block>
 
@@ -117,7 +137,7 @@ import frameGrid from './frame-grid.jpg';
   11月には、集会場の前で開いた「ミドリバカフェ」でも使われた。
 
   <div class="pair spaced">
-    <Figure src={cookie} alt="屋台のカウンターに並んだ焼き菓子" caption="カウンター（2026.10）" fig={17} />
-    <Figure src={cafe} alt="集会場の前に置いた屋台のカウンターに、飲み物と紙コップ、電気ケトルが並ぶ" caption="ミドリバカフェ（2026.11）" fig={18} />
+    <Figure src={cookie} alt="屋台のカウンターに並んだ焼き菓子" caption="カウンター（2026.10）" fig={23} />
+    <Figure src={cafe} alt="集会場の前に置いた屋台のカウンターに、飲み物と紙コップ、電気ケトルが並ぶ" caption="ミドリバカフェ（2026.11）" fig={24} />
   </div>
 </Block>
